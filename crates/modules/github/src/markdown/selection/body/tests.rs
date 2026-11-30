@@ -207,6 +207,70 @@ fn code_keeps_its_indentation(cx: &mut TestAppContext) {
     assert_eq!(selected(cx), "    second line");
 }
 
+// A code block of five lines, one of them empty (docs/0087 §7).
+const LINES: &str = "```\nfn a() {\n\n    b é;\n}\nlast\n```";
+const THIRD: usize = "fn a() {\n\n".len();
+
+#[gpui::test]
+fn a_code_block_reports_one_run_per_line(cx: &mut TestAppContext) {
+    let (bodies, _) = open(&[LINES], cx);
+    let state = bodies[0].state.borrow();
+    assert_eq!(state.leaves.len(), 1);
+    assert_eq!(state.layouts[0].as_ref().expect("laid out").run_count(), 5);
+}
+
+#[gpui::test]
+fn a_drag_across_code_lines_copies_them_as_written(cx: &mut TestAppContext) {
+    let (bodies, cx) = open(&[LINES], cx);
+    let body = &bodies[0];
+    let from = at(body, 0, "fn ".len());
+    let to = at(body, 0, THIRD + "    b".len());
+    drag(from, to, cx);
+    assert_eq!(selected(cx), "a() {\n\n    b");
+    // One range of the leaf, newlines included.
+    assert_eq!(body.state.borrow().ranges[0], Some(3..THIRD + 5));
+    drag(to, from, cx);
+    assert_eq!(selected(cx), "a() {\n\n    b");
+}
+
+#[gpui::test]
+fn a_newline_is_taken_by_where_the_drag_passes_its_line_end(cx: &mut TestAppContext) {
+    let (bodies, cx) = open(&[LINES], cx);
+    let body = &bodies[0];
+    let end = at(body, 0, "fn a() {".len());
+    let to = at(body, 0, THIRD + "    b".len());
+    // From just past the first line's end, its newline is still ahead; from
+    // well past it, it is behind.
+    drag(end, to, cx);
+    assert_eq!(selected(cx), "\n\n    b");
+    drag(point(end.x + px(300.), end.y), to, cx);
+    assert_eq!(
+        body.state.borrow().ranges[0],
+        Some("fn a() {\n".len()..THIRD + 5)
+    );
+    // Down to well past the third line's end takes its newline too, which a
+    // copy then drops.
+    drag(at(body, 0, THIRD), point(end.x + px(300.), to.y), cx);
+    assert_eq!(
+        body.state.borrow().ranges[0],
+        Some(THIRD..THIRD + "    b é;\n".len())
+    );
+    assert_eq!(selected(cx), "    b é;");
+}
+
+#[gpui::test]
+fn a_drag_inside_one_code_line_stays_in_it(cx: &mut TestAppContext) {
+    let (bodies, cx) = open(&[LINES], cx);
+    let body = &bodies[0];
+    let b = THIRD + "    ".len();
+    drag(at(body, 0, b), at(body, 0, b + "b é".len()), cx);
+    assert_eq!(selected(cx), "b é");
+    assert_eq!(body.state.borrow().ranges[0], Some(b..b + "b é".len()));
+    // Three clicks take the line, no newline with it.
+    press(at(body, 0, b), 3, false, cx);
+    assert_eq!(selected(cx), "    b é;");
+}
+
 #[gpui::test]
 fn double_triple_and_shift_click(cx: &mut TestAppContext) {
     let (bodies, cx) = open(&[BODY], cx);

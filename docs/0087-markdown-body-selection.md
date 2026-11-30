@@ -169,6 +169,12 @@ call sites):
   its text, its `TextLayout` handle, its separator, prefix and table
   cell. At paint it draws its selection quads (theme `selection` token)
   and then the text.
+- **Preformatted leaves** (code blocks, suggestion code, the raw-text
+  fallback) are drawn as one `StyledText` per source line, cut as gpui
+  cuts lines within one text, and report one run per line (§7). The leaf
+  stays one: one plan entry, one a11y node, ranges in offsets of its whole
+  text. No run holds a newline, so the wrapper tests each against the
+  selection points by upstream's own rule for a character.
 - **Paint order:** the wrapper calls `update_runs` once with every run,
   stores the ranges where leaves can read them, then paints its child.
   Quads therefore sit above code-block and table-header backgrounds and
@@ -243,8 +249,10 @@ between its two ends, so confinement is done by the participants.
 - With no selection, `update_runs` does no per-character work. During
   one, runs wholly inside or outside the selected band are settled
   without a walk; only the runs holding an endpoint are walked character
-  by character. A very large code block is one run, so it is the worst
-  case.
+  by character, with two `TextLayout::position_for_index` calls each, and
+  each call scans the layout's lines from the first. A run therefore costs
+  characters times lines, which is why preformatted text is one run per
+  line (D1).
 - A drag notifies the page on pointer moves, re-rendering it.
 - **Measure before merge:** drag on the docs/0041 §10 PR-page workload
   and on a body with a 2,000-line code block. If main-thread time per
@@ -253,30 +261,37 @@ between its two ends, so confinement is done by the participants.
 
 ### Measured
 
-Main-thread CPU per drawn frame, against `main` at 1f5bed3, on the
-container's hardware renderer (docs/0071 D10, integrated GPU). Both builds
-at opt-level 3 with debug assertions on, which the fixtures need. Each
-phase is 300 pointer events about 30 ms apart. The bar applied is one
-60 Hz frame, 16.7 ms.
+Main-thread CPU per drawn frame on the container's hardware renderer
+(docs/0071 D10, integrated GPU). Builds at opt-level 3 with debug
+assertions on, which the fixtures need. Each phase is 300 pointer events
+about 30 ms apart; two rounds per cell, with the three builds taking
+turns. The bar applied is one 60 Hz frame, 16.7 ms.
 
-| Page | Phase | `main` | With selection |
-|---|---|---|---|
-| Fixture PR #102 Conversation, 252 rows (three runs) | drag | 11.4 ms | 12.9 ms |
-| | scroll | 11.7–12.0 ms | 13.3–13.7 ms |
-| A body that is one 2,000-line code block, drag at its top | drag | no frame drawn | **206 ms** |
-| | scroll | 3.8 ms | 3.9 ms |
-| The same, drag at its end | drag | no frame drawn | **216 ms** |
-| | scroll | 3.7 ms | 3.9 ms |
+- `main`: 1f5bed3.
+- One run per block: selection with a code block as a single text (93af72e).
+- One run per line: selection as built.
 
-- **The PR page meets the bar.** Its frames cost about 1.5 ms more than on
-  `main` whether or not a drag is under way (an animation keeps that page
-  drawing): the price of the leaves, not of selecting.
-- **The 2,000-line code block does not.** Upstream tests every character
-  of a run holding an end of the selection with two
-  `TextLayout::position_for_index` calls, each of which scans the layout's
-  lines from the first. A code block is one run, so a drag frame costs
-  characters times lines, wherever in the block the drag is. The first
-  remedy above, one run per code line, removes both factors.
+| Page | Phase | `main` | One run per block | One run per line |
+|---|---|---|---|---|
+| Fixture PR #102 Conversation, 252 rows | drag | 9.5–9.7 ms | 10.7–11.2 ms | 10.9 ms |
+| | scroll | 9.9–10.0 ms | 11.3 ms | 11.2–12.2 ms |
+| A body that is one 2,000-line code block, drag at its top | drag | no frame drawn | **199–200 ms** | **4.2 ms** |
+| | scroll | 2.8–2.9 ms | 3.0–3.1 ms | 4.1–4.2 ms |
+| The same, drag at its end | drag | no frame drawn | **202–211 ms** | **4.0–4.1 ms** |
+| | scroll | 2.8–2.9 ms | 3.0–3.8 ms | 3.9–4.1 ms |
+
+- **Both workloads meet the bar.** The second remedy, bodies as their own
+  entities, is not needed.
+- **The PR page** costs 1.2 to 2 ms a frame more than on `main` whether or
+  not a drag is under way (an animation keeps that page drawing): the price
+  of the leaves, not of selecting.
+- **The 2,000-line block** drags in 4 ms where one run took 200 ms. The
+  price is paid on frames that select nothing: with 2,000 text elements to
+  lay out, scrolling it takes about 4 ms a frame, up to about 1 ms more
+  than as one text.
+- A third round ran while the host was busy with other work. It raised
+  every build's figures, `main`'s included, and is left out; its drag
+  figures with one run per line were 5.3 and 6.2 ms.
 
 ## 8. Accessibility
 
@@ -295,12 +310,14 @@ phase is 300 pointer events about 30 ms apart. The bar applied is one
 **Pure unit tests:** every row of §5; partial selection at each end;
 prefix only from the item start; nested lists; table cell clamp and
 tab/newline joining; code indentation preserved; multi-byte text;
-separators between bodies.
+separators between bodies. For preformatted leaves: line offsets, joining
+line ranges, and the newline test.
 
 **`#[gpui::test]`:** drag across two blocks; a drag into the next body
-copies only the first; double, triple and shift-click; drag over a link
-does not open it and a click does; Ctrl/Cmd+A and Ctrl/Cmd+C with a
-composer previously focused; Escape clears a selection; a refetch with the
+copies only the first; double, triple and shift-click; one run per code
+line, a drag across lines (an empty one included) and one inside a line;
+drag over a link does not open it and a click does; Ctrl/Cmd+A and
+Ctrl/Cmd+C with a composer previously focused; Escape clears a selection; a refetch with the
 same body keeps the selection; a selection change re-renders the page
 (retained mode); an empty preview has no selectable body.
 
