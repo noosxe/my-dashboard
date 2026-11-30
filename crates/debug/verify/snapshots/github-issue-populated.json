@@ -12,19 +12,6 @@
       "focused": false
     },
     {
-      "accesskit_id": "446623800721446608",
-      "role": "Button",
-      "label": "Refresh",
-      "bounds": {
-        "x": 1183.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
       "accesskit_id": "600532464688630867",
       "role": "ListItem",
       "label": "#201",
@@ -33,6 +20,32 @@
         "y": 23.0,
         "w": 36.0,
         "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1782952693837252735",
+      "role": "Button",
+      "label": "octo-dev mentioned this issue in Tracking: manifest consumers #57, open issue. Opens the issue.",
+      "bounds": {
+        "x": 288.0,
+        "y": 314.0,
+        "w": 655.0,
+        "h": 33.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1827196733481494467",
+      "role": "Button",
+      "label": "Comment",
+      "bounds": {
+        "x": 852.0,
+        "y": 821.0,
+        "w": 78.0,
+        "h": 24.0
       },
       "focusable": false,
       "focused": false
@@ -51,25 +64,25 @@
       "focused": false
     },
     {
-      "accesskit_id": "2154233659531290567",
-      "role": "Button",
-      "label": "Edit",
+      "accesskit_id": "3081042956885626310",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 1202.0,
-        "y": 321.0,
-        "w": 41.0,
-        "h": 24.0
+        "x": 301.0,
+        "y": 197.0,
+        "w": 629.0,
+        "h": 23.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "3367711313886809324",
+      "accesskit_id": "3841543728854951605",
       "role": "Button",
-      "label": "octo-dev mentioned this issue in Docs: manifest list syntax fixture-org/elsewhere#12, open issue. Opens in the browser.",
+      "label": "Someone mentioned this issue in Loader notes #77, open issue. Opens the issue.",
       "bounds": {
         "x": 288.0,
-        "y": 567.0,
+        "y": 612.0,
         "w": 655.0,
         "h": 33.0
       },
@@ -90,26 +103,13 @@
       "focused": false
     },
     {
-      "accesskit_id": "4188172024324115556",
+      "accesskit_id": "4095072409623003179",
       "role": "Button",
       "label": "Edit",
       "bounds": {
-        "x": 1202.0,
-        "y": 137.0,
+        "x": 738.0,
+        "y": 71.0,
         "w": 41.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4450656136715486881",
-      "role": "Button",
-      "label": "Add reaction",
-      "bounds": {
-        "x": 301.0,
-        "y": 232.0,
-        "w": 25.0,
         "h": 24.0
       },
       "focusable": true,
@@ -129,12 +129,25 @@
       "focused": false
     },
     {
-      "accesskit_id": "5412731508006973291",
+      "accesskit_id": "4732790997795136524",
+      "role": "MultilineTextInput",
+      "label": "Leave a comment",
+      "bounds": {
+        "x": 302.0,
+        "y": 716.0,
+        "w": 627.0,
+        "h": 96.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4777554316318036394",
       "role": "Button",
       "label": "Edit",
       "bounds": {
         "x": 1202.0,
-        "y": 238.0,
+        "y": 137.0,
         "w": 41.0,
         "h": 24.0
       },
@@ -142,7 +155,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "5900378271169252649",
+      "accesskit_id": "5913590029351403873",
       "role": "TextRun",
       "label": null,
       "bounds": null,
@@ -150,14 +163,27 @@
       "focused": false
     },
     {
-      "accesskit_id": "6930085363246487882",
+      "accesskit_id": "6691157860495743930",
       "role": "Button",
-      "label": "Lock",
+      "label": "octo-dev linked a pull request that will close this issue WIP: loader cleanup #103, draft pull request. Opens the pull request.",
       "bounds": {
-        "x": 955.0,
-        "y": 587.0,
-        "w": 46.0,
-        "h": 24.0
+        "x": 288.0,
+        "y": 657.0,
+        "w": 655.0,
+        "h": 33.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7022379983789865366",
+      "role": "Button",
+      "label": "octo-dev mentioned this issue in Docs: fix the manifest grammar example fixture-user/atlas#104, merged pull request. Opens the pull request.",
+      "bounds": {
+        "x": 288.0,
+        "y": 495.0,
+        "w": 655.0,
+        "h": 60.0
       },
       "focusable": true,
       "focused": false
@@ -176,42 +202,29 @@
       "focused": false
     },
     {
-      "accesskit_id": "7963281404471170740",
-      "role": "Button",
-      "label": "Open issue on GitHub",
+      "accesskit_id": "8809160811120945448",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 301.0,
+        "y": 197.0,
+        "w": 629.0,
+        "h": 23.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "8363984752960748936",
-      "role": "Group",
-      "label": null,
-      "bounds": {
-        "x": 272.0,
-        "y": 53.0,
-        "w": 987.0,
-        "h": 670.0
-      },
-      "focusable": true,
-      "focused": true
-    },
-    {
-      "accesskit_id": "9641990827884256065",
+      "accesskit_id": "10271047905937446856",
       "role": "Button",
-      "label": "Comment",
+      "label": "Refresh",
       "bounds": {
-        "x": 852.0,
-        "y": 821.0,
-        "w": 78.0,
+        "x": 1183.0,
+        "y": 69.0,
+        "w": 24.0,
         "h": 24.0
       },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     },
     {
@@ -223,19 +236,6 @@
         "y": 0.0,
         "w": 1276.0,
         "h": 773.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10510743232575347742",
-      "role": "Button",
-      "label": "octo-dev mentioned this issue in Tracking: manifest consumers #57, open issue. Opens the issue.",
-      "bounds": {
-        "x": 288.0,
-        "y": 314.0,
-        "w": 655.0,
-        "h": 33.0
       },
       "focusable": true,
       "focused": false
@@ -254,17 +254,17 @@
       "focused": false
     },
     {
-      "accesskit_id": "11208048672331363116",
-      "role": "Button",
-      "label": "Edit",
+      "accesskit_id": "11381359550689272174",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 412.0,
-        "y": 151.0,
-        "w": 41.0,
-        "h": 24.0
+        "x": 272.0,
+        "y": 53.0,
+        "w": 987.0,
+        "h": 670.0
       },
       "focusable": true,
-      "focused": false
+      "focused": true
     },
     {
       "accesskit_id": "11447690740305500471",
@@ -280,39 +280,39 @@
       "focused": false
     },
     {
-      "accesskit_id": "12556567642558995348",
-      "role": "ComboBox",
-      "label": "Close reason",
+      "accesskit_id": "11454679481187848429",
+      "role": "Button",
+      "label": "Edit",
       "bounds": {
-        "x": 955.0,
-        "y": 444.0,
-        "w": 288.0,
+        "x": 1202.0,
+        "y": 321.0,
+        "w": 41.0,
         "h": 24.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "12569334267593046612",
+      "accesskit_id": "11705130028162772903",
       "role": "Button",
-      "label": "Someone mentioned this issue in Loader notes #77, open issue. Opens the issue.",
+      "label": "Edit",
       "bounds": {
-        "x": 288.0,
-        "y": 612.0,
-        "w": 655.0,
-        "h": 33.0
+        "x": 412.0,
+        "y": 151.0,
+        "w": 41.0,
+        "h": 24.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "12717392378116554546",
+      "accesskit_id": "12008490355785675217",
       "role": "Button",
-      "label": "Edit",
+      "label": "Add reaction",
       "bounds": {
-        "x": 738.0,
-        "y": 71.0,
-        "w": 41.0,
+        "x": 301.0,
+        "y": 232.0,
+        "w": 25.0,
         "h": 24.0
       },
       "focusable": true,
@@ -327,6 +327,19 @@
         "y": 22.0,
         "w": 24.0,
         "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13086664848858265932",
+      "role": "Button",
+      "label": "octo-dev mentioned this issue in Docs: manifest list syntax fixture-org/elsewhere#12, open issue. Opens in the browser.",
+      "bounds": {
+        "x": 288.0,
+        "y": 567.0,
+        "w": 655.0,
+        "h": 33.0
       },
       "focusable": true,
       "focused": false
@@ -358,14 +371,40 @@
       "focused": false
     },
     {
-      "accesskit_id": "14635110165611492447",
-      "role": "MultilineTextInput",
-      "label": "Leave a comment",
+      "accesskit_id": "13831283839411332333",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 302.0,
-        "y": 716.0,
-        "w": 627.0,
-        "h": 96.0
+        "x": 301.0,
+        "y": 415.0,
+        "w": 629.0,
+        "h": 23.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13965469470089224416",
+      "role": "Button",
+      "label": "Edit",
+      "bounds": {
+        "x": 1202.0,
+        "y": 238.0,
+        "w": 41.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14149485885104690604",
+      "role": "ComboBox",
+      "label": "Close reason",
+      "bounds": {
+        "x": 955.0,
+        "y": 444.0,
+        "w": 288.0,
+        "h": 24.0
       },
       "focusable": true,
       "focused": false
@@ -397,29 +436,16 @@
       "focused": false
     },
     {
-      "accesskit_id": "15418948399233838937",
-      "role": "Button",
-      "label": "octo-dev linked a pull request that will close this issue WIP: loader cleanup #103, draft pull request. Opens the pull request.",
+      "accesskit_id": "15857072575486221427",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 288.0,
-        "y": 657.0,
-        "w": 655.0,
-        "h": 33.0
+        "x": 301.0,
+        "y": 415.0,
+        "w": 629.0,
+        "h": 23.0
       },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15750170522527960373",
-      "role": "Button",
-      "label": "octo-dev mentioned this issue in Docs: fix the manifest grammar example fixture-user/atlas#104, merged pull request. Opens the pull request.",
-      "bounds": {
-        "x": 288.0,
-        "y": 495.0,
-        "w": 655.0,
-        "h": 60.0
-      },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
@@ -436,13 +462,39 @@
       "focused": false
     },
     {
-      "accesskit_id": "16815749773824791829",
+      "accesskit_id": "15908740839473513184",
       "role": "Button",
       "label": "Add reaction",
       "bounds": {
         "x": 301.0,
         "y": 450.0,
         "w": 25.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16230531184903045744",
+      "role": "Button",
+      "label": "Lock",
+      "bounds": {
+        "x": 955.0,
+        "y": 587.0,
+        "w": 46.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16635295832539065812",
+      "role": "Button",
+      "label": "Close issue",
+      "bounds": {
+        "x": 955.0,
+        "y": 476.0,
+        "w": 87.0,
         "h": 24.0
       },
       "focusable": true,
@@ -462,13 +514,13 @@
       "focused": false
     },
     {
-      "accesskit_id": "17145368669369598174",
+      "accesskit_id": "17787705509687170988",
       "role": "Button",
-      "label": "Close issue",
+      "label": "Open issue on GitHub",
       "bounds": {
-        "x": 955.0,
-        "y": 476.0,
-        "w": 87.0,
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
         "h": 24.0
       },
       "focusable": true,
