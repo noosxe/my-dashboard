@@ -27,6 +27,10 @@ notification page draws metadata only, with no Markdown body, so there
 is nothing to do there; its hand-off lands on the PR or issue page.
 Text editors already select and copy.
 
+A body with no text (an empty one, such as the preview of an empty draft,
+or one holding only a rule) has nothing to select: it is drawn without the
+selectable wrapper.
+
 ## 3. Verified upstream facts
 
 Read in the pinned checkouts: gpui-component v0.11.0 (`e97fe438`) and
@@ -77,6 +81,7 @@ gpui-fast 0.1.19.
 
 **gpui**
 
+- `KeyBinding::new` in gpui-fast does not accept `secondary-`: it panics.
 - `InteractiveText::on_click` fires when press and release fall in the
   same link range, so dragging across part of a link also opens it.
 - `StyledText` has no a11y node. `InteractiveText` is a `Label`. So
@@ -86,19 +91,25 @@ gpui-fast 0.1.19.
 
 | Gesture | Result |
 |---|---|
-| Drag | selects from press to pointer, across blocks and across bodies; auto-scrolls at the edges |
+| Drag | selects from press to pointer, across the blocks of the body pressed and never outside it; auto-scrolls at the edges |
 | Double-click | word |
 | Triple-click | logical line: a whole paragraph, heading or table cell; one line of a code block |
-| Shift-click | extends the current selection |
+| Shift-click | extends the current selection, within its body |
 | Cmd/Ctrl+C | copies the selection |
 | Cmd/Ctrl+A | selects the whole body last pressed, never the page; no effect if no body has focus |
-| Escape | with selected text, clears it; otherwise does what it does today |
+| Escape | in a body with selected text, clears it and nothing else; otherwise does what it does today |
 | Press elsewhere | clears the selection |
 
 - Pressing in a body focuses it (not a tab stop). Without this, a
   focused composer would keep receiving Cmd/Ctrl+C and Cmd/Ctrl+A.
-- A selection across bodies copies body text only: no author names, no
-  timestamps.
+- **One selection, one body.** A drag that starts in a body stays in it:
+  over the next body, an author line or the diff, it adds nothing from
+  there. A drag that starts on a diff line stays the diff's. A desktop app
+  keeps its contexts apart, unlike a web page, so a copy never mixes one
+  comment's text with another's or with code from the diff.
+- Escape in a body never closes or navigates a page. How the pages
+  themselves respond to Escape is
+  [#976](https://github.com/noosxe/my-dashboard/issues/976).
 - The pointer is an I-beam over body text and a hand over links.
 - No context menu in this version (§10, Q2).
 
@@ -110,8 +121,9 @@ gpui-fast 0.1.19.
 - **Task-list markers** are read-only glyphs today and stay so. They are
   not selectable runs; their marker appears in the copied text.
 - **Images** are already alt-text links (docs/0017) and copy as such.
-- **Inline code** is part of its paragraph's run. Its tint stays
-  translucent so the selection shows through.
+- **Inline code** is part of its paragraph's run. Its tint paints over
+  the selection, so it is the text colour at 6%: the selection shows
+  through, which it does not through a surface colour such as `muted`.
 - **Code blocks** select like any text, whitespace preserved.
 - **Tables:** when both ends of a drag are in one cell, only that cell
   is selected. Otherwise the selection runs in reading order (left to
@@ -136,7 +148,7 @@ Plain rendered text, composed from the `Block` tree. Not Markdown source.
 | Table | cells joined by tab, rows by newline |
 | Rule | nothing |
 
-Separators: a blank line between blocks and between bodies, a single
+Separators: a blank line between blocks, a single
 newline between list items and table rows. A list or task prefix is
 added only when the selection includes the item's first character.
 Leading whitespace is kept; trailing newlines are removed.
@@ -150,8 +162,8 @@ A new module tree, `crates/modules/github/src/markdown/selection/`
 call sites):
 
 - **`SelectableBody`**, a wrapper element around the rendered block
-  tree. It owns the registration: one `TextSelectionHandle`, one
-  `document_order`.
+  tree. It owns the registration: one `TextSelectionHandle`. A body with
+  no leaves gets neither wrapper nor handle registration.
 - **Leaves.** Each text node becomes a small element around the existing
   `StyledText` / `InteractiveText`. At build time it hands the wrapper
   its text, its `TextLayout` handle, its separator, prefix and table
@@ -174,15 +186,19 @@ call sites):
   comment's **node id**, not its list index (the newest-100 window shifts
   indices). A handle is replaced only when its body text changes, so a
   background refetch does not drop a selection.
-- `document_order` follows the on-screen order of the bodies. It must be
-  set: with the default, bodies would join in no defined order.
+- Bodies are given no `document_order`. Only the body a selection started
+  in reports text (D4), so the order in which bodies would join never
+  matters.
 - Each page handles `Copy` itself and writes `selected_text` without
   `Root`'s full trim, propagating when it is empty.
-- The body has its own key context for SelectAll (`secondary-a`).
-- Escape: each page's dismiss handler first checks
-  `TextSelection::selected_text`; if it is not empty, it clears the
-  selection and stops. `has_selection` is not usable here, since a plain
-  click on text already counts.
+- The body has its own key context, `MarkdownBody`, for SelectAll and
+  Escape. SelectAll is bound per platform, `cmd-a` on macOS and `ctrl-a`
+  elsewhere, because `secondary-a` panics (§3).
+- Escape is the body's own action: with
+  `TextSelection::selected_text` empty it propagates, otherwise it clears
+  the selection and stops. `has_selection` is not usable here, since a
+  plain click on text already counts. The pages' dismiss handlers are
+  untouched.
 
 ### D3 — Repaint (docs/0086 §3)
 
@@ -190,6 +206,27 @@ Each handle is subscribed once; the callback calls `cx.notify()` on the
 page entity that draws the bodies. Select-all and Escape notify the same
 way. No new `Window::refresh`, and neither `SelectableText` nor
 `refresh_window_on_change` is used.
+
+### D4 — Keeping a selection in its context
+
+The window's selection is geometric and offers a drag to every participant
+between its two ends, so confinement is done by the participants.
+
+- **A body** reports selected ranges only when it holds the anchor and the
+  press landed inside it. A press beside every participant, which the
+  window hands to a neighbour, therefore selects nothing.
+- **The diff** around the thread cards is upstream's participant. The
+  window gives the moving end of a drag to the smallest participant under
+  the pointer, and the diff drops its whole selection when that is not the
+  diff itself. So the diff is wrapped in a press guard: while a press that
+  started outside them is held, the cards' bodies register in a separate
+  selection scope, where the drag cannot see them. They stay registered,
+  because dropping a participant makes the window clear any selection it
+  was an end of.
+- Not covered: a Shift-click on a card clears a diff selection instead of
+  extending it. The window picks the end point on the press itself, before
+  the card can stand aside
+  ([#978](https://github.com/noosxe/my-dashboard/issues/978)).
 
 ### Alternatives
 
@@ -233,45 +270,40 @@ prefix only from the item start; nested lists; table cell clamp and
 tab/newline joining; code indentation preserved; multi-byte text;
 separators between bodies.
 
-**`#[gpui::test]`:** drag across two blocks and across two bodies;
-double, triple and shift-click; drag over a link does not open it and a
-click does; Ctrl/Cmd+A and Ctrl/Cmd+C with a composer previously
-focused; Escape clears before dismissing; a refetch with the same body
-keeps the selection; a selection change re-renders the page (retained
-mode).
+**`#[gpui::test]`:** drag across two blocks; a drag into the next body
+copies only the first; double, triple and shift-click; drag over a link
+does not open it and a click does; Ctrl/Cmd+A and Ctrl/Cmd+C with a
+composer previously focused; Escape clears a selection; a refetch with the
+same body keeps the selection; a selection change re-renders the page
+(retained mode); an empty preview has no selectable body.
 
-**Files tab:** a drag that starts on a diff line and ends in a thread
-card, and the reverse, copies both in screen order; the diff's own
-selection and copy still work.
+**Files tab:** a drag from a diff line into a thread card keeps the diff's
+selection and copies only diff lines; a drag from a card onto a diff line
+copies only the card; select-all in a card takes the card, not the diff;
+the diff's own selection and copy still work.
 
-**Container receipts** (docs/0071). The bridge cannot do this yet and is
-extended in the implementation PR:
+**Container receipts** (docs/0071). The bridge drives these (docs/0010
+D13): a held-button `mouse move`, click-count and modifier flags, and
+verbs that read and assert the window's selected text. Fixture PR #122 has
+a description with every element of §5, a comment after it and a review
+thread with a suggestion between diff lines.
+`crates/debug/verify/body-selection.txt` is the drag-and-assert script.
+With it go the goldens, `audit`, and critique frames of a selection over
+code, a table, inline code and a link, in a light and a dark theme.
 
-- `mouse move` reports no pressed button, which ends a selection drag;
-  it needs a held-button option.
-- The CLI needs click-count and modifier flags (the protocol has them).
-- A verb that returns the window's selected text, so receipts can assert
-  it.
+## 10. Questions, as settled
 
-The synthetic fixtures get one body with every element of §5. Receipts:
-a drag-and-assert script, goldens, `audit`, and critique frames of a
-selection over code, a table, inline code and a link, in a light and a
-dark theme.
-
-## 10. Open questions
-
-Each has a recommendation that holds unless changed in review.
-
-1. **Escape order.** Should Escape clear a selection before closing the
-   page? *Recommended: yes*, matching "Escape closes the topmost thing
-   first". The cost is a second press to leave.
-2. **Context menu.** Is right-click → Copy needed in the first version?
-   *Recommended: no*; keyboard copy first, menu filed as deferred.
-3. **Quotes.** Should copied quote lines carry `> `? *Recommended: no*,
-   to keep "rendered text" consistent.
-4. **Cross-body selection.** Allow it (upstream's behaviour), or confine
-   a drag to one body? *Recommended: allow.* Confining it means
-   filtering the other participants by hand.
+1. **Escape.** In a body with selected text, Escape clears it and stops
+   there: that press closes nothing. With no selected text the key goes on
+   up. Closing pages with Escape is not part of this design
+   ([#976](https://github.com/noosxe/my-dashboard/issues/976)).
+2. **Context menu.** Not in this version: keyboard copy first, the menu is
+   deferred.
+3. **Quotes.** Copied quote lines carry no `> `, to keep "rendered text"
+   consistent.
+4. **Cross-body selection.** Not allowed: a drag is confined to the body,
+   or the diff, where it started (§4, D4). Upstream would allow it; a
+   desktop app keeps its contexts apart.
 
 ## 11. Non-goals
 

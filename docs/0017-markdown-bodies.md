@@ -1,5 +1,11 @@
 # 0017 — GitHub module: markdown rendering for PR bodies
 
+> **Amended by 0087:** bodies are selectable and copyable. Each text node
+> of D3 is drawn by a selectable leaf, and a body is one participant of the
+> window's selection. A link opens only on a plain click, not at the end of
+> a drag (D5). Leaves are `{card-id}-text-{n}` and all of them reach the
+> a11y tree (D7's `{card-id}-p-{n}` ids are gone).
+
 ## 1. Context & problem
 
 The PR detail page (0016) renders the description, comment, and review bodies
