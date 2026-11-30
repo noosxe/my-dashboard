@@ -298,7 +298,8 @@ Implementation notes beyond the design text:
   rail picker (`DismissIssueSurface`). It leaves the title, description,
   row and comment editors open, so typed text is never lost to it, and it
   never closes the page: navigation has its own keys (0048). With nothing
-  to dismiss it does nothing.
+  to dismiss it does nothing. A rail picker closes although its ticks and
+  filter query are unsaved: neither is written text.
 - **Picker failure copy**: a failed source fetch renders its message in
   the panel (danger) with Cancel still live — mirroring the files
   sidebar's failure treatment (0018).

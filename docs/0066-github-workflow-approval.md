@@ -159,7 +159,9 @@ cached, deduped):
   **Approve…**, which opens an inline review panel under the row listing the
   pending environments (all preselected), an optional comment, any prior
   reviews, and **Approve** / **Reject** / **Cancel**. Reject lives in that
-  panel, not on the row. The POST sends every selected
+  panel, not on the row. Escape closes the panel only while the comment box
+  is empty, so a typed comment is not lost to it (0043 D7). The POST sends
+  every selected
   `environment_id`, the chosen `state`, and `comment` — the wire comment is
   always non-empty: the UI text if given, else `"Approved via my-dashboard"` /
   `"Rejected via my-dashboard"` (the API requires the field; we never send a

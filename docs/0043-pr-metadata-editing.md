@@ -254,6 +254,15 @@ and thread-comment editors and the line and reply composers stay open;
 their Cancel buttons close them. Menus and popovers dismiss themselves,
 before anything under them. With nothing to dismiss, Escape does nothing.
 
+Two surfaces hold unsaved input without being editors:
+
+- **Rail pickers** close on Escape, as pickers do. What is lost is a set
+  of ticks and a filter query, not written text.
+- **The gated-runs review panel** (0066 D4) has a comment box. Escape
+  closes the panel while the box is empty or holds only whitespace; with
+  text in it the panel counts as an editor and stays, and Escape goes on
+  to the surfaces below it.
+
 Leaving the page with unsent review drafts (queued review comments, the
 finish-review summary, or text in the line composer) asks first. An inline
 confirm asks "Discard N review drafts?" with **Discard** and **Keep
