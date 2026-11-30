@@ -1,6 +1,6 @@
 //! Gestures on a rendered body, through the window's selection layer.
 
-use std::sync::Arc;
+use std::{rc::Rc, sync::Arc};
 
 use gpui::{
     Context, IntoElement, Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, ParentElement,
@@ -34,26 +34,11 @@ impl Render for Bodies {
                     .iter()
                     .enumerate()
                     .map(|(ix, (blocks, selection))| {
-                        let order = ix as u64;
-                        render_blocks(blocks, &format!("body-{ix}"), Some((selection, order)), cx)
+                        render_blocks(blocks, &format!("body-{ix}"), Some(selection), cx)
                     }),
             ),
         )
     }
-}
-
-/// As a page does: a changed selection re-renders what draws it.
-fn notify_on_change<V: 'static>(selection: &BodySelection, cx: &mut Context<V>) {
-    let view = cx.entity().downgrade();
-    selection
-        .handle
-        .subscribe(
-            move |_, cx| {
-                let _ = view.update(cx, |_, cx| cx.notify());
-            },
-            cx,
-        )
-        .detach();
 }
 
 fn open<'a>(
@@ -61,19 +46,23 @@ fn open<'a>(
     cx: &'a mut TestAppContext,
 ) -> (Vec<BodySelection>, &'a mut VisualTestContext) {
     cx.update(gpui_component::init);
-    let bodies: Vec<_> = sources
+    let parsed: Vec<_> = sources
         .iter()
-        .map(|source| {
-            let blocks = parse_markdown_in_repo(source, None);
-            (blocks, cx.update(BodySelection::new))
-        })
+        .map(|source| parse_markdown_in_repo(source, None))
         .collect();
-    let selections = bodies.iter().map(|(_, s)| s.clone()).collect();
-    let (_, cx) = cx.add_window_view(|_, cx| {
-        for (_, selection) in &bodies {
-            notify_on_change(selection, cx);
-        }
+    let (view, cx) = cx.add_window_view(|_, cx| {
+        let owner = cx.entity_id();
+        let bodies = parsed
+            .into_iter()
+            .map(|blocks| {
+                let selection = BodySelection::new(&blocks, owner, None, cx);
+                (blocks, selection)
+            })
+            .collect();
         Bodies { bodies }
+    });
+    let selections = view.read_with(cx, |view, _| {
+        view.bodies.iter().map(|(_, s)| s.clone()).collect()
     });
     draw(cx);
     (selections, cx)
@@ -210,12 +199,7 @@ fn a_drag_inside_a_cell_stays_in_it(cx: &mut TestAppContext) {
 #[gpui::test]
 fn select_all_takes_the_body_and_a_press_clears_it(cx: &mut TestAppContext) {
     let (bodies, cx) = open(&["- a\n- b", "other"], cx);
-    cx.update(|window, cx| {
-        bodies[0].select_all(cx);
-        // The caller notifies; the handle says nothing of its own.
-        #[allow(clippy::disallowed_methods)] // no page to notify here
-        window.refresh();
-    });
+    cx.update(|window, cx| bodies[0].select_all(window, cx));
     draw(cx);
     assert_eq!(selected(cx), "- a\n- b");
     assert_eq!(bodies[0].state.borrow().ranges.len(), 2);
@@ -285,12 +269,11 @@ fn every_element_is_drawn_in_plan_order(cx: &mut TestAppContext) {
 #[gpui::test]
 fn the_raw_fallback_selects_as_one_leaf(cx: &mut TestAppContext) {
     cx.update(gpui_component::init);
-    let selection = cx.update(BodySelection::new);
-    let held = selection.clone();
-    let (_, cx) = cx.add_window_view(|_, cx| {
-        notify_on_change(&held, cx);
-        Raw(held)
+    let (view, cx) = cx.add_window_view(|_, cx| {
+        let owner = cx.entity_id();
+        Raw(BodySelection::new(&[], owner, None, cx))
     });
+    let selection = view.read_with(cx, |view, _| view.0.clone());
     draw(cx);
     drag(at(&selection, 0, 0), at(&selection, 0, 5), cx);
     assert_eq!(selected(cx), "**raw");
@@ -303,6 +286,15 @@ impl Render for Raw {
         div()
             .size_full()
             .child(TextSelectionLayer)
-            .child(render_raw("**raw** body", "raw", Some((&self.0, 0))))
+            .child(render_raw("**raw** body", "raw", Some(&self.0)))
     }
+}
+
+#[gpui::test]
+fn a_re_render_does_not_plan_again(cx: &mut TestAppContext) {
+    let (bodies, cx) = open(&[BODY], cx);
+    let body = &bodies[0];
+    // A drag re-renders the view on every move.
+    drag(at(body, ALPHA, 0), at(body, ALPHA, 5), cx);
+    assert!(Rc::ptr_eq(&body.state.borrow().leaves, &body.leaves));
 }

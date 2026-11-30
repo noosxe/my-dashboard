@@ -22,6 +22,7 @@ use dashboard_core::ui::{empty_state, page_canvas, page_title, section_header};
 use gpui::prelude::FluentBuilder as _;
 use gpui::*;
 
+use gpui_component::input::Copy;
 use gpui_component::{
     ActiveTheme, Disableable, Icon, IconName, Sizable as _,
     avatar::Avatar,
@@ -52,6 +53,7 @@ use std::time::Duration;
 /// the fade clears it (GitHub-like flash).
 pub(crate) const ANCHOR_FADE: Duration = Duration::from_secs(3);
 
+mod body_selection;
 mod branch_chip;
 mod card_menu;
 mod catch_up;
@@ -797,6 +799,8 @@ pub(crate) struct PrDetailPage {
     /// Parsed markdown bodies (docs/0017 D6) keyed by card id — rebuilt
     /// whenever a detail payload lands, never re-parsed per frame.
     pub(crate) md: BTreeMap<String, Arc<[markdown::Block]>>,
+    /// docs/0087 D2: the selectable bodies, by node id.
+    pub(crate) bodies: markdown::PageBodies,
     /// docs/0026 D9 (#154): the notification hand-off's comment anchor —
     /// see [`CommentAnchor`]. `Idle` unless opened from the jump.
     pub(crate) anchor: CommentAnchor,
@@ -1012,6 +1016,7 @@ impl PrDetailPage {
             files_handle_focus,
             files_sidebar_px,
             md: BTreeMap::new(),
+            bodies: Default::default(),
             anchor: anchor.map_or(CommentAnchor::Idle, CommentAnchor::Pending),
             timeline_scroll,
             timeline_anchor: None,
@@ -1126,6 +1131,8 @@ impl PrDetailPage {
         } else {
             page.fetch_detail(Origin::new(Surface::PrPage, Trigger::ViewShown), cx);
         }
+        // A stale cached document draws as raw text until its read lands.
+        page.sync_bodies(cx);
         page
     }
 
@@ -1298,6 +1305,7 @@ impl PrDetailPage {
             // Thread keys live in the same cache — a detail
             // refetch wipes it, so re-fold them (0030 D1).
             self.extend_threads_md();
+            self.sync_bodies(cx);
             // 0019 D4: a delete confirm whose node is gone with the new
             // payload has nothing left to confirm. An editor stays open
             // under a "deleted on GitHub" notice instead: dropping it
@@ -2449,6 +2457,7 @@ impl PrDetailPage {
                     );
                     self.threads.land(t);
                     self.extend_threads_md();
+                    self.sync_bodies(cx);
                 }
                 Err(message) => self.threads.fail(message),
             }
@@ -4879,7 +4888,7 @@ impl PrDetailPage {
                     author_avatar.as_deref(),
                     relative_age(d.created_at.as_deref()),
                     d.body.as_deref().filter(|b| !b.trim().is_empty()),
-                    self.md.get("pr-description").map(Arc::as_ref),
+                    self.bodies.view(&d.id, self.md.get("pr-description")),
                     None,
                     // docs/0023 D3 (#196): the body's chips row; #790: a
                     // muted "No description" when there is neither a body
@@ -4992,7 +5001,7 @@ impl PrDetailPage {
                         c.author.as_ref().map(|a| a.avatar_url.as_str()),
                         age,
                         Some(c.body.as_str()),
-                        self.md.get(&key).map(Arc::as_ref),
+                        self.bodies.view(&c.id, self.md.get(&key)),
                         None,
                         // docs/0023 D3 (#196): the comment's chips row.
                         self.render_reaction_row(
@@ -5103,7 +5112,7 @@ impl PrDetailPage {
                         r.author.as_ref().map(|a| a.avatar_url.as_str()),
                         age,
                         r.body.as_deref().filter(|b| !b.is_empty()),
-                        self.md.get(&key).map(Arc::as_ref),
+                        self.bodies.view(&r.id, self.md.get(&key)),
                         // 0019 D4: the state badge beside the author; the
                         // actions ride the trailing edge (#789).
                         badge,
@@ -5372,7 +5381,13 @@ impl Render for PrDetailPage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
+            .capture_action(cx.listener(Self::copy_across_the_diff))
+            .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
             .on_action(cx.listener(|this, _: &DismissPrPage, window, cx| {
+                // docs/0087 D2: selected text goes first.
+                if markdown::clear_selection(window, cx) {
+                    return;
+                }
                 // docs/0043 D7 (0022 §11): Esc cancels the topmost
                 // surface and only closes the page when nothing is open.
                 if !this.cancel_top_editor(window, cx) {
@@ -5991,7 +6006,7 @@ pub(crate) fn body_card(
     avatar: Option<&str>,
     age: String,
     body: Option<&str>,
-    md: Option<&[markdown::Block]>,
+    md: markdown::BodyView<'_>,
     trailing: Option<AnyElement>,
     // docs/0023 D3 — the chips row under the body (reactions). Cards
     // without reactions pass `None`.
@@ -6042,9 +6057,9 @@ pub(crate) fn body_card(
         .when_some(body, |card, body| {
             // Markdown when the detail payload was parsed (0017); the raw
             // text fallback only fires if the cache somehow missed.
-            let body_child = match md {
-                Some(blocks) => markdown::render_blocks(blocks, id, None, cx),
-                None => markdown::render_raw(body, id, None),
+            let body_child = match md.blocks {
+                Some(blocks) => markdown::render_blocks(blocks, id, md.selected, cx),
+                None => markdown::render_raw(body, id, md.selected),
             };
             card.child(
                 div()

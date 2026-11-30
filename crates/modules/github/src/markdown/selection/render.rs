@@ -5,8 +5,10 @@ use std::{cell::RefCell, ops::Range, rc::Rc};
 
 use gpui::{
     AnyElement, Bounds, Div, HighlightStyle, InteractiveElement, IntoElement, ParentElement,
-    Pixels, SharedString, Styled, StyledText, div, point,
+    Pixels, SharedString, StatefulInteractiveElement, Styled, StyledText, accesskit::Role, div,
+    point,
 };
+use gpui_component::input::SelectAll;
 
 use super::{
     body::SelectableBody,
@@ -90,23 +92,30 @@ fn row_cells(children: &[Bounds<Pixels>]) -> Vec<Bounds<Pixels>> {
         .collect()
 }
 
+/// The key context of a selectable body: Cmd/Ctrl+A there selects it.
+pub(super) const KEY_CONTEXT: &str = "MarkdownBody";
+
 /// Draws `blocks` through `build`, which must take their leaves in plan
-/// order. With a selection and its place among the page's bodies the result
-/// selects and copies; without, it only draws.
+/// order. With a selection, which must be the one made for `blocks`, the
+/// result selects and copies; without, it only draws.
 pub(crate) fn render(
     blocks: &[Block],
     id_prefix: &str,
-    selected: Option<(&BodySelection, u64)>,
+    selected: Option<&BodySelection>,
     build: impl FnOnce(&mut LeafBuilder) -> AnyElement,
 ) -> AnyElement {
-    render_leaves(plan(blocks).into(), id_prefix, selected, build)
+    let leaves = match selected {
+        Some(selection) => selection.leaves.clone(),
+        None => plan(blocks).into(),
+    };
+    render_leaves(leaves, id_prefix, selected, build)
 }
 
 /// A body shown as unparsed text: one leaf.
 pub(crate) fn render_raw(
     body: &str,
     id_prefix: &str,
-    selected: Option<(&BodySelection, u64)>,
+    selected: Option<&BodySelection>,
 ) -> AnyElement {
     let leaf = Leaf {
         text: body.to_string().into(),
@@ -125,30 +134,35 @@ pub(crate) fn render_raw(
 fn render_leaves(
     leaves: Rc<[Leaf]>,
     id_prefix: &str,
-    selected: Option<(&BodySelection, u64)>,
+    selected: Option<&BodySelection>,
     build: impl FnOnce(&mut LeafBuilder) -> AnyElement,
 ) -> AnyElement {
-    if let Some((selection, _)) = selected {
+    if let Some(selection) = selected {
         selection.state.borrow_mut().leaves = leaves.clone();
     }
     let mut builder = LeafBuilder {
         id_prefix: id_prefix.to_string().into(),
         leaves,
         next: 0,
-        state: selected.map(|(selection, _)| selection.state.clone()),
+        state: selected.map(|selection| selection.state.clone()),
     };
     let child = build(&mut builder);
     debug_assert_eq!(builder.next, builder.leaves.len(), "leaves left undrawn");
-    let Some((selection, document_order)) = selected else {
+    let Some(selection) = selected else {
         return child;
     };
+    let all = selection.clone();
+    // A focused element needs a role to have an a11y node (#360).
     div()
+        .id(SharedString::from(format!("{id_prefix}-body")))
+        .role(Role::Group)
         .w_full()
         .min_w_0()
+        .key_context(KEY_CONTEXT)
         .track_focus(&selection.focus)
+        .on_action(move |_: &SelectAll, window, cx| all.select_all(window, cx))
         .child(SelectableBody {
             selection: selection.clone(),
-            document_order,
             child,
         })
         .into_any_element()

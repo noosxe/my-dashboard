@@ -1626,7 +1626,9 @@ fn thread_comment(
     if row_is_edited(c.created_at.as_deref(), c.updated_at.as_deref()) {
         age.push_str(" (edited)");
     }
-    let blocks = page.md.get(&format!("thread-{ix}-comment-{m}")).cloned();
+    let body = page
+        .bodies
+        .view(&c.id, page.md.get(&format!("thread-{ix}-comment-{m}")));
     div()
         .id(SharedString::from(format!("pr-thread-{ix}-comment-{m}")))
         .w_full()
@@ -1734,9 +1736,9 @@ fn thread_comment(
                 ))
             },
         )
-        .children(blocks.map(|blocks| {
+        .children(body.blocks.map(|blocks| {
             let id = format!("pr-thread-{ix}-comment-{m}");
-            markdown::render_body(&blocks, &id, None, |leaves| {
+            markdown::render_body(blocks, &id, body.selected, |leaves| {
                 v_flex()
                     .w_full()
                     .min_w_0()

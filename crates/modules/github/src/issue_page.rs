@@ -26,6 +26,7 @@ use gpui::prelude::FluentBuilder as _;
 use gpui::*;
 use std::time::Duration;
 
+use gpui_component::input::Copy;
 use gpui_component::{
     ActiveTheme, Disableable, IconName, Sizable as _,
     avatar::Avatar,
@@ -132,6 +133,8 @@ pub(crate) struct IssueDetailPage {
     /// Parsed markdown bodies (0017) keyed by card id — rebuilt whenever
     /// a detail payload lands, never re-parsed per frame.
     md: BTreeMap<String, Arc<[markdown::Block]>>,
+    /// docs/0087 D2: the selectable bodies, by node id.
+    bodies: markdown::PageBodies,
     /// docs/0026 D9 (#154): the notification hand-off's comment anchor —
     /// see [`pr_page::CommentAnchor`]. `Idle` unless opened from the jump.
     pub(crate) anchor: CommentAnchor,
@@ -168,6 +171,7 @@ use crate::pickers::{
     assignee_rows, compute_replace_ids, label_rows, milestone_rows, picker_row_matches,
 };
 
+mod body_selection;
 mod detail_read;
 mod pause_gate;
 #[cfg(test)]
@@ -270,6 +274,7 @@ impl IssueDetailPage {
             timeline_edit: None,
             delete_confirm: None,
             md: BTreeMap::new(),
+            bodies: Default::default(),
             anchor: anchor.map_or(CommentAnchor::Idle, CommentAnchor::Pending),
             timeline_scroll,
             jump_done: Cell::new(false),
@@ -316,6 +321,8 @@ impl IssueDetailPage {
         } else {
             page.fetch_detail(Origin::new(Surface::IssuePage, Trigger::ViewShown), cx);
         }
+        // A stale cached document draws as raw text until its read lands.
+        page.sync_bodies(cx);
         page
     }
 
@@ -451,6 +458,7 @@ impl IssueDetailPage {
                 detail.labels.len()
             );
             self.md = build_issue_md_cache(&self.repo, &detail);
+            self.sync_bodies(cx);
             // 0019 D4 pattern: an editor/confirm whose node
             // is gone with the new payload has nothing left
             // to edit — drop it (deleted elsewhere, refetch race).
@@ -1835,7 +1843,7 @@ impl IssueDetailPage {
                     author_avatar.as_deref(),
                     relative_age(d.created_at.as_deref()),
                     d.body.as_deref(),
-                    self.md.get("issue-description").map(Arc::as_ref),
+                    self.bodies.view(&d.id, self.md.get("issue-description")),
                     edit,
                     self.render_reaction_row(
                         "issue-reaction-row",
@@ -1923,7 +1931,7 @@ impl IssueDetailPage {
                 c.author.as_ref().map(|a| a.avatar_url.as_str()),
                 age,
                 Some(c.body.as_str()),
-                self.md.get(&key).map(Arc::as_ref),
+                self.bodies.view(&c.id, self.md.get(&key)),
                 self.row_actions(
                     &key,
                     c.id.as_str(),
@@ -2985,7 +2993,12 @@ impl Render for IssueDetailPage {
             .role(accesskit::Role::Group)
             // 0022 D4/D5: an open editor or picker consumes Esc (its
             // Cancel); the page only closes when nothing is open.
+            .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
             .on_action(cx.listener(|this, _: &DismissIssuePage, window, cx| {
+                // docs/0087 D2: selected text goes first.
+                if markdown::clear_selection(window, cx) {
+                    return;
+                }
                 if !this.cancel_top_editor(window, cx) {
                     this.request_close(cx);
                 }

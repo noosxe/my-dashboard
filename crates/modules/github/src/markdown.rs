@@ -4,6 +4,8 @@
 //! containers set size/weight) and `InteractiveText` for link ranges.
 
 mod selection;
+#[cfg(test)]
+pub(crate) use selection::testing as selection_testing;
 
 use std::{ops::Range, sync::Arc};
 
@@ -15,7 +17,10 @@ use gpui_component::{ActiveTheme, h_flex, v_flex};
 use linkify::{LinkFinder, LinkKind};
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
-pub(crate) use selection::{BodySelection, LeafBuilder, render as render_body, render_raw};
+pub(crate) use selection::{
+    BodySelection, BodySource, BodyView, LeafBuilder, PageBodies, bind_keys, clear_selection,
+    copy_selection, render as render_body, render_raw,
+};
 
 /// One markdown document, folded from pulldown events into owned blocks
 /// (D2). Held across frames via the page-level cache — never re-parsed per
@@ -488,11 +493,11 @@ impl ParseState {
 /// Render blocks into a vertical stack (D4). `id_prefix` names the text
 /// nodes (`{prefix}-text-{n}`) — links are ranges inside those, invisible
 /// to the bridge's node dump (D7). `selected` makes the body selectable
-/// (docs/0087): its handle and its place among the page's bodies.
+/// (docs/0087); it must be the one made for `blocks`.
 pub(crate) fn render_blocks(
     blocks: &[Block],
     id_prefix: &str,
-    selected: Option<(&BodySelection, u64)>,
+    selected: Option<&BodySelection>,
     cx: &App,
 ) -> AnyElement {
     selection::render(blocks, id_prefix, selected, |leaves| {
