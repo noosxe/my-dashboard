@@ -251,6 +251,33 @@ between its two ends, so confinement is done by the participants.
   frame is not acceptable, in this order: one run per code line; each
   body as its own entity so a drag re-renders only bodies.
 
+### Measured
+
+Main-thread CPU per drawn frame, against `main` at 1f5bed3, on the
+container's hardware renderer (docs/0071 D10, integrated GPU). Both builds
+at opt-level 3 with debug assertions on, which the fixtures need. Each
+phase is 300 pointer events about 30 ms apart. The bar applied is one
+60 Hz frame, 16.7 ms.
+
+| Page | Phase | `main` | With selection |
+|---|---|---|---|
+| Fixture PR #102 Conversation, 252 rows (three runs) | drag | 11.4 ms | 12.9 ms |
+| | scroll | 11.7–12.0 ms | 13.3–13.7 ms |
+| A body that is one 2,000-line code block, drag at its top | drag | no frame drawn | **206 ms** |
+| | scroll | 3.8 ms | 3.9 ms |
+| The same, drag at its end | drag | no frame drawn | **216 ms** |
+| | scroll | 3.7 ms | 3.9 ms |
+
+- **The PR page meets the bar.** Its frames cost about 1.5 ms more than on
+  `main` whether or not a drag is under way (an animation keeps that page
+  drawing): the price of the leaves, not of selecting.
+- **The 2,000-line code block does not.** Upstream tests every character
+  of a run holding an end of the selection with two
+  `TextLayout::position_for_index` calls, each of which scans the layout's
+  lines from the first. A code block is one run, so a drag frame costs
+  characters times lines, wherever in the block the drag is. The first
+  remedy above, one run per code line, removes both factors.
+
 ## 8. Accessibility
 
 - Every leaf gets an id and the `Label` role, so plain paragraphs,
