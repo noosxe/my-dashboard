@@ -1,0 +1,264 @@
+{
+ "data": {
+  "rateLimit": null,
+  "repository": {
+   "autoMergeAllowed": false,
+   "mergeCommitAllowed": true,
+   "nameWithOwner": "fixture-user/beacon",
+   "pullRequest": {
+    "activity": {
+     "filteredCount": 0,
+     "nodes": []
+    },
+    "assignees": {
+     "nodes": [],
+     "totalCount": 0
+    },
+    "author": {
+     "avatarUrl": "https://avatars.invalid/octo-dev",
+     "login": "octo-dev"
+    },
+    "autoMergeRequest": null,
+    "baseRefName": "main",
+    "body": "## Selecting text\n\nThe loader reads each entry in order\nand stops at the first bad one.\\\nThis line follows a hard break.\n\nSome *emphasis*, some ~~struck~~ text, `inline_code()`, a [grammar link](https://example.com/grammar), https://example.com/autolink, a reference to #101 and an image: ![manifest diagram](https://example.com/diagram.png)\n\n- outer item\n  - nested item\n- second item\n\n1. first step\n2. second step\n\n- [x] done task\n- [ ] open task\n\n```rust\nfn load(path: &Path) -> Result<Manifest> {\n    let text = read(path)?;\n    if text.is_empty() {\n        return Err(Error::Empty);\n    }\n    parse_manifest(&text)\n}\n```\n\n> A quoted line.\n\n> [!WARNING]\n> Back up the manifest first.\n\n| Field | Type | Meaning |\n|---|---|---|\n| `name` | string | the entry's name |\n| `size` | integer | size in bytes |\n\n---\n\nClosing line after the rule.\n",
+    "changedFiles": 2,
+    "closedAt": null,
+    "comments": {
+     "nodes": [
+      {
+       "author": {
+        "avatarUrl": "https://avatars.invalid/reviewer-a",
+        "login": "reviewer-a"
+       },
+       "body": "A second body starts here.\n\nIt has two paragraphs.",
+       "createdAt": "2026-10-22T16:00:00Z",
+       "databaseId": 9001,
+       "id": "IC_1",
+       "reactionGroups": [
+        {
+         "content": "THUMBS_UP",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "THUMBS_DOWN",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "LAUGH",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "HOORAY",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "CONFUSED",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "HEART",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "ROCKET",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        },
+        {
+         "content": "EYES",
+         "reactors": {
+          "totalCount": 0
+         },
+         "viewerHasReacted": false
+        }
+       ],
+       "updatedAt": "2026-10-22T16:00:00Z",
+       "viewerCanDelete": false,
+       "viewerCanReact": true,
+       "viewerCanUpdate": false
+      }
+     ],
+     "totalCount": 1
+    },
+    "commits": {
+     "nodes": [
+      {
+       "commit": {
+        "abbreviatedOid": "0000001",
+        "author": {
+         "avatarUrl": "https://avatars.invalid/octo-dev",
+         "name": "octo-dev",
+         "user": {
+          "login": "octo-dev"
+         }
+        },
+        "committedDate": "2026-10-20T12:00:00Z",
+        "messageHeadline": "parser: accept trailing commas in manifest lists",
+        "oid": "0000001aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "signature": null,
+        "statusCheckRollup": {
+         "state": "SUCCESS"
+        },
+        "url": "https://github.com/fixture-user/beacon/commit/0000001"
+       }
+      }
+     ],
+     "totalCount": 1
+    },
+    "createdAt": "2026-10-19T12:00:00Z",
+    "events": {
+     "filteredCount": 0,
+     "nodes": []
+    },
+    "files": {
+     "totalCount": 2
+    },
+    "headRef": {
+     "id": "REF_122",
+     "name": "feature/trailing-commas"
+    },
+    "headRefName": "feature/trailing-commas",
+    "headRefOid": "000007abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "headRepository": {
+     "defaultBranchRef": {
+      "name": "main"
+     },
+     "viewerPermission": "ADMIN"
+    },
+    "id": "PR_122",
+    "isDraft": false,
+    "isInMergeQueue": false,
+    "isMergeQueueEnabled": false,
+    "labels": {
+     "nodes": [],
+     "totalCount": 0
+    },
+    "latestOpinionatedReviews": {
+     "nodes": []
+    },
+    "latestReviews": {
+     "nodes": []
+    },
+    "mergeQueueEntry": null,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "merged": false,
+    "mergedAt": null,
+    "mergedBy": null,
+    "milestone": null,
+    "number": 122,
+    "reactionGroups": [
+     {
+      "content": "THUMBS_UP",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "THUMBS_DOWN",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "LAUGH",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "HOORAY",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "CONFUSED",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "HEART",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "ROCKET",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     },
+     {
+      "content": "EYES",
+      "reactors": {
+       "totalCount": 0
+      },
+      "viewerHasReacted": false
+     }
+    ],
+    "references": {
+     "filteredCount": 0,
+     "nodes": []
+    },
+    "reviewDecision": null,
+    "reviewRequests": {
+     "nodes": [],
+     "totalCount": 0
+    },
+    "reviews": {
+     "nodes": [],
+     "totalCount": 0
+    },
+    "state": "OPEN",
+    "statusCheckRollup": null,
+    "timelineItems": {
+     "nodes": []
+    },
+    "title": "Docs: describe how the loader reads entries",
+    "url": "https://github.com/fixture-user/beacon/pull/122",
+    "viewerCanAssign": true,
+    "viewerCanClose": true,
+    "viewerCanDisableAutoMerge": false,
+    "viewerCanEnableAutoMerge": false,
+    "viewerCanLabel": true,
+    "viewerCanReact": true,
+    "viewerCanReopen": false,
+    "viewerCanUpdate": true,
+    "viewerCanUpdateBranch": false
+   },
+   "rebaseMergeAllowed": true,
+   "squashMergeAllowed": true,
+   "viewerDefaultMergeMethod": "MERGE",
+   "viewerPermission": "ADMIN"
+  }
+ }
+}

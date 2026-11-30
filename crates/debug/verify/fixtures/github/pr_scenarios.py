@@ -20,6 +20,7 @@ they read as a row that went stale after the list landed.
 from datetime import timedelta
 
 import pr_references
+from selection_scenario import SELECTION_PR, selection_pr, selection_threads
 
 OWNER = "fixture-user"
 REPO = "beacon"
@@ -911,6 +912,8 @@ class Timeline:
                     reviews=conn([self.review(1, "reviewer-a", "APPROVED", "", 50)]),
                 ),
             },
+            # docs/0087. Last, so the rows above it keep their ages.
+            SELECTION_PR: {"pr": selection_pr(self)},
         }
 
     def thread(self, i, path, line, hours, body, **over):
@@ -1150,7 +1153,7 @@ def write_pr_scenarios(write, now, iso):
     rows = [
         lane_row(scenario["pr"], line.ago(1 + i))
         for i, scenario in enumerate(scenarios.values())
-        if scenario["pr"]["number"] not in (GATED_ONLY_PR, THREADS_CAPPED_PR, THREADS_ERROR_PR, FILES_NOTICES_PR, READY_PR, CLOSED_PR, MERGED_GONE_PR, MERGED_FORK_PR, *NEW_ACTION_PRS)
+        if scenario["pr"]["number"] not in (GATED_ONLY_PR, THREADS_CAPPED_PR, THREADS_ERROR_PR, FILES_NOTICES_PR, READY_PR, CLOSED_PR, MERGED_GONE_PR, MERGED_FORK_PR, *NEW_ACTION_PRS, SELECTION_PR)
     ]
     error_row = lane_row(
         line.pull_request(missing, "Loader: a PR that fails its detail read"), line.ago(9)
@@ -1167,6 +1170,7 @@ def write_pr_scenarios(write, now, iso):
     rows.append(lane_row(scenarios[MERGED_FORK_PR]["pr"], line.ago(17)))
     for i, number in enumerate(NEW_ACTION_PRS):
         rows.append(lane_row(scenarios[number]["pr"], line.ago(18 + i)))
+    rows.append(lane_row(scenarios[SELECTION_PR]["pr"], line.ago(23)))
     write(
         f"graphql/RepoPulls.{REPO}.json",
         {
@@ -1191,6 +1195,7 @@ def write_pr_scenarios(write, now, iso):
 
     write("graphql/PrThreads.json", threads(0, []))
     write("graphql/PrThreads.101.json", threads(101, line.populated_threads()))
+    write(f"graphql/PrThreads.{SELECTION_PR}.json", threads(SELECTION_PR, selection_threads(line)))
 
     # #745: 130 threads upstream, the read carries the first 100 (two
     # here); the first thread has 130 comments, one carried.
