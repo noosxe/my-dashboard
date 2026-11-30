@@ -39,16 +39,6 @@ pub(crate) fn compose_all(leaves: &[Leaf]) -> String {
     compose(leaves, &ranges)
 }
 
-/// What one body hands to the window's selection. The window joins bodies
-/// with a single newline, so each ends with one of its own to leave a blank
-/// line between them.
-pub(crate) fn participant_text(mut composed: String) -> String {
-    if !composed.is_empty() {
-        composed.push('\n');
-    }
-    composed
-}
-
 /// What a page writes to the clipboard from the window's selected text.
 /// Only trailing newlines go: leading indentation is part of the selection.
 pub(crate) fn clipboard_text(mut selected: String) -> String {

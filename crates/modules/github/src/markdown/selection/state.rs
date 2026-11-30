@@ -45,11 +45,11 @@ pub(super) struct BodyState {
 impl BodyState {
     /// What this body adds to the window's selected text.
     fn copy_text(&self) -> String {
-        compose::participant_text(if self.all {
+        if self.all {
             compose::compose_all(&self.leaves)
         } else {
             compose::compose(&self.leaves, &self.ranges)
-        })
+        }
     }
 }
 

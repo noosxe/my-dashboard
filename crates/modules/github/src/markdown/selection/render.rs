@@ -11,6 +11,7 @@ use gpui::{
 use gpui_component::input::SelectAll;
 
 use super::{
+    bodies::clear_selection,
     body::SelectableBody,
     leaf::LeafElement,
     plan::{CellId, Leaf, Separator, plan},
@@ -92,7 +93,8 @@ fn row_cells(children: &[Bounds<Pixels>]) -> Vec<Bounds<Pixels>> {
         .collect()
 }
 
-/// The key context of a selectable body: Cmd/Ctrl+A there selects it.
+/// The key context of a selectable body: Cmd/Ctrl+A there selects it and
+/// Escape drops its selection.
 pub(super) const KEY_CONTEXT: &str = "MarkdownBody";
 
 /// Draws `blocks` through `build`, which must take their leaves in plan
@@ -161,6 +163,7 @@ fn render_leaves(
         .key_context(KEY_CONTEXT)
         .track_focus(&selection.focus)
         .on_action(move |_: &SelectAll, window, cx| all.select_all(window, cx))
+        .on_action(clear_selection)
         .child(SelectableBody {
             selection: selection.clone(),
             child,

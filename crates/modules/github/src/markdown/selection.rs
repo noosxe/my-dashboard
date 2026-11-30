@@ -15,8 +15,6 @@ mod state;
 #[cfg(test)]
 pub(crate) mod testing;
 
-pub(crate) use bodies::{
-    BodySource, BodyView, PageBodies, bind_keys, clear_selection, copy_selection,
-};
+pub(crate) use bodies::{BodySource, BodyView, PageBodies, bind_keys, copy_selection};
 pub(crate) use render::{LeafBuilder, render, render_raw};
 pub(crate) use state::BodySelection;

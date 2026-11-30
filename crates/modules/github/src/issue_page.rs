@@ -2995,10 +2995,6 @@ impl Render for IssueDetailPage {
             // Cancel); the page only closes when nothing is open.
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
             .on_action(cx.listener(|this, _: &DismissIssuePage, window, cx| {
-                // docs/0087 D2: selected text goes first.
-                if markdown::clear_selection(window, cx) {
-                    return;
-                }
                 if !this.cancel_top_editor(window, cx) {
                     this.request_close(cx);
                 }

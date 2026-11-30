@@ -588,11 +588,8 @@ impl Render for NewIssuePage {
             // D7: Esc always asks the host to close — the creator has no
             // nested editors for it to consume first.
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
-            .on_action(cx.listener(|this, _: &DismissNewIssuePage, window, cx| {
-                // docs/0087 D2: selected text goes first.
-                if !markdown::clear_selection(window, cx) {
-                    this.request_close(cx);
-                }
+            .on_action(cx.listener(|this, _: &DismissNewIssuePage, _, cx| {
+                this.request_close(cx);
             }))
             .size_full()
             .overflow_y_scroll()
