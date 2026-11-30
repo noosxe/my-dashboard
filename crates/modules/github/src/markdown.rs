@@ -19,7 +19,7 @@ use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 pub(crate) use selection::{
     BodySelection, BodySource, BodyView, LeafBuilder, PageBodies, bind_keys, copy_selection,
-    render as render_body, render_raw,
+    guard_presses, render as render_body, render_raw,
 };
 
 /// One markdown document, folded from pulldown events into owned blocks
