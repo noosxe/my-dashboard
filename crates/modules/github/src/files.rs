@@ -1735,23 +1735,22 @@ fn thread_comment(
             },
         )
         .children(blocks.map(|blocks| {
-            v_flex()
-                .w_full()
-                .min_w_0()
-                .text_sm()
-                .gap_1()
-                .children(blocks.iter().enumerate().map(|(b, block)| match block {
-                    markdown::Block::Code {
-                        lang: Some(lang),
-                        code,
-                    } if lang == "suggestion" => suggestion_card(ix, m, b, code, cx),
-                    _ => markdown::render_block(
-                        block,
-                        &format!("pr-thread-{ix}-comment-{m}-{b}"),
-                        cx,
-                    ),
-                }))
-                .into_any_element()
+            let id = format!("pr-thread-{ix}-comment-{m}");
+            markdown::render_body(&blocks, &id, None, |leaves| {
+                v_flex()
+                    .w_full()
+                    .min_w_0()
+                    .text_sm()
+                    .gap_1()
+                    .children(blocks.iter().enumerate().map(|(b, block)| match block {
+                        markdown::Block::Code {
+                            lang: Some(lang),
+                            code,
+                        } if lang == "suggestion" => suggestion_card(ix, m, b, code, leaves, cx),
+                        _ => markdown::render_block(block, leaves, cx),
+                    }))
+                    .into_any_element()
+            })
         }))
         .into_any_element()
 }
@@ -1759,7 +1758,14 @@ fn thread_comment(
 /// The suggestion card (0030 D6): label + the replacement lines + Copy —
 /// applying has no public API, so the flow finishes on GitHub (the card
 /// above the thread links out).
-fn suggestion_card(ix: usize, m: usize, b: usize, code: &str, cx: &App) -> AnyElement {
+fn suggestion_card(
+    ix: usize,
+    m: usize,
+    b: usize,
+    code: &str,
+    leaves: &mut markdown::LeafBuilder,
+    cx: &App,
+) -> AnyElement {
     let id = SharedString::from(format!("pr-suggestion-{ix}-{m}-{b}-copy"));
     let payload = code.to_string();
     v_flex()
@@ -1795,16 +1801,14 @@ fn suggestion_card(ix: usize, m: usize, b: usize, code: &str, cx: &App) -> AnyEl
                 ),
         )
         .child(
-            // Suggestion code renders one non-wrapping row per line — the
+            // Suggestion code does not wrap: one row per line — the
             // diff-pane convention (0018 D8); gpui has no pre-wrap mode.
-            v_flex()
+            div()
                 .min_w_0()
+                .whitespace_nowrap()
                 .font_family(cx.theme().mono_font_family.clone())
                 .text_xs()
-                .children(
-                    code.lines()
-                        .map(|l| div().flex_none().whitespace_nowrap().child(l.to_string())),
-                ),
+                .child(leaves.leaf(Vec::new(), Vec::new())),
         )
         .into_any_element()
 }

@@ -8,12 +8,14 @@ mod selection;
 use std::{ops::Range, sync::Arc};
 
 use gpui::{
-    AnyElement, App, Div, FontStyle, FontWeight, HighlightStyle, InteractiveText, IntoElement,
-    ParentElement, SharedString, StrikethroughStyle, Styled, StyledText, UnderlineStyle, div, px,
+    AnyElement, App, Div, FontStyle, FontWeight, HighlightStyle, IntoElement, ParentElement,
+    StrikethroughStyle, Styled, UnderlineStyle, div, px,
 };
 use gpui_component::{ActiveTheme, h_flex, v_flex};
 use linkify::{LinkFinder, LinkKind};
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
+
+pub(crate) use selection::{BodySelection, LeafBuilder, render as render_body, render_raw};
 
 /// One markdown document, folded from pulldown events into owned blocks
 /// (D2). Held across frames via the page-level cache — never re-parsed per
@@ -483,21 +485,24 @@ impl ParseState {
     }
 }
 
-/// Render blocks into a vertical stack (D4). `id_prefix` names interactive
-/// children (`{prefix}-p-{n}`) — links are ranges inside those, invisible
-/// to the bridge's node dump (D7).
-pub(crate) fn render_blocks(blocks: &[Block], id_prefix: &str, cx: &App) -> AnyElement {
-    v_flex()
-        .w_full()
-        .gap_2()
-        .text_sm()
-        .children(
-            blocks
-                .iter()
-                .enumerate()
-                .map(|(ix, block)| render_block(block, &format!("{id_prefix}-{ix}"), cx)),
-        )
-        .into_any_element()
+/// Render blocks into a vertical stack (D4). `id_prefix` names the text
+/// nodes (`{prefix}-text-{n}`) — links are ranges inside those, invisible
+/// to the bridge's node dump (D7). `selected` makes the body selectable
+/// (docs/0087): its handle and its place among the page's bodies.
+pub(crate) fn render_blocks(
+    blocks: &[Block],
+    id_prefix: &str,
+    selected: Option<(&BodySelection, u64)>,
+    cx: &App,
+) -> AnyElement {
+    selection::render(blocks, id_prefix, selected, |leaves| {
+        v_flex()
+            .w_full()
+            .gap_2()
+            .text_sm()
+            .children(blocks.iter().map(|block| render_block(block, leaves, cx)))
+            .into_any_element()
+    })
 }
 
 /// The `owner/repo` prefix of an `owner/repo` string or `owner/repo#N`
@@ -673,11 +678,11 @@ fn autolink_target(kind: &LinkKind, raw: &str) -> Option<String> {
     }
 }
 
-pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
+pub(crate) fn render_block(block: &Block, leaves: &mut LeafBuilder, cx: &App) -> AnyElement {
     match block {
-        Block::Paragraph(runs) => render_runs(runs, id, cx).into_any_element(),
+        Block::Paragraph(runs) => render_runs(runs, leaves, cx).into_any_element(),
         Block::Heading { level, runs } => {
-            let text = render_runs(runs, id, cx)
+            let text = render_runs(runs, leaves, cx)
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(match level {
                     1..=3 => cx.theme().foreground,
@@ -691,11 +696,11 @@ pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
             };
             text_wrap(sized).into_any_element()
         }
-        Block::Code { code, .. } => text_wrap(
+        Block::Code { .. } => text_wrap(
             div()
                 .font_family(cx.theme().mono_font_family.clone())
                 .text_xs()
-                .child(code.clone()),
+                .child(leaves.leaf(Vec::new(), Vec::new())),
         )
         .rounded_md()
         .border_1()
@@ -710,24 +715,19 @@ pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
                 Some(_) => cx.theme().accent,
                 None => cx.theme().border,
             };
-            let label = alert.map(selection::plan::alert_label);
             v_flex()
                 .gap_2()
                 .border_l_2()
                 .border_color(tint)
                 .pl_3()
-                .children(label.map(|label| {
+                .children(alert.map(|_| {
                     div()
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(tint)
-                        .child(label)
+                        // Its text, the alert's name, is a leaf of the plan.
+                        .child(leaves.leaf(Vec::new(), Vec::new()))
                 }))
-                .children(
-                    blocks
-                        .iter()
-                        .enumerate()
-                        .map(|(ix, b)| render_block(b, &format!("{id}-{ix}"), cx)),
-                )
+                .children(blocks.iter().map(|b| render_block(b, leaves, cx)))
                 .into_any_element()
         }
         Block::List {
@@ -753,48 +753,44 @@ pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
                     .gap_2()
                     .child(marker_div)
                     .child(
-                        v_flex().flex_1().min_w_0().gap_2().children(
-                            item.blocks
-                                .iter()
-                                .enumerate()
-                                .map(|(bix, b)| render_block(b, &format!("{id}-{ix}-{bix}"), cx)),
-                        ),
+                        v_flex()
+                            .flex_1()
+                            .min_w_0()
+                            .gap_2()
+                            .children(item.blocks.iter().map(|b| render_block(b, leaves, cx))),
                     )
                     .into_any_element()
             }))
             .into_any_element(),
         Block::Table { head, rows } => {
-            let head_cells = head.clone();
+            let header = leaves
+                .table_row(h_flex(), head.len())
+                .gap_0()
+                .bg(cx.theme().secondary.opacity(0.4))
+                .children(head.iter().map(|cell| {
+                    render_runs(cell, leaves, cx)
+                        .flex_1()
+                        .min_w_0()
+                        .px_2()
+                        .py_1()
+                        .font_weight(FontWeight::SEMIBOLD)
+                }));
             v_flex()
                 .gap_0()
-                .child(
-                    h_flex()
-                        .gap_0()
-                        .bg(cx.theme().secondary.opacity(0.4))
-                        .children(head_cells.iter().map(|cell| {
-                            render_runs(cell, &format!("{id}-h"), cx)
-                                .flex_1()
-                                .min_w_0()
-                                .px_2()
-                                .py_1()
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .into_any_element()
-                        })),
-                )
-                .children(rows.iter().enumerate().map(|(rix, row)| {
-                    h_flex()
+                .child(header)
+                .children(rows.iter().map(|row| {
+                    leaves
+                        .table_row(h_flex(), row.len())
                         .gap_0()
                         .border_b_1()
                         .border_color(cx.theme().border)
-                        .children(row.iter().enumerate().map(|(cix, cell)| {
-                            render_runs(cell, &format!("{id}-{rix}-{cix}"), cx)
+                        .children(row.iter().map(|cell| {
+                            render_runs(cell, leaves, cx)
                                 .flex_1()
                                 .min_w_0()
                                 .px_2()
                                 .py_1()
-                                .into_any_element()
                         }))
-                        .into_any_element()
                 }))
                 .into_any_element()
         }
@@ -805,16 +801,15 @@ pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
     }
 }
 
-/// Runs → one wrapping text node; links (if any) wrap it in
-/// `InteractiveText` and open externally on click (D3/D5).
-fn render_runs(runs: &[Run], id: &str, cx: &App) -> Div {
-    let mut text = String::new();
+/// Runs → one wrapping text node, the next leaf of the plan; links open
+/// externally on a plain click (D3/D5, docs/0087 §4).
+fn render_runs(runs: &[Run], leaves: &mut LeafBuilder, cx: &App) -> Div {
+    let mut end = 0;
     let mut highlights: Vec<(Range<usize>, HighlightStyle)> = Vec::new();
     let mut links: Vec<(Range<usize>, String)> = Vec::new();
     for run in runs {
-        let start = text.len();
-        text.push_str(&run.text);
-        let range = start..text.len();
+        let range = end..end + run.text.len();
+        end = range.end;
         if run.style == (RunStyle::default()) {
             continue;
         }
@@ -848,22 +843,7 @@ fn render_runs(runs: &[Run], id: &str, cx: &App) -> Div {
         }
         highlights.push((range, h));
     }
-    let styled = StyledText::new(text).with_highlights(highlights);
-    if links.is_empty() {
-        return div().child(styled);
-    }
-    let urls: Arc<[String]> = links.iter().map(|(_, u)| u.clone()).collect();
-    let ranges: Vec<Range<usize>> = links.into_iter().map(|(r, _)| r).collect();
-    div().child(
-        InteractiveText::new(SharedString::from(id.to_string()), styled).on_click(
-            ranges,
-            move |ix, _window, cx| {
-                if let Some(url) = urls.get(ix) {
-                    cx.open_url(url.as_str());
-                }
-            },
-        ),
-    )
+    div().child(leaves.leaf(highlights, links))
 }
 
 /// Paragraph text must be allowed to wrap (`StyledText` inside a plain
