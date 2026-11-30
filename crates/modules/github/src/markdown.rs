@@ -3,6 +3,8 @@
 //! builds `StyledText` runs (highlights refine the ambient text style, so
 //! containers set size/weight) and `InteractiveText` for link ranges.
 
+mod selection;
+
 use std::{ops::Range, sync::Arc};
 
 use gpui::{
@@ -702,18 +704,19 @@ pub(crate) fn render_block(block: &Block, id: &str, cx: &App) -> AnyElement {
         .p_2()
         .into_any_element(),
         Block::Quote { alert, blocks } => {
-            let (tint, label) = match alert {
-                Some(Alert::Warning) => (cx.theme().warning, "Warning"),
-                Some(Alert::Caution) => (cx.theme().danger, "Caution"),
-                Some(_) => (cx.theme().accent, "Note"),
-                None => (cx.theme().border, ""),
+            let tint = match alert {
+                Some(Alert::Warning) => cx.theme().warning,
+                Some(Alert::Caution) => cx.theme().danger,
+                Some(_) => cx.theme().accent,
+                None => cx.theme().border,
             };
+            let label = alert.map(selection::plan::alert_label);
             v_flex()
                 .gap_2()
                 .border_l_2()
                 .border_color(tint)
                 .pl_3()
-                .children((!label.is_empty()).then(|| {
+                .children(label.map(|label| {
                     div()
                         .font_weight(FontWeight::SEMIBOLD)
                         .text_color(tint)
