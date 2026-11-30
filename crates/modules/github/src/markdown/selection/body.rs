@@ -3,12 +3,13 @@
 //! leaves hand their layouts here and one call covers them all.
 
 use gpui::{
-    AnyElement, App, Bounds, Element, ElementId, GlobalElementId, Hitbox, HitboxBehavior,
-    InspectorElementId, LayoutId, Pixels, Point, Size, Window, px,
+    AnyElement, App, Bounds, DispatchPhase, Element, ElementId, GlobalElementId, Hitbox,
+    HitboxBehavior, InspectorElementId, LayoutId, MouseButton, MouseDownEvent, Pixels, Point, Size,
+    Window, px,
 };
-use gpui_base::{TextSelectionRegistration, TextSelectionRun};
+use gpui_base::{TextSelectionRegistration, TextSelectionRun, TextSelectionScopeId};
 
-use super::{compose, state::BodySelection};
+use super::{compose, press, state::BodySelection};
 
 pub(super) struct SelectableBody {
     pub selection: BodySelection,
@@ -17,7 +18,7 @@ pub(super) struct SelectableBody {
 
 impl Element for SelectableBody {
     type RequestLayoutState = ();
-    type PrepaintState = ();
+    type PrepaintState = Hitbox;
 
     fn id(&self) -> Option<ElementId> {
         None
@@ -65,10 +66,14 @@ impl Element for SelectableBody {
             .flatten()
             .map(|layout| layout.bounds())
             .collect();
-        let registration = TextSelectionRegistration::new(hitbox, bounds)
+        let mut registration = TextSelectionRegistration::new(hitbox.clone(), bounds)
             .with_text_bounds(text_bounds)
             .with_rendered_element(&self.selection.handle, window, cx);
+        if let Some(scope) = self.aside(cx) {
+            registration = registration.with_scope(scope);
+        }
         self.selection.handle.register(registration, window, cx);
+        hitbox
     }
 
     fn paint(
@@ -77,16 +82,40 @@ impl Element for SelectableBody {
         _: Option<&InspectorElementId>,
         bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
-        _: &mut Self::PrepaintState,
+        hitbox: &mut Self::PrepaintState,
         window: &mut Window,
         cx: &mut App,
     ) {
         self.project(bounds, cx);
+        self.listen_for_presses(hitbox.clone(), window);
         self.child.paint(window, cx);
     }
 }
 
 impl SelectableBody {
+    /// The scope to register in while a drag from elsewhere is going on.
+    fn aside(&self, cx: &App) -> Option<TextSelectionScopeId> {
+        let handle = &self.selection.handle;
+        let anchored = handle
+            .snapshot(cx)
+            .is_some_and(|s| s.anchor().entity_id() == Some(handle.entity_id()));
+        press::aside(self.selection.state.borrow().pressed_at, anchored, cx)
+    }
+
+    /// Notes the presses that land on this body.
+    fn listen_for_presses(&self, hitbox: Hitbox, window: &mut Window) {
+        let state = self.selection.state.clone();
+        window.on_mouse_event(move |event: &MouseDownEvent, phase, window, _| {
+            if phase == DispatchPhase::Capture
+                && event.button == MouseButton::Left
+                && hitbox.is_hovered(window)
+            {
+                state.borrow_mut().pressed_at = Some(event.position);
+            }
+        });
+        press::forget_on_release(window);
+    }
+
     /// Reports every laid-out leaf to the window's selection and keeps the
     /// selected range of each for the leaves to paint and for copying. Only
     /// a drag that started in this body selects in it (docs/0087 §4).

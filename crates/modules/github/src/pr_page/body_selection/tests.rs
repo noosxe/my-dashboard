@@ -3,8 +3,8 @@
 use std::ops::Range;
 
 use gpui::{
-    ClipboardItem, Entity, EntityId, Focusable as _, Pixels, Point, TestAppContext,
-    VisualTestContext, point, px,
+    ClipboardItem, Entity, EntityId, Focusable as _, Modifiers, MouseButton, Pixels, Point,
+    TestAppContext, VisualTestContext, point, px,
 };
 
 use super::super::test_rig::{NUMBER, REPO, Rig, server};
@@ -276,4 +276,34 @@ fn select_all_in_a_card_takes_the_card_not_the_diff(cx: &mut TestAppContext) {
     keys(&secondary("a"), o.cx);
     keys(&secondary("c"), o.cx);
     assert_eq!(clipboard(o.cx).as_deref(), Some("card body text"));
+}
+
+/// The gutter selects whole lines; this starts inside the first line's code,
+/// where a drag selects text.
+const IN_CODE: f32 = 130.;
+
+#[gpui::test]
+fn a_diff_drag_keeps_its_selection_over_a_card(cx: &mut TestAppContext) {
+    let mut o = open_files(cx);
+    let from = diff_line(&mut o, false, px(IN_CODE));
+    let card = o.at("TC_0", 0, 4);
+    o.cx.simulate_mouse_down(from, MouseButton::Left, Modifiers::default());
+    o.cx.run_until_parked();
+    // Twice: the first move may still meet the card as it was drawn before
+    // the press.
+    for to in [card, card + point(px(2.), px(0.))] {
+        o.cx.simulate_mouse_move(to, Some(MouseButton::Left), Modifiers::default());
+        o.cx.run_until_parked();
+    }
+    let held = selected(o.cx);
+    assert!(held.starts_with("pha alpha"), "held: {held:?}");
+    assert_eq!(o.painted("TC_0", 0), None);
+    o.cx.simulate_mouse_up(card, MouseButton::Left, Modifiers::default());
+    o.cx.run_until_parked();
+    assert_eq!(selected(o.cx), held, "released over the card");
+
+    // The card takes part again once the button is up.
+    let (from, to) = (o.at("TC_0", 0, 0), o.at("TC_0", 0, 4));
+    drag(from, to, o.cx);
+    assert_eq!(selected(o.cx), "card");
 }

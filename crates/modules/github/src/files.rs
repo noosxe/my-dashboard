@@ -543,7 +543,11 @@ fn diff_pane(
             file_status_badge(&file.status),
             cx,
         ),
-        None => diff_element(page_h, page, file, &rows),
+        // The thread cards inside stay out of the diff's own drags.
+        None => crate::markdown::guard_presses(
+            page_h.entity_id(),
+            diff_element(page_h, page, file, &rows),
+        ),
     };
     v_flex()
         .id("pr-file-diff")

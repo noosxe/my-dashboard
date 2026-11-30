@@ -2,7 +2,7 @@
 
 use std::{cell::RefCell, ops::Range, rc::Rc};
 
-use gpui::{App, Bounds, EntityId, FocusHandle, Pixels, Subscription, TextLayout, Window};
+use gpui::{App, Bounds, EntityId, FocusHandle, Pixels, Point, Subscription, TextLayout, Window};
 use gpui_base::{TextSelection, TextSelectionHandle};
 
 use super::{
@@ -40,6 +40,8 @@ pub(super) struct BodyState {
     pub ranges: Vec<Option<Range<usize>>>,
     /// Select-all: the whole body, whatever the pointer did.
     pub all: bool,
+    /// Where the last left press that landed on this body went down.
+    pub pressed_at: Option<Point<Pixels>>,
 }
 
 impl BodyState {
