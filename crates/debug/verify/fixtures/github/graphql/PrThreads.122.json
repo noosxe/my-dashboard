@@ -1,0 +1,49 @@
+{
+ "data": {
+  "rateLimit": null,
+  "repository": {
+   "pullRequest": {
+    "id": "PR_122",
+    "reviewThreads": {
+     "nodes": [
+      {
+       "comments": {
+        "nodes": [
+         {
+          "author": {
+           "avatarUrl": "https://avatars.invalid/reviewer-b",
+           "login": "reviewer-b"
+          },
+          "body": "Keep the error's span:\n\n```suggestion\n    let entries = tolerant(tokens)\n        .map_err(|e| e.at_span(input))?;\n```\n\nThe rest reads well.",
+          "createdAt": "2026-10-22T18:00:00Z",
+          "id": "PRRC_1",
+          "lastEditedAt": null,
+          "updatedAt": "2026-10-22T18:00:00Z",
+          "url": "https://github.com/fixture-user/beacon/pull/101#discussion_r1",
+          "viewerCanDelete": false,
+          "viewerCanUpdate": false,
+          "viewerDidAuthor": false
+         }
+        ],
+        "totalCount": 1
+       },
+       "diffSide": "RIGHT",
+       "id": "PRRT_1",
+       "isOutdated": false,
+       "isResolved": false,
+       "line": 11,
+       "path": "crates/manifest/src/parser.rs",
+       "resolvedBy": null,
+       "startLine": null,
+       "subjectType": "LINE",
+       "viewerCanReply": true,
+       "viewerCanResolve": true,
+       "viewerCanUnresolve": false
+      }
+     ],
+     "totalCount": 1
+    }
+   }
+  }
+ }
+}

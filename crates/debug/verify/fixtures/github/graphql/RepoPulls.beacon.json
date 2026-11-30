@@ -680,9 +680,31 @@
       "title": "Docs: tidy the queue page",
       "updatedAt": "2026-10-22T14:00:00Z",
       "url": "https://github.com/fixture-user/beacon/pull/121"
+     },
+     {
+      "author": {
+       "avatarUrl": "https://avatars.invalid/octo-dev",
+       "login": "octo-dev"
+      },
+      "databaseId": 50122,
+      "isDraft": false,
+      "labels": {
+       "nodes": [],
+       "totalCount": 0
+      },
+      "number": 122,
+      "reviewRequests": {
+       "nodes": [],
+       "totalCount": 0
+      },
+      "state": "OPEN",
+      "statusCheckRollup": null,
+      "title": "Docs: describe how the loader reads entries",
+      "updatedAt": "2026-10-22T13:00:00Z",
+      "url": "https://github.com/fixture-user/beacon/pull/122"
      }
     ],
-    "totalCount": 21
+    "totalCount": 22
    },
    "pushedAt": "2026-10-23T12:00:00Z"
   }
