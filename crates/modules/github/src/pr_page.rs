@@ -5381,13 +5381,8 @@ impl Render for PrDetailPage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
-            .capture_action(cx.listener(Self::copy_across_the_diff))
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
             .on_action(cx.listener(|this, _: &DismissPrPage, window, cx| {
-                // docs/0087 D2: selected text goes first.
-                if markdown::clear_selection(window, cx) {
-                    return;
-                }
                 // docs/0043 D7 (0022 §11): Esc cancels the topmost
                 // surface and only closes the page when nothing is open.
                 if !this.cancel_top_editor(window, cx) {

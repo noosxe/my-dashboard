@@ -2,11 +2,11 @@
 //! so the window's selection layer and its own Copy are there, and no
 //! redraw but the ones the page asks for.
 
-use std::{cell::Cell, ops::Range, rc::Rc};
+use std::ops::Range;
 
 use gpui::{
-    AppContext as _, Context, Entity, EventEmitter, KeyBinding, Modifiers, MouseButton, Pixels,
-    Point, Render, TestAppContext, VisualTestContext, Window,
+    AppContext as _, Context, Entity, Modifiers, MouseButton, Pixels, Point, Render,
+    TestAppContext, VisualTestContext, Window,
 };
 use gpui_base::TextSelection;
 use gpui_component::Root;
@@ -14,17 +14,13 @@ use gpui_component::Root;
 use super::bodies::PageBodies;
 use crate::http::{Http, HttpError, HttpResult, Verb};
 
-/// Opens `build`'s page in a rooted window, the bodies' keys and Escape
-/// bound as the module binds them.
+/// Opens `build`'s page in a rooted window, the bodies' keys bound as the
+/// module binds them.
 pub(crate) fn rooted<V: Render>(
-    dismiss: KeyBinding,
     cx: &mut TestAppContext,
     build: impl FnOnce(&mut Window, &mut Context<V>) -> V,
 ) -> (Entity<V>, &mut VisualTestContext) {
-    cx.update(|cx| {
-        super::bind_keys(cx);
-        cx.bind_keys([dismiss]);
-    });
+    cx.update(super::bind_keys);
     let mut page = None;
     let (_, vcx) = cx.add_window_view(|window, cx| {
         let view = cx.new(|cx| build(window, cx));
@@ -33,29 +29,6 @@ pub(crate) fn rooted<V: Render>(
     });
     vcx.run_until_parked();
     (page.expect("built with the window"), vcx)
-}
-
-/// Counts the events of `page` that `counts` accepts.
-pub(crate) fn count_events<V, E>(
-    page: &Entity<V>,
-    cx: &mut VisualTestContext,
-    counts: impl Fn(&E) -> bool + 'static,
-) -> Rc<Cell<usize>>
-where
-    V: EventEmitter<E>,
-    E: 'static,
-{
-    let seen = Rc::new(Cell::new(0));
-    let heard = seen.clone();
-    cx.update(|_, cx| {
-        cx.subscribe(page, move |_, event: &E, _| {
-            if counts(event) {
-                heard.set(heard.get() + 1);
-            }
-        })
-        .detach();
-    });
-    seen
 }
 
 /// A server that is not there, for pages that read while they open.

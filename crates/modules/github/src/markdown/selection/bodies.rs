@@ -1,15 +1,19 @@
 //! A page's selectable bodies and its keys (docs/0087 D2): one
 //! [`BodySelection`] per body, kept for as long as the body's text is the
-//! same, and the Copy, SelectAll and Escape behaviour around them.
+//! same, and the Copy, SelectAll and Escape behaviour around them. Each body
+//! is its own context: a selection never leaves the one it started in.
 
 use std::{collections::HashMap, sync::Arc};
 
-use gpui::{App, ClipboardItem, EntityId, KeyBinding, Window};
+use gpui::{App, ClipboardItem, EntityId, KeyBinding, Window, actions};
 use gpui_base::TextSelection;
 use gpui_component::input::SelectAll;
 
 use super::{compose, render::KEY_CONTEXT, state::BodySelection};
 use crate::markdown::Block;
+
+// Escape in a body: drops its selected text. It never closes anything.
+actions!(markdown_body, [ClearSelection]);
 
 /// What a page knows about one body it can draw.
 pub(crate) struct BodySource {
@@ -84,14 +88,6 @@ impl PageBodies {
         }
     }
 
-    /// Whether any body had text selected when last painted.
-    pub(crate) fn any_selected(&self) -> bool {
-        self.bodies.values().any(|body| {
-            let state = body.selection.state.borrow();
-            state.ranges.iter().flatten().any(|range| !range.is_empty())
-        })
-    }
-
     /// How to draw the body of `node`. One the store does not hold draws
     /// `parsed` and cannot be selected.
     pub(crate) fn view<'a>(&'a self, node: &str, parsed: Option<&'a Arc<[Block]>>) -> BodyView<'a> {
@@ -108,7 +104,7 @@ impl PageBodies {
     }
 }
 
-/// The bodies' own key binding.
+/// The bodies' own key bindings.
 pub(crate) fn bind_keys(cx: &mut App) {
     // `KeyBinding::new` does not know the platform, so `secondary-` is out.
     let select_all = if cx.platform_info().is_mac() {
@@ -116,7 +112,11 @@ pub(crate) fn bind_keys(cx: &mut App) {
     } else {
         "ctrl-a"
     };
-    cx.bind_keys([KeyBinding::new(select_all, SelectAll, Some(KEY_CONTEXT))]);
+    cx.bind_keys([
+        KeyBinding::new(select_all, SelectAll, Some(KEY_CONTEXT)),
+        // `escape` is what a keyboard sends; `esc` would never match.
+        KeyBinding::new("escape", ClearSelection, Some(KEY_CONTEXT)),
+    ]);
 }
 
 /// A page's Copy: the window's selected text with its leading whitespace
@@ -131,15 +131,14 @@ pub(crate) fn copy_selection(window: &mut Window, cx: &mut App) {
     }
 }
 
-/// The first thing a page's Escape does: drops selected text, if there is
-/// any, and says whether it did. A plain click on text leaves a selection
-/// with no text in it, which must not cost an Escape.
-pub(crate) fn clear_selection(window: &mut Window, cx: &mut App) -> bool {
+/// A body's Escape: drops selected text. With none (a plain click leaves a
+/// selection with no text in it) the key goes on up.
+pub(super) fn clear_selection(_: &ClearSelection, window: &mut Window, cx: &mut App) {
     if TextSelection::selected_text(window, cx).is_empty() {
-        return false;
+        cx.propagate();
+    } else {
+        TextSelection::clear(window, cx);
     }
-    TextSelection::clear(window, cx);
-    true
 }
 
 /// Where the pages' tests find the text of a drawn body.

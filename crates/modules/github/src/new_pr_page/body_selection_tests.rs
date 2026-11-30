@@ -2,13 +2,13 @@
 
 use std::sync::Arc;
 
-use gpui::{AppContext as _, KeyBinding, TestAppContext};
+use gpui::{AppContext as _, TestAppContext};
 
-use super::{DismissNewPrPage, NewPrPage, NewPrPageEvent, PREVIEW};
+use super::{NewPrPage, PREVIEW};
 use crate::drafts::DraftStore;
 use crate::markdown::PageBodies;
 use crate::markdown::selection_testing::{
-    HasBodies, Offline, at, click, clipboard, count_events, drag, keys, rooted, secondary, selected,
+    HasBodies, Offline, at, click, clipboard, drag, keys, rooted, secondary, selected,
 };
 use crate::service::{GithubCache, GithubState};
 
@@ -19,7 +19,7 @@ impl HasBodies for NewPrPage {
 }
 
 #[gpui::test]
-fn the_preview_selects_copies_and_escapes(cx: &mut TestAppContext) {
+fn the_preview_selects_copies_and_clears_on_escape(cx: &mut TestAppContext) {
     cx.update(gpui_component::init);
     cx.update(dashboard_core::status::init);
     cx.update(|cx| cx.background_executor().allow_parking());
@@ -35,12 +35,8 @@ fn the_preview_selects_copies_and_escapes(cx: &mut TestAppContext) {
             )
         })
     });
-    let dismiss = KeyBinding::new("esc", DismissNewPrPage, Some("GithubNewPrPage"));
-    let (page, vcx) = rooted(dismiss, cx, |window, cx| {
+    let (page, vcx) = rooted(cx, |window, cx| {
         NewPrPage::new(state, "o/r".into(), "R_9".into(), window, cx)
-    });
-    let closed = count_events(&page, vcx, |event| {
-        matches!(event, NewPrPageEvent::CloseRequested)
     });
     vcx.update(|window, cx| {
         page.update(cx, |page, cx| {
@@ -57,15 +53,11 @@ fn the_preview_selects_copies_and_escapes(cx: &mut TestAppContext) {
     keys(&secondary("c"), vcx);
     assert_eq!(clipboard(vcx).as_deref(), Some("preview"));
 
-    keys("esc", vcx);
+    keys("escape", vcx);
     assert_eq!(selected(vcx), "");
-    assert_eq!(closed.get(), 0, "the first Escape only clears");
 
     click(from, vcx);
     keys(&secondary("a"), vcx);
     keys(&secondary("c"), vcx);
     assert_eq!(clipboard(vcx).as_deref(), Some("preview body"));
-    keys("esc", vcx);
-    keys("esc", vcx);
-    assert_eq!(closed.get(), 1);
 }

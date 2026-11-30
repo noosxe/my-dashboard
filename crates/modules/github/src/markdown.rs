@@ -18,8 +18,8 @@ use linkify::{LinkFinder, LinkKind};
 use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 pub(crate) use selection::{
-    BodySelection, BodySource, BodyView, LeafBuilder, PageBodies, bind_keys, clear_selection,
-    copy_selection, render as render_body, render_raw,
+    BodySelection, BodySource, BodyView, LeafBuilder, PageBodies, bind_keys, copy_selection,
+    render as render_body, render_raw,
 };
 
 /// One markdown document, folded from pulldown events into owned blocks

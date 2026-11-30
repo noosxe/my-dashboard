@@ -1,9 +1,9 @@
 //! Selecting and copying on the PR page (docs/0087 §9).
 
-use std::{cell::Cell, ops::Range, rc::Rc};
+use std::ops::Range;
 
 use gpui::{
-    ClipboardItem, Entity, EntityId, Focusable as _, KeyBinding, Pixels, Point, TestAppContext,
+    ClipboardItem, Entity, EntityId, Focusable as _, Pixels, Point, TestAppContext,
     VisualTestContext, point, px,
 };
 
@@ -13,9 +13,9 @@ use crate::gql;
 use crate::http::HttpResult;
 use crate::markdown::PageBodies;
 use crate::markdown::selection_testing::{
-    HasBodies, at, click, clipboard, count_events, drag, keys, painted, rooted, secondary, selected,
+    HasBodies, at, click, clipboard, drag, keys, painted, rooted, secondary, selected,
 };
-use crate::pr_page::{DismissPrPage, Fetch, PrDetailPage, PrPageEvent, PrTab};
+use crate::pr_page::{Fetch, PrDetailPage, PrTab};
 use crate::usage::{Origin, Surface, Trigger};
 
 fn detail_json(first: &str, second: &str) -> String {
@@ -40,8 +40,6 @@ impl HasBodies for PrDetailPage {
 struct Opened<'a> {
     rig: Rig,
     page: Entity<PrDetailPage>,
-    /// How often the page asked to be left.
-    left: Rc<Cell<usize>>,
     cx: &'a mut VisualTestContext,
 }
 
@@ -77,35 +75,25 @@ impl Opened<'_> {
 fn open<'a>(first: &str, second: &str, cx: &'a mut TestAppContext) -> Opened<'a> {
     let rig = Rig::new(cx, server("a", "MERGEABLE"), vec![server("a", "MERGEABLE")]);
     let state = rig.state.clone();
-    let dismiss = KeyBinding::new("esc", DismissPrPage, Some("GithubPrPage"));
-    let (page, vcx) = rooted(dismiss, cx, |window, cx| {
+    let (page, vcx) = rooted(cx, |window, cx| {
         PrDetailPage::new(state, REPO.into(), NUMBER, None, window, cx)
     });
-    let left = count_events(&page, vcx, |event| matches!(event, PrPageEvent::Leave(_)));
-    let mut opened = Opened {
-        rig,
-        page,
-        left,
-        cx: vcx,
-    };
+    let mut opened = Opened { rig, page, cx: vcx };
     opened.land(first, second);
     opened
 }
 
 #[gpui::test]
-fn a_drag_across_comments_re_renders_and_copies(cx: &mut TestAppContext) {
+fn a_drag_into_the_next_comment_re_renders_and_copies_the_first(cx: &mut TestAppContext) {
     let mut o = open("```\n    indented code\n```", "lower body", cx);
     let (from, to) = (o.at("IC_1", 0, 0), o.at("IC_2", 0, 5));
     drag(from, to, o.cx);
     // Painted: the page was re-rendered for the selection alone.
     assert_eq!(o.painted("IC_1", 0), Some(0..17));
-    assert_eq!(o.painted("IC_2", 0), Some(0..5));
+    assert_eq!(o.painted("IC_2", 0), None);
     keys(&secondary("c"), o.cx);
     // The indentation the window's own Copy would trim stays.
-    assert_eq!(
-        clipboard(o.cx).as_deref(),
-        Some("    indented code\n\nlower")
-    );
+    assert_eq!(clipboard(o.cx).as_deref(), Some("    indented code"));
 }
 
 #[gpui::test]
@@ -134,31 +122,25 @@ fn select_all_replaces_a_selection_elsewhere(cx: &mut TestAppContext) {
     let at = o.at("IC_2", 0, 2);
     click(at, o.cx);
     keys(&secondary("a"), o.cx);
-    assert_eq!(selected(o.cx).trim_end(), "second body");
+    assert_eq!(selected(o.cx), "second body");
     assert_eq!(o.painted("IC_1", 0), None);
 }
 
 #[gpui::test]
-fn escape_clears_a_selection_before_leaving(cx: &mut TestAppContext) {
+fn escape_clears_a_selection(cx: &mut TestAppContext) {
     let mut o = open("first body", "second body", cx);
     let (from, to) = (o.at("IC_1", 0, 0), o.at("IC_1", 0, 5));
     drag(from, to, o.cx);
-    assert_eq!(selected(o.cx).trim_end(), "first");
-    keys("esc", o.cx);
+    assert_eq!(selected(o.cx), "first");
+    keys("escape", o.cx);
     assert_eq!(selected(o.cx), "");
-    assert_eq!(o.painted("IC_1", 0), None);
-    assert_eq!(o.left.get(), 0, "the first Escape only clears");
-    keys("esc", o.cx);
-    assert_eq!(o.left.get(), 1);
-}
+    assert_eq!(o.painted("IC_1", 0), None, "re-rendered");
 
-#[gpui::test]
-fn a_plain_click_on_text_costs_no_escape(cx: &mut TestAppContext) {
-    let mut o = open("first body", "second body", cx);
-    let at = o.at("IC_1", 0, 2);
-    click(at, o.cx);
-    keys("esc", o.cx);
-    assert_eq!(o.left.get(), 1);
+    // A whole body selected from the keyboard goes the same way.
+    keys(&secondary("a"), o.cx);
+    assert_eq!(o.painted("IC_1", 0), Some(0..10));
+    keys("escape", o.cx);
+    assert_eq!(o.painted("IC_1", 0), None);
 }
 
 #[gpui::test]
@@ -169,10 +151,10 @@ fn a_refetch_keeps_a_selection_until_the_text_changes(cx: &mut TestAppContext) {
     let held = o.identity("IC_1");
 
     o.land("first body", "second body");
-    assert_eq!(selected(o.cx).trim_end(), "first");
+    assert_eq!(selected(o.cx), "first");
     assert_eq!(o.painted("IC_1", 0), Some(0..5));
     o.land("first body", "second body, edited");
-    assert_eq!(selected(o.cx).trim_end(), "first", "another body's edit");
+    assert_eq!(selected(o.cx), "first", "another body's edit");
     assert_eq!(o.identity("IC_1"), held);
 
     // The focus stays on the body through its replacement.
@@ -180,7 +162,7 @@ fn a_refetch_keeps_a_selection_until_the_text_changes(cx: &mut TestAppContext) {
     assert_ne!(o.identity("IC_1"), held);
     assert_eq!(selected(o.cx), "");
     keys(&secondary("a"), o.cx);
-    assert_eq!(selected(o.cx).trim_end(), "a new first body");
+    assert_eq!(selected(o.cx), "a new first body");
 }
 
 // --- Files tab (docs/0087 §9) ----------------------------------------------
@@ -267,24 +249,21 @@ fn the_diff_alone_still_selects_and_copies(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-fn a_drag_from_a_diff_line_into_a_card_copies_both(cx: &mut TestAppContext) {
+fn a_drag_from_a_diff_line_into_a_card_copies_only_the_diff(cx: &mut TestAppContext) {
     let mut o = open_files(cx);
     let (from, to) = (diff_line(&mut o, false, px(40.)), o.at("TC_0", 0, 4));
     drag(from, to, o.cx);
+    assert_eq!(o.painted("TC_0", 0), None);
     keys(&secondary("c"), o.cx);
-    assert_eq!(
-        clipboard(o.cx).as_deref(),
-        Some("alpha alpha alpha\n\ncard")
-    );
+    assert_eq!(clipboard(o.cx).as_deref(), Some("alpha alpha alpha\n"));
 }
 
-/// Upstream's `Diff` gives text only for a drag that began in it, so the
-/// other way round copies the card's part alone.
 #[gpui::test]
-fn a_drag_from_a_card_onto_a_diff_line_copies_the_card(cx: &mut TestAppContext) {
+fn a_drag_from_a_card_onto_a_diff_line_copies_only_the_card(cx: &mut TestAppContext) {
     let mut o = open_files(cx);
     let (from, to) = (o.at("TC_0", 0, 5), diff_line(&mut o, true, px(900.)));
     drag(from, to, o.cx);
+    assert_eq!(o.painted("TC_0", 0), Some(5..14));
     keys(&secondary("c"), o.cx);
     assert_eq!(clipboard(o.cx).as_deref(), Some("body text"));
 }

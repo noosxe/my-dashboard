@@ -194,15 +194,8 @@ fn a_selected_newline_is_not_doubled_by_the_separator() {
 }
 
 #[test]
-fn bodies_are_a_blank_line_apart_and_the_end_is_trimmed() {
-    let first = participant_text(all("    code first"));
-    let second = participant_text(all("- a"));
-    // The window joins participants with one newline.
-    let selected = [first, second].join("\n");
-    assert_eq!(clipboard_text(selected), "code first\n\n- a");
-    // Indentation of a first selected line survives.
+fn the_clipboard_keeps_indentation_and_drops_trailing_newlines() {
     assert_eq!(clipboard_text("    x\n".into()), "    x");
-    assert_eq!(participant_text(String::new()), "");
 }
 
 #[test]

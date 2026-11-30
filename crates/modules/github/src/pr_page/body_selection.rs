@@ -3,8 +3,7 @@
 
 use std::sync::Arc;
 
-use gpui::{Context, Focusable as _, Window};
-use gpui_component::input::Copy;
+use gpui::Context;
 
 use super::PrDetailPage;
 use crate::markdown::{Block, BodySource};
@@ -16,22 +15,6 @@ impl PrDetailPage {
         let sources = self.body_sources(cx);
         let owner = cx.entity_id();
         self.bodies.sync(sources, owner, cx);
-    }
-
-    /// Copy on its way down (the capture phase). A focused diff copies only
-    /// its own lines, so when the selection a drag started there also takes
-    /// in a thread body, the page copies the whole of it instead.
-    pub(super) fn copy_across_the_diff(
-        &mut self,
-        _: &Copy,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
-        let in_diff = self.diff.read(cx).focus_handle(cx).is_focused(window);
-        if in_diff && self.bodies.any_selected() {
-            crate::markdown::copy_selection(window, cx);
-            cx.stop_propagation();
-        }
     }
 
     fn body_sources(&self, cx: &Context<Self>) -> Vec<BodySource> {

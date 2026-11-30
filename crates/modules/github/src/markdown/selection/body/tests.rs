@@ -1,14 +1,15 @@
 //! Gestures on a rendered body, through the window's selection layer.
 
-use std::{rc::Rc, sync::Arc};
+use std::{cell::Cell, rc::Rc, sync::Arc};
 
 use gpui::{
-    Context, IntoElement, Modifiers, MouseButton, MouseDownEvent, MouseUpEvent, ParentElement,
-    Pixels, Point, Render, Styled, TestAppContext, VisualTestContext, Window, div, point, px,
+    Context, IntoElement, KeyBinding, Modifiers, MouseButton, MouseDownEvent, MouseUpEvent,
+    ParentElement, Pixels, Point, Render, Styled, TestAppContext, VisualTestContext, Window,
+    actions, div, point, px,
 };
 use gpui_base::{TextSelection, TextSelectionLayer};
 
-use super::super::{compose, state::BodySelection};
+use super::super::{bind_keys, compose, state::BodySelection};
 use crate::markdown::{Block, parse_markdown_in_repo, render_blocks, render_raw};
 
 const BODY: &str = "alpha beta\n\ngamma [delta](https://example.com/d) end\n\n\
@@ -132,10 +133,69 @@ fn a_drag_selects_across_blocks(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-fn a_drag_selects_across_bodies_a_blank_line_apart(cx: &mut TestAppContext) {
+fn a_drag_never_leaves_the_body_it_started_in(cx: &mut TestAppContext) {
+    let (bodies, cx) = open(&["upper body", "middle body", "lower body"], cx);
+    let [upper, middle, lower] = &bodies[..] else {
+        panic!("three bodies");
+    };
+    let painted = |body: &BodySelection| body.state.borrow().ranges.first().cloned().flatten();
+
+    // Down, past the next body into the one after.
+    drag(at(upper, 0, 6), at(lower, 0, 5), cx);
+    assert_eq!(selected(cx), "body");
+    assert_eq!(painted(middle), None);
+    assert_eq!(painted(lower), None);
+
+    // And up.
+    drag(at(lower, 0, 5), at(upper, 0, 6), cx);
+    assert_eq!(selected(cx), "lower");
+    assert_eq!(painted(upper), None);
+    assert_eq!(painted(middle), None);
+
+    // Shift-click elsewhere extends to the end of the first body only.
+    press(at(upper, 0, 0), 1, false, cx);
+    press(at(middle, 0, 3), 1, true, cx);
+    assert_eq!(selected(cx), "upper body");
+    assert_eq!(painted(middle), None);
+
+    // So does a drag by words after a double-click.
+    press(at(upper, 0, 7), 1, false, cx);
+    cx.simulate_event(MouseDownEvent {
+        position: at(upper, 0, 7),
+        button: MouseButton::Left,
+        modifiers: Modifiers::default(),
+        click_count: 2,
+        first_mouse: false,
+    });
+    draw(cx);
+    cx.simulate_mouse_move(
+        at(middle, 0, 8),
+        Some(MouseButton::Left),
+        Modifiers::default(),
+    );
+    draw(cx);
+    assert_eq!(selected(cx), "body");
+    assert_eq!(painted(middle), None);
+}
+
+#[gpui::test]
+fn a_drag_from_outside_every_body_selects_nothing(cx: &mut TestAppContext) {
     let (bodies, cx) = open(&["upper body", "lower body"], cx);
-    drag(at(&bodies[0], 0, 6), at(&bodies[1], 0, 5), cx);
-    assert_eq!(selected(cx), "body\n\nlower");
+    let [upper, lower] = &bodies[..] else {
+        panic!("two bodies");
+    };
+    let (first, second) = (at(upper, 0, 3), at(lower, 0, 5));
+    // The gap between the bodies, the margin beside one, and below both.
+    for from in [
+        point(first.x, (first.y + second.y) / 2.),
+        point(px(700.), first.y),
+        point(first.x, second.y + px(200.)),
+    ] {
+        drag(from, first, cx);
+        assert_eq!(selected(cx), "", "from {from:?} up");
+        drag(from, second, cx);
+        assert_eq!(selected(cx), "", "from {from:?} down");
+    }
 }
 
 #[gpui::test]
@@ -216,6 +276,37 @@ fn a_press_focuses_the_body(cx: &mut TestAppContext) {
     press(at(&bodies[0], 0, 2), 1, false, cx);
     cx.run_until_parked();
     cx.update(|window, _| assert!(bodies[0].focus.is_focused(window)));
+}
+
+actions!(body_tests, [OuterEscape]);
+
+#[gpui::test]
+fn escape_drops_the_selection_and_otherwise_goes_on_up(cx: &mut TestAppContext) {
+    let outer = Rc::new(Cell::new(0));
+    let heard = outer.clone();
+    cx.update(|cx| {
+        // Bound first: a binding with no context ranks with the deepest,
+        // and among those the later one is tried first.
+        cx.bind_keys([KeyBinding::new("escape", OuterEscape, None)]);
+        bind_keys(cx);
+        cx.on_action(move |_: &OuterEscape, _| heard.set(heard.get() + 1));
+    });
+    let (bodies, cx) = open(&["some text"], cx);
+    let body = &bodies[0];
+
+    drag(at(body, 0, 0), at(body, 0, 4), cx);
+    cx.simulate_keystrokes("escape");
+    draw(cx);
+    assert_eq!(selected(cx), "");
+    assert_eq!(outer.get(), 0, "spent on the selection");
+    cx.simulate_keystrokes("escape");
+    assert_eq!(outer.get(), 1);
+
+    // A plain click leaves a selection with no text in it.
+    press(at(body, 0, 2), 1, false, cx);
+    cx.run_until_parked();
+    cx.simulate_keystrokes("escape");
+    assert_eq!(outer.get(), 2);
 }
 
 #[gpui::test]
