@@ -19,6 +19,7 @@ pub const METHOD_INPUT_CLICK_NODE: &str = "input.click_node";
 pub const METHOD_INPUT_FOCUS_NODE: &str = "input.focus_node";
 pub const METHOD_WINDOW_LIST: &str = "window.list";
 pub const METHOD_WINDOW_GEOMETRY: &str = "window.geometry";
+pub const METHOD_WINDOW_SELECTED_TEXT: &str = "window.selected_text";
 pub const METHOD_APP_LOGS: &str = "app.logs";
 /// The fixture write record (docs/0010 D11): `{since?}` → `{writes, next_cursor}`.
 pub const METHOD_APP_WRITES: &str = "app.writes";
@@ -230,6 +231,11 @@ pub enum InputEvent {
     MouseMove {
         x: f32,
         y: f32,
+        /// The button held during the move, which makes it a drag.
+        #[serde(default)]
+        pressed_button: Option<Button>,
+        #[serde(default)]
+        modifiers: Vec<Modifier>,
     },
     MouseDown {
         x: f32,
@@ -300,8 +306,8 @@ pub enum DispatchOutcome {
 impl InputEvent {
     /// Pure conversion into gpui input. Constructions mirror upstream's
     /// own syntheses: mouse events per `handle_a11y_action`'s Click
-    /// fallback (`first_mouse: false`) and `simulate_mouse_move`
-    /// (`pressed_button: None`); scroll uses `ScrollDelta::Pixels` with
+    /// fallback (`first_mouse: false`) and `simulate_mouse_move`;
+    /// scroll uses `ScrollDelta::Pixels` with
     /// `TouchPhase::Moved` from a `ScrollSource::Pointer` (a wheel or
     /// trackpad, not a GPUI-recognized touch pan). `os` is the app's
     /// `cx.platform_info().os`: the CLI keystroke is a dynamic string,
@@ -332,13 +338,16 @@ impl InputEvent {
         }
 
         Ok(match self {
-            InputEvent::MouseMove { x, y } => {
-                SyntheticInput::Event(PlatformInput::MouseMove(MouseMoveEvent {
-                    position: point(*x, *y),
-                    pressed_button: None,
-                    modifiers: Modifiers::default(),
-                }))
-            }
+            InputEvent::MouseMove {
+                x,
+                y,
+                pressed_button,
+                modifiers: mods,
+            } => SyntheticInput::Event(PlatformInput::MouseMove(MouseMoveEvent {
+                position: point(*x, *y),
+                pressed_button: pressed_button.map(button),
+                modifiers: modifiers(mods),
+            })),
             InputEvent::MouseDown {
                 x,
                 y,

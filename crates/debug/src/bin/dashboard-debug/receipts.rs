@@ -688,6 +688,7 @@ fn run_step(conn: &mut Conn, session: Option<&str>, op: &StepOp) -> StepOutcome 
             x,
             y,
             dy,
+            flags,
             wait_frame,
         } => verb(
             conn,
@@ -696,6 +697,7 @@ fn run_step(conn: &mut Conn, session: Option<&str>, op: &StepOp) -> StepOutcome 
                 x: *x,
                 y: *y,
                 dy: *dy,
+                flags: flags.clone(),
                 wait_frame: *wait_frame,
             },
         ),
@@ -841,6 +843,12 @@ fn run_step(conn: &mut Conn, session: Option<&str>, op: &StepOp) -> StepOutcome 
                     node.accesskit_id
                 )),
                 None => StepOutcome::Ok(format!(" no label contains {substr:?}")),
+            }
+        }
+        StepOp::AssertSelected(expected) => {
+            match crate::selection::assert(conn, expected.as_deref()) {
+                Ok(line) => StepOutcome::Ok(line),
+                Err(msg) => StepOutcome::Failed(msg),
             }
         }
         StepOp::AssertWrite { op, pairs } => match crate::assert_write(conn, op, pairs) {

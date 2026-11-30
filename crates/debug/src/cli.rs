@@ -3,6 +3,7 @@
 //! [`Command`] out) so it is table-testable without spawning the binary;
 //! the I/O half lives in `src/bin/dashboard-debug.rs`.
 
+use crate::mouse::MouseFlags;
 use crate::session;
 
 /// One parsed invocation: the global `--session <name>` binding
@@ -67,8 +68,13 @@ pub enum Command {
         x: f32,
         y: f32,
         dy: f32,
+        flags: MouseFlags,
         wait_frame: Option<u64>,
     },
+    /// `selected-text [--window N]` — the window's selected text (D13).
+    SelectedText { window: Option<u64> },
+    /// `assert-selected <text>|--none` — it is exactly this, or empty.
+    AssertSelected { expected: Option<String> },
     /// `wait-frame [--above N] [--timeout ms]` — block until the app
     /// drew again (docs/0055 D6). The synchronization primitive receipts
     /// are built on; a timeout is the named hidden-workspace failure.
@@ -216,7 +222,12 @@ pub const USAGE: &str = "usage: dashboard-debug [--session <name>] <verb> [args]
   key <keystroke> [--window N] [--wait-frame[=ms]]  one key press, e.g. key ctrl-s
   type <text> [--window N] [--wait-frame[=ms]]       per-char key loop
   mouse move|down|up <x> <y> [--wait-frame[=ms]]     raw pointer dispatch
+        [--held]                  move: left button down (a drag)
+        [--clicks=N]              down|up: click count
+        [--modifiers=shift,cmd]   ctrl|alt|shift|cmd|fn
   mouse scroll <x> <y> <dy> [--wait-frame[=ms]]      scroll wheel dispatch
+  selected-text [--window N]       the window's selected text, as a JSON string
+  assert-selected <text>|--none    it is exactly <text> (\\n, \\t escapes), or empty
   logs [-f]                        ring log tail (follow with -f)
   writes                           fixture writes answered so far, one JSON line each (0010 D11)
   assert-write <op> [key=value…]   a recorded write matches op + dotted variable paths (0010 D11)
@@ -444,6 +455,12 @@ pub fn parse_args(args: &[String]) -> Result<Command, String> {
             })
         }
         "mouse" => parse_mouse(rest),
+        "selected-text" => Ok(Command::SelectedText {
+            window: parse_window_flag(rest)?,
+        }),
+        "assert-selected" => Ok(Command::AssertSelected {
+            expected: crate::selection::parse_expected(rest)?,
+        }),
         "logs" => {
             let follow = rest.iter().any(|arg| arg == "-f");
             Ok(Command::Logs { follow })
@@ -789,6 +806,7 @@ fn parse_mouse(rest: &[String]) -> Result<Command, String> {
     };
     let wait_frame = parse_wait_frame_flag(rest)?;
     // Flags (e.g. `--wait-frame`) ride anywhere after the action.
+    let (flags, coords) = crate::mouse::split_flags(action, coords)?;
     let coords: Vec<&String> = coords.iter().filter(|arg| !arg.starts_with("--")).collect();
     let want = if action == MouseAction::Scroll { 3 } else { 2 };
     if coords.len() != want {
@@ -810,6 +828,7 @@ fn parse_mouse(rest: &[String]) -> Result<Command, String> {
         x,
         y,
         dy,
+        flags,
         wait_frame,
     })
 }
@@ -1033,6 +1052,7 @@ mod tests {
                 x: 10.5,
                 y: 20.0,
                 dy: 0.0,
+                flags: MouseFlags::default(),
                 wait_frame: None
             }
         );
@@ -1043,6 +1063,7 @@ mod tests {
                 x: 5.0,
                 y: 6.0,
                 dy: -120.0,
+                flags: MouseFlags::default(),
                 wait_frame: None
             }
         );
@@ -1155,6 +1176,7 @@ mod tests {
                 x: 1.0,
                 y: 2.0,
                 dy: 0.0,
+                flags: MouseFlags::default(),
                 wait_frame: Some(DEFAULT_WAIT_FRAME_MS)
             }
         );

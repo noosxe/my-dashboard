@@ -8,6 +8,8 @@ publish = false
 
 [dependencies]
 gpui.workspace = true
+# `window.selected_text` reads the window's text selection (docs/0010 D13).
+gpui_base.workspace = true
 # Pixel-golden differ (0065 D6): decode session captures for the
 # tolerance compare. Same copy gpui/favicon already unify on.
 image.workspace = true

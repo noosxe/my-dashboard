@@ -1472,6 +1472,7 @@ dependencies = [
  "dashboard-core",
  "flexi_logger",
  "futures",
+ "gpui-base",
  "gpui-fast",
  "image",
  "libc",
