@@ -51,6 +51,8 @@ pub(crate) fn participant_text(mut composed: String) -> String {
 
 /// What a page writes to the clipboard from the window's selected text.
 /// Only trailing newlines go: leading indentation is part of the selection.
+// The page's Copy action arrives with the page wiring.
+#[cfg_attr(not(test), expect(dead_code))]
 pub(crate) fn clipboard_text(mut selected: String) -> String {
     trim_trailing_newlines(&mut selected);
     selected

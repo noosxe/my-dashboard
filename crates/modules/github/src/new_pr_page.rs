@@ -1000,6 +1000,7 @@ impl Render for NewPrPage {
                                 markdown::render_blocks(
                                     self.md.as_deref().unwrap_or_default(),
                                     "new-pr-body-preview",
+                                    None,
                                     cx,
                                 )
                             } else {

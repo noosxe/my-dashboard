@@ -636,6 +636,7 @@ impl Render for NewIssuePage {
                                 markdown::render_blocks(
                                     self.md.as_deref().unwrap_or_default(),
                                     "new-issue-body-preview",
+                                    None,
                                     cx,
                                 )
                             } else {

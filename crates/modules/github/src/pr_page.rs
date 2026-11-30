@@ -6043,8 +6043,8 @@ pub(crate) fn body_card(
             // Markdown when the detail payload was parsed (0017); the raw
             // text fallback only fires if the cache somehow missed.
             let body_child = match md {
-                Some(blocks) => markdown::render_blocks(blocks, id, cx),
-                None => div().child(body.to_string()).into_any_element(),
+                Some(blocks) => markdown::render_blocks(blocks, id, None, cx),
+                None => markdown::render_raw(body, id, None),
             };
             card.child(
                 div()
