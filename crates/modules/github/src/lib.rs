@@ -16,6 +16,7 @@ pub mod card;
 mod commit_row;
 mod commits;
 pub mod drafts;
+mod escape;
 pub mod files;
 mod filters;
 mod fixture;
@@ -77,32 +78,10 @@ impl Module for GithubModule {
         paths: &dashboard_core::AppPaths,
         cx: &mut App,
     ) -> ModuleEntry {
-        // Esc closes the open PR sub-page (docs/0016 D1): scoped to the
-        // PR page's key context so it never fires elsewhere; the PR page
-        // Esc closes the open sub-page (docs/0016 D1, docs/0020 D1):
-        // scoped to each page's key context so it never fires elsewhere;
-        // the page focus sits inside its context while it owns the
-        // module content.
         tab_escape::register(cx);
         markdown::bind_keys(cx);
+        escape::register(cx);
         cx.bind_keys([
-            KeyBinding::new("esc", pr_page::DismissPrPage, Some("GithubPrPage")),
-            KeyBinding::new("esc", issue_page::DismissIssuePage, Some("GithubIssuePage")),
-            KeyBinding::new(
-                "esc",
-                notification_page::DismissNotificationPage,
-                Some("GithubNotificationPage"),
-            ),
-            KeyBinding::new(
-                "esc",
-                new_issue_page::DismissNewIssuePage,
-                Some("GithubNewIssuePage"),
-            ),
-            KeyBinding::new(
-                "esc",
-                new_pr_page::DismissNewPrPage,
-                Some("GithubNewPrPage"),
-            ),
             // Mention popup keys (docs/0075 D4): the three-segment context
             // outranks the textarea's own "Input" bindings (gpui keymap
             // depth wins); the "Mention" context renders only while the

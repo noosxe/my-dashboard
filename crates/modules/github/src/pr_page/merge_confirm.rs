@@ -89,7 +89,7 @@ impl MergeConfirm {
         true
     }
 
-    /// Cancel / Esc. Returns whether a confirm was open.
+    /// Cancel / Escape. Returns whether a confirm was open.
     pub(crate) fn cancel(&mut self) -> bool {
         self.open.take().is_some()
     }
@@ -198,7 +198,7 @@ impl PrDetailPage {
         let gates = self.merge_confirm_gates(cx);
         if self.merge_confirm.open(kind, gates) {
             self.update_rebase_confirm = false;
-            // The clicked button leaves the tree; keep Esc working.
+            // The clicked button leaves the tree; keep Escape working.
             self.refocus_page(window, cx);
             cx.notify();
         }
@@ -451,7 +451,7 @@ mod tests {
         };
         assert!(!c.open(ConfirmKind::ConvertToDraft, no_convert));
         assert!(c.open(ConfirmKind::ConvertToDraft, OPEN));
-        // Esc backs out without a send.
+        // Escape backs out without a send.
         assert!(c.cancel());
         assert_eq!(c.confirm(OPEN), None);
         // The gate shutting (a refetch made it a draft) closes it.
@@ -474,7 +474,7 @@ mod tests {
         };
         assert!(!c.open(ConfirmKind::DeleteBranch, shut));
         assert!(c.open(ConfirmKind::DeleteBranch, OPEN));
-        // Esc backs out without a send.
+        // Escape backs out without a send.
         assert!(c.cancel());
         assert_eq!(c.confirm(OPEN), None);
         // The branch going away (a refetch) closes the confirm.
@@ -508,7 +508,7 @@ mod tests {
         ] {
             assert!(!c.open(kind, shut), "{kind:?}");
             assert!(c.open(kind, OPEN));
-            // Esc backs out without a send.
+            // Escape backs out without a send.
             assert!(c.cancel());
             assert_eq!(c.confirm(OPEN), None);
             // The gate shutting (a refetch) closes it by itself.

@@ -184,7 +184,7 @@ pub(crate) struct GithubPage {
     /// takeover sibling, mutually exclusive with `pr`/`issue`/creator.
     notification: Option<Entity<notification_page::NotificationDetailPage>>,
     /// The issue creator (docs/0024 D3/D7): `creator` stays alive once
-    /// opened so Cancel/Esc retain the draft for the session;
+    /// opened so Cancel retains the draft for the session;
     /// `creator_open` is the takeover visibility. Dropped on successful
     /// creation and on repo switch; mutually exclusive with `pr`/`issue`
     /// (opening one hides the other).
@@ -1116,7 +1116,7 @@ impl GithubPage {
         if self.notification.is_some() && !self.state.read(cx).auth.connected() {
             self.notification = None;
         }
-        // The creator too — and unlike Cancel/Esc this *drops* it:
+        // The creator too — and unlike Cancel this *drops* it:
         // drafts are session-scoped to a connected session (docs/0024 D7).
         if self.creator.is_some() && !self.state.read(cx).auth.connected() {
             self.creator = None;
@@ -1219,7 +1219,7 @@ impl GithubPage {
                 // view, so no sub-page can outlive the landing beneath it.
                 // A live repo click never arrives through an open sub-page
                 // (full takeover unmounts the repo list), so the restore
-                // closes the takeover slots itself — Esc's close semantics,
+                // closes the takeover slots itself — the plain close,
                 // selection surviving, drafts retained (docs/0024 D7,
                 // docs/0044 D7).
                 self.close_pr(cx);
@@ -1401,14 +1401,13 @@ impl GithubPage {
                 cx,
             )
         });
-        // Esc on the PR page asks its host to close it (docs/0016 D1).
+        // The leave guard and cross-reference rows ask the host to move on.
         cx.subscribe_in(
             &page,
             window,
             |this, _, event: &pr_page::PrPageEvent, window, cx| {
                 match event {
                     pr_page::PrPageEvent::Leave(intent) => match intent {
-                        LeaveIntent::Close => this.close_pr(cx),
                         LeaveIntent::RepoCrumb => this.show_repo_view(cx),
                         LeaveIntent::ModuleRoot => this.reenter_root(window, cx),
                         // The page emits `OpenSubject` for this intent.
@@ -1517,12 +1516,11 @@ impl GithubPage {
                 cx,
             )
         });
-        // Esc on the issue page asks its host to close it (docs/0020 D1).
+        // docs/0085 D6: cross-reference rows open another page.
         cx.subscribe_in(
             &page,
             window,
             |this, _, event: &issue_page::IssuePageEvent, window, cx| match event {
-                issue_page::IssuePageEvent::CloseRequested => this.close_issue(cx),
                 // docs/0085 D6: a cross-reference row (the issue page has
                 // no leave guard).
                 issue_page::IssuePageEvent::OpenSubject {
@@ -1648,8 +1646,8 @@ impl GithubPage {
     }
 
     /// Open the in-app notification page for a repo-view row (docs/0026
-    /// D1): the PR/issue takeover pattern — full-content sub-page, Esc
-    /// closes, crumb gains the `· notification` suffix — and the row's
+    /// D1): the PR/issue takeover pattern — full-content sub-page, crumb
+    /// gains the `· notification` suffix — and the row's
     /// browser hand-off moves into the page header's ↗ button. Opening
     /// it closes any other sub-page (mutual exclusion). The page fires
     /// its mark-read + thread fetch the instant it is built (docs/0026
@@ -1664,14 +1662,13 @@ impl GithubPage {
         let page = cx.new(|cx| {
             notification_page::NotificationDetailPage::new(self.state.clone(), n, window, cx)
         });
-        // Esc asks the host to close; MarkSettled refetches the unread
+        // MarkSettled refetches the unread
         // lists (docs/0026 D3); OpenSubject swaps in the native issue/PR
         // page with a synthesized seed (docs/0026 D6).
         cx.subscribe_in(
             &page,
             window,
             |this, _, event: &NotificationPageEvent, window, cx| match event {
-                NotificationPageEvent::CloseRequested => this.close_notification(cx),
                 NotificationPageEvent::MarkSettled => {
                     let specs = this
                         .state
@@ -1750,7 +1747,7 @@ impl GithubPage {
                 page.refetch_templates(window, cx);
             });
         }
-        // Esc on the creator asks its host to hide it (D7); `Created`
+        // Cancel on the creator asks its host to hide it (D7); `Created`
         // hands the host the new issue row (D6).
         cx.subscribe_in(
             self.creator.as_ref().unwrap(),
@@ -1842,7 +1839,7 @@ impl GithubPage {
                 page.refetch_pr_templates(window, cx);
             });
         }
-        // Esc on the creator asks its host to hide it (D7); `Created`
+        // Cancel on the creator asks its host to hide it (D7); `Created`
         // hands the host the new PR row (D6).
         cx.subscribe_in(
             self.creator_pr.as_ref().unwrap(),
@@ -4675,6 +4672,8 @@ pub(crate) fn stale_chip_label(
     (age >= STALE_AGE).then(|| format!("last {label} — reconnect to update").into())
 }
 
+#[cfg(test)]
+mod escape_tests;
 mod filter_menu;
 mod shell_leave;
 mod sign_out_guard;
@@ -5065,7 +5064,7 @@ mod tests {
         );
     }
 
-    fn repo(key: &str, description: Option<&str>) -> gql::Repo {
+    pub(super) fn repo(key: &str, description: Option<&str>) -> gql::Repo {
         let (owner, name) = key.split_once('/').unwrap_or(("acme", key));
         gql::Repo {
             key: key.to_string(),
@@ -7898,7 +7897,7 @@ mod tests {
                 assert_eq!(nav.history_entries_last_key(), "github:pr:acme/one#7");
             });
 
-            // Dismissal (Esc path) records nothing (docs/0048 D4): the
+            // Closing the page records nothing (docs/0048 D4): the
             // trail head stays the PR place.
             page.update(cx, |p, cx| p.close_pr(cx));
             assert!(page.read(cx).pr.is_none());
@@ -7919,7 +7918,7 @@ mod tests {
             assert!(page.read(cx).pr.is_some(), "Back restored the PR page");
             assert_eq!(state.read(cx).selected.as_deref(), Some("acme/one"));
             // The shell refocuses its root before the restore; the PR
-            // page steals focus back (its Esc affordance) — same as a
+            // page steals focus back (for its keys) — same as a
             // fresh click-through.
             let focused = page
                 .read(cx)

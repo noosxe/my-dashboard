@@ -68,16 +68,14 @@ fn open(
     let sink = log.clone();
     vcx.update(|_, cx| {
         cx.subscribe(&page, move |_, e: &IssuePageEvent, _| {
-            if let IssuePageEvent::OpenSubject {
+            let IssuePageEvent::OpenSubject {
                 repo,
                 number,
                 is_pr,
                 title,
-            } = e
-            {
-                sink.borrow_mut()
-                    .push(format!("{repo}#{number} pr={is_pr} {title}"));
-            }
+            } = e;
+            sink.borrow_mut()
+                .push(format!("{repo}#{number} pr={is_pr} {title}"));
         })
         .detach();
     });

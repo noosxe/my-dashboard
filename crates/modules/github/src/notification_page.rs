@@ -56,13 +56,9 @@ use crate::service::{Fetch, FetchSpec, GithubState, Kind, ThreadOp, run_spec_tra
 /// The fixed label lane in notification detail rows (0002 D10).
 const DETAIL_LABEL_W: f32 = 96.0;
 
-actions!(github, [DismissNotificationPage]);
-
 /// Events to the hosting `GithubPage` (docs/0026 D1/D3/D6).
 #[derive(Clone)]
 pub(crate) enum NotificationPageEvent {
-    /// Esc — ask the host to close the page (takeover convention).
-    CloseRequested,
     /// The open-time mark-read settled OK — the host refetches the repo +
     /// global unread lists (docs/0026 D3 refetch-after-mutation).
     MarkSettled,
@@ -445,10 +441,6 @@ impl NotificationDetailPage {
 
     // --- intents -------------------------------------------------------------
 
-    fn request_close(&mut self, cx: &mut Context<Self>) {
-        cx.emit(NotificationPageEvent::CloseRequested);
-    }
-
     /// The Issue/PR hand-off (docs/0026 D6): parse the subject's API URL;
     /// other kinds never emit — the ↗ button is their whole hand-off.
     /// `anchor` (docs/0026 D9) rides only from the latest-comment jump;
@@ -735,9 +727,6 @@ impl Render for NotificationDetailPage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
-            .on_action(cx.listener(|this, _: &DismissNotificationPage, _, cx| {
-                this.request_close(cx);
-            }))
             .size_full()
             .child(self.render_header(cx))
             .when_some(self.thread.load_error().map(str::to_string), |col, err| {

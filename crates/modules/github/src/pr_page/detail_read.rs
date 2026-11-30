@@ -2,7 +2,7 @@
 //!
 //! `begin_detail_read` arms the entry's flight record when the page
 //! dispatches; the result must clear it whether or not that page is
-//! still alive. A page dropped mid-flight (Esc) used to take the result
+//! still alive. A page closed mid-flight used to take the result
 //! with it and leave `in_flight` set for good, so a reopen skipped its
 //! dispatch and rendered a skeleton until a manual refresh.
 

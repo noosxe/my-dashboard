@@ -3,7 +3,7 @@
 //! `begin_issue_detail_read` arms the entry's flight record when the
 //! page dispatches; the result must clear it whether or not that page is
 //! still alive — the same rule the PR page follows (#743). A page dropped
-//! mid-flight (Esc) used to take the result with it and leave `in_flight`
+//! mid-flight (closed) used to take the result with it and leave `in_flight`
 //! set for good, so a reopen skipped its dispatch and rendered a skeleton.
 
 use gpui::{AsyncApp, Context, Entity};

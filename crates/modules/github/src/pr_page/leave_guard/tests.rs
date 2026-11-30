@@ -1,18 +1,16 @@
-//! #744: Esc closes the topmost open surface before the page, and a
-//! page holding unsent review drafts asks before it goes.
+//! #744: a page holding unsent review drafts asks before it goes.
 
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
 use gpui::{AppContext as _, Entity, TestAppContext, VisualTestContext};
-use gpui_component::input::TextareaState;
 
 use super::LeaveIntent;
 use crate::drafts::DraftStore;
 use crate::gql;
 use crate::http::{Http, HttpError, HttpResult, Verb};
-use crate::pr_page::{GateReview, LineDraft, PrDetailPage, PrPageEvent};
+use crate::pr_page::{LineDraft, PrDetailPage, PrPageEvent};
 use crate::service::{AuthStatus, GithubCache, GithubState};
 use crate::xref_row::Target;
 
@@ -102,80 +100,41 @@ fn open(
     (page, vcx, log)
 }
 
-fn esc(vcx: &mut VisualTestContext, page: &Entity<PrDetailPage>) {
+/// The repo crumb's click: the way out that the guard answers.
+fn leave(vcx: &mut VisualTestContext, page: &Entity<PrDetailPage>) -> bool {
     vcx.update(|window, cx| {
         page.update(cx, |p, cx| {
-            if !p.cancel_top_editor(window, cx) {
-                p.esc_leave(window, cx);
-            }
+            p.guard_leave(LeaveIntent::RepoCrumb, window, cx)
         })
-    });
+    })
+}
+
+/// What Escape runs.
+fn dismiss(vcx: &mut VisualTestContext, page: &Entity<PrDetailPage>) -> bool {
+    vcx.update(|window, cx| page.update(cx, |p, cx| p.dismiss_top_surface(window, cx)))
 }
 
 #[gpui::test]
-fn esc_closes_the_rebase_confirm_before_the_page(cx: &mut TestAppContext) {
-    let (page, vcx, log) = open(cx);
-    page.update(vcx, |p, _| p.update_rebase_confirm = true);
-    esc(vcx, &page);
-    page.update(vcx, |p, _| assert!(!p.update_rebase_confirm));
-    assert!(log.borrow().is_empty(), "the page stays open");
-    esc(vcx, &page);
-    assert_eq!(*log.borrow(), [LeaveIntent::Close]);
-}
-
-#[gpui::test]
-fn esc_closes_the_gate_review_before_the_page(cx: &mut TestAppContext) {
-    let (page, vcx, log) = open(cx);
-    vcx.update(|window, cx| {
-        page.update(cx, |p, cx| {
-            let comment = cx.new(|cx| TextareaState::new(window, cx));
-            p.gate_review = Some(GateReview {
-                run_id: 1,
-                environments: Vec::new(),
-                approvals: None,
-                comment,
-            });
-        })
-    });
-    esc(vcx, &page);
-    page.update(vcx, |p, _| assert!(p.gate_review.is_none()));
-    assert!(log.borrow().is_empty(), "the page stays open");
-    esc(vcx, &page);
-    assert_eq!(*log.borrow(), [LeaveIntent::Close]);
-}
-
-#[gpui::test]
-fn esc_closes_the_resolve_picker_before_the_page(cx: &mut TestAppContext) {
-    let (page, vcx, log) = open(cx);
-    page.update(vcx, |p, _| p.resolve_picker = Some("T_0".into()));
-    esc(vcx, &page);
-    page.update(vcx, |p, _| assert!(p.resolve_picker.is_none()));
-    assert!(log.borrow().is_empty(), "the page stays open");
-    esc(vcx, &page);
-    assert_eq!(*log.borrow(), [LeaveIntent::Close]);
-}
-
-#[gpui::test]
-fn drafts_turn_esc_into_a_discard_confirm(cx: &mut TestAppContext) {
+fn drafts_turn_a_leave_into_a_discard_confirm(cx: &mut TestAppContext) {
     let (page, vcx, log) = open(cx);
     page.update(vcx, |p, _| p.drafts = vec![draft("a"), draft("b")]);
-    esc(vcx, &page);
+    assert!(!leave(vcx, &page));
     assert!(log.borrow().is_empty(), "nothing is dropped unasked");
     assert!(vcx.debug_bounds("pr-discard-confirm").is_some());
     page.update(vcx, |p, _| assert_eq!(p.drafts.len(), 2));
     // Discard leaves.
     vcx.update(|_, cx| page.update(cx, |p, cx| p.confirm_discard(cx)));
-    assert_eq!(*log.borrow(), [LeaveIntent::Close]);
+    assert_eq!(*log.borrow(), [LeaveIntent::RepoCrumb]);
 }
 
 #[gpui::test]
 fn keep_editing_leaves_page_and_drafts_alone(cx: &mut TestAppContext) {
     let (page, vcx, log) = open(cx);
     page.update(vcx, |p, _| p.drafts = vec![draft("a")]);
-    esc(vcx, &page);
+    assert!(!leave(vcx, &page));
     assert!(vcx.debug_bounds("pr-discard-confirm").is_some());
-    // Esc on the confirm is Keep editing, not a second Esc to the page.
-    esc(vcx, &page);
+    // Escape on the confirm is Keep editing.
+    assert!(dismiss(vcx, &page));
     assert!(log.borrow().is_empty());
     assert!(vcx.debug_bounds("pr-discard-confirm").is_none());
     page.update(vcx, |p, _| assert_eq!(p.drafts.len(), 1));
@@ -206,7 +165,7 @@ fn crumb_guards_carry_their_intent(cx: &mut TestAppContext) {
 fn the_confirm_closes_when_the_drafts_are_gone(cx: &mut TestAppContext) {
     let (page, vcx, _log) = open(cx);
     page.update(vcx, |p, _| p.drafts = vec![draft("a")]);
-    esc(vcx, &page);
+    assert!(!leave(vcx, &page));
     assert!(vcx.debug_bounds("pr-discard-confirm").is_some());
     // A batch confirmed under the confirm.
     page.update(vcx, |p, cx| {
@@ -237,7 +196,7 @@ fn a_cross_reference_with_a_draft_asks_before_opening(cx: &mut TestAppContext) {
     assert!(log.borrow().is_empty());
     assert!(vcx.debug_bounds("pr-discard-confirm").is_some());
     // Keep editing: still nothing, and the stale target is gone.
-    esc(vcx, &page);
+    assert!(dismiss(vcx, &page));
     assert!(log.borrow().is_empty());
     page.update(vcx, |p, _| assert!(p.pending_subject.is_none()));
     // Ask again and discard: the host is asked to open the page.

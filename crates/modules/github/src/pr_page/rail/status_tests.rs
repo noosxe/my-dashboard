@@ -248,7 +248,7 @@ fn delete_branch_confirms_by_name_esc_backs_out_and_confirm_sends(cx: &mut TestA
     );
     vcx.update(|window, cx| page.update(cx, |p, cx| p.cancel_merge_confirm(window, cx)));
     vcx.run_until_parked();
-    assert_eq!(rig.mutations(), 0, "Esc sends nothing");
+    assert_eq!(rig.mutations(), 0, "Escape sends nothing");
     assert!(shown(vcx, "pr-delete-branch"));
     vcx.update(|window, cx| {
         page.update(cx, |p, cx| {
@@ -277,8 +277,8 @@ fn convert_to_draft_confirms_before_it_sends(cx: &mut TestAppContext) {
     let _ = vcx.debug_bounds("pr-merge");
     assert!(shown(vcx, "pr-convert-confirm-go"));
     assert!(!shown(vcx, "pr-merge"), "the confirm replaces the row");
-    // Esc backs out without a write.
-    vcx.update(|window, cx| page.update(cx, |p, cx| assert!(p.cancel_top_editor(window, cx))));
+    // Escape backs out without a write.
+    vcx.update(|window, cx| page.update(cx, |p, cx| assert!(p.dismiss_top_surface(window, cx))));
     let _ = vcx.debug_bounds("pr-merge");
     assert!(!shown(vcx, "pr-convert-confirm-go"));
     vcx.run_until_parked();

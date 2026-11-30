@@ -5,9 +5,8 @@
 //! pattern (docs/0016 D5, `merge_confirm.rs`). The drafts themselves are
 //! not persisted here (#281).
 //!
-//! Paths that go through the guard: Esc with nothing else open, the repo
-//! crumb, the module crumb, a cross-reference row that opens another
-//! page, and shell-driven navigation (a sidebar jump to another module,
+//! Paths that go through the guard: the repo crumb, the module crumb, a
+//! cross-reference row that opens another page, and shell-driven navigation (a sidebar jump to another module,
 //! history Back/Forward), which the shell asks about before it commits
 //! (`ModuleNav::can_leave`, docs/0048). Sign-out is handled by the host
 //! page (`page/shell_leave.rs`).
@@ -29,8 +28,6 @@ use super::{PrDetailPage, PrPageEvent};
 /// what each destination means.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum LeaveIntent {
-    /// Esc: back to the repo view, selection kept.
-    Close,
     /// The repo crumb: the repo view, recorded as a visit.
     RepoCrumb,
     /// The module crumb: back to the module root.
@@ -92,7 +89,7 @@ impl PrDetailPage {
         false
     }
 
-    /// Keep editing / Esc: the confirm closes, drafts and page stay.
+    /// Keep editing / Escape: the confirm closes, drafts and page stay.
     pub(crate) fn cancel_leave_confirm(
         &mut self,
         window: &mut Window,
@@ -112,13 +109,6 @@ impl PrDetailPage {
             Some(LeaveIntent::Subject) => self.emit_pending_subject(cx),
             Some(intent) => cx.emit(PrPageEvent::Leave(intent)),
             None => {}
-        }
-    }
-
-    /// Esc closes the page, unless drafts need a word first.
-    pub(super) fn esc_leave(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.guard_leave(LeaveIntent::Close, window, cx) {
-            cx.emit(PrPageEvent::Leave(LeaveIntent::Close));
         }
     }
 
