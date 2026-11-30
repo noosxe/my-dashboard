@@ -12,29 +12,50 @@
       "focused": false
     },
     {
-      "accesskit_id": "213697830737529745",
-      "role": "Button",
-      "label": "octo-dev mentioned this pull request in Docs: fix the manifest grammar example fixture-user/atlas#104, merged pull request. Opens the pull request.",
+      "accesskit_id": "24070139218632936",
+      "role": "TextRun",
+      "label": null,
+      "bounds": null,
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "47354236903844625",
+      "role": "Link",
+      "label": "Checks: 1 failed, 1 running, 2 waiting. Open the Checks tab",
       "bounds": {
-        "x": 288.0,
-        "y": 1243.0,
-        "w": 655.0,
-        "h": 60.0
+        "x": 967.0,
+        "y": 258.0,
+        "w": 264.0,
+        "h": 26.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "362569217367832935",
-      "role": "Button",
-      "label": "Comment",
+      "accesskit_id": "228526343885549788",
+      "role": "Tab",
+      "label": "Conversation (5)",
       "bounds": {
-        "x": 852.0,
-        "y": 2236.0,
-        "w": 78.0,
+        "x": 288.0,
+        "y": 137.0,
+        "w": 100.0,
+        "h": 36.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "488183600551953967",
+      "role": "Button",
+      "label": "Open pull request on GitHub",
+      "bounds": {
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
         "h": 24.0
       },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     },
     {
@@ -51,55 +72,55 @@
       "focused": false
     },
     {
-      "accesskit_id": "795281189567943664",
-      "role": "Group",
-      "label": "Branches: main ← feature/trailing-commas",
+      "accesskit_id": "737246988426430711",
+      "role": "Label",
+      "label": "reviewer-b, changes requested",
       "bounds": {
-        "x": 591.0,
-        "y": 103.0,
-        "w": 230.0,
-        "h": 20.0
+        "x": 955.0,
+        "y": 392.0,
+        "w": 276.0,
+        "h": 26.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "1265011969996258256",
+      "accesskit_id": "871069132607562464",
       "role": "Button",
-      "label": "More actions for the description",
+      "label": "Copy branch name main",
       "bounds": {
-        "x": 910.0,
-        "y": 201.0,
-        "w": 20.0,
+        "x": 591.0,
+        "y": 103.0,
+        "w": 37.0,
         "h": 20.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "1310884814760923498",
+      "accesskit_id": "1296263210303749705",
       "role": "Button",
-      "label": "reviewer-b mentioned this pull request in Revert parser strictness #99, closed pull request. Opens the pull request.",
+      "label": "More actions for fixture-user's comment",
       "bounds": {
-        "x": 288.0,
-        "y": 1684.0,
-        "w": 655.0,
-        "h": 33.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1633140852790213569",
-      "role": "Button",
-      "label": "Add reaction to fixture-user's comment",
-      "bounds": {
-        "x": 886.0,
+        "x": 910.0,
         "y": 1327.0,
         "w": 20.0,
         "h": 20.0
       },
       "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1821607187520603655",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 245.0,
+        "w": 629.0,
+        "h": 26.0
+      },
+      "focusable": false,
       "focused": false
     },
     {
@@ -116,81 +137,107 @@
       "focused": false
     },
     {
-      "accesskit_id": "2287176169502446661",
-      "role": "Button",
-      "label": "heart reaction on the description: 1",
+      "accesskit_id": "2195591022725626499",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 342.0,
-        "y": 471.0,
-        "w": 40.0,
-        "h": 24.0
+        "x": 301.0,
+        "y": 1371.0,
+        "w": 629.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2911704948758955441",
+      "role": "Group",
+      "label": "Branches: main ← feature/trailing-commas",
+      "bounds": {
+        "x": 591.0,
+        "y": 103.0,
+        "w": 230.0,
+        "h": 20.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2916997009517427152",
+      "role": "Button",
+      "label": "Edit labels",
+      "bounds": {
+        "x": 1211.0,
+        "y": 729.0,
+        "w": 20.0,
+        "h": 20.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "2678166208302931799",
+      "accesskit_id": "3054875805944562007",
       "role": "Label",
-      "label": "No conflicts",
+      "label": "reviewer-d, review pending",
       "bounds": {
-        "x": 967.0,
-        "y": 288.0,
-        "w": 264.0,
+        "x": 955.0,
+        "y": 512.0,
+        "w": 276.0,
         "h": 26.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "2980275039370946303",
-      "role": "Button",
-      "label": "octo-dev mentioned this pull request in WIP: loader cleanup #103, draft pull request. Opens the pull request.",
+      "accesskit_id": "3110244705989259063",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 288.0,
-        "y": 1022.0,
-        "w": 655.0,
-        "h": 33.0
+        "x": 301.0,
+        "y": 279.0,
+        "w": 629.0,
+        "h": 46.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3286452582172188662",
+      "role": "Group",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 1371.0,
+        "w": 629.0,
+        "h": 23.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "3400697193165112097",
-      "role": "Tab",
-      "label": "Files changed (5)",
+      "accesskit_id": "3386227569365170592",
+      "role": "Label",
+      "label": "v1.4 parser cleanup",
       "bounds": {
-        "x": 573.0,
-        "y": 137.0,
-        "w": 104.0,
-        "h": 36.0
+        "x": 955.0,
+        "y": 814.0,
+        "w": 276.0,
+        "h": 26.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "3820481982806606174",
-      "role": "Tab",
-      "label": "Conversation (5)",
+      "accesskit_id": "3445950696376454606",
+      "role": "Label",
+      "label": "fixture-user",
       "bounds": {
-        "x": 288.0,
-        "y": 137.0,
-        "w": 100.0,
-        "h": 36.0
+        "x": 955.0,
+        "y": 687.0,
+        "w": 276.0,
+        "h": 26.0
       },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3825935377413412682",
-      "role": "Button",
-      "label": "Add reaction to octo-dev's comment",
-      "bounds": {
-        "x": 910.0,
-        "y": 1858.0,
-        "w": 20.0,
-        "h": 20.0
-      },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
@@ -207,29 +254,42 @@
       "focused": false
     },
     {
-      "accesskit_id": "3975455830176191838",
+      "accesskit_id": "3893112913283762295",
       "role": "Label",
-      "label": "octo-dev",
+      "label": null,
       "bounds": {
-        "x": 955.0,
-        "y": 657.0,
-        "w": 276.0,
-        "h": 26.0
+        "x": 301.0,
+        "y": 436.0,
+        "w": 629.0,
+        "h": 23.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "4276914592258518546",
-      "role": "Button",
-      "label": "octo-dev mentioned this pull request in Tracking: migrate every manifest consumer to the new loader entry points, drop the legacy reader and document the strict-mode error in the guide fixture-user/atlas#57, closed issue (not planned). Opens the issue.",
+      "accesskit_id": "4134897769723521235",
+      "role": "Label",
+      "label": "Edit on GitHub: a team review is requested",
       "bounds": {
-        "x": 288.0,
-        "y": 1995.0,
-        "w": 655.0,
-        "h": 110.0
+        "x": 955.0,
+        "y": 600.0,
+        "w": 276.0,
+        "h": 19.0
       },
-      "focusable": true,
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4313621231265675248",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 1902.0,
+        "w": 629.0,
+        "h": 23.0
+      },
+      "focusable": false,
       "focused": false
     },
     {
@@ -246,20 +306,72 @@
       "focused": false
     },
     {
-      "accesskit_id": "5296088769352524200",
+      "accesskit_id": "4674783522440134121",
       "role": "Button",
-      "label": "Someone mentioned this pull request in Trailing comma crash #198, closed issue. Opens the issue.",
+      "label": "heart reaction on the description: 1",
       "bounds": {
-        "x": 288.0,
-        "y": 1950.0,
-        "w": 655.0,
-        "h": 33.0
+        "x": 342.0,
+        "y": 471.0,
+        "w": 40.0,
+        "h": 24.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "5475247600156097162",
+      "accesskit_id": "4810027230331957535",
+      "role": "Label",
+      "label": "reviewer-a, approved",
+      "bounds": {
+        "x": 955.0,
+        "y": 422.0,
+        "w": 276.0,
+        "h": 26.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5218518531778423591",
+      "role": "Label",
+      "label": "reviewer-c, commented",
+      "bounds": {
+        "x": 955.0,
+        "y": 452.0,
+        "w": 276.0,
+        "h": 26.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5428820805789198635",
+      "role": "Button",
+      "label": "Add reaction to reviewer-b's review",
+      "bounds": {
+        "x": 910.0,
+        "y": 1463.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5464354423527591090",
+      "role": "Button",
+      "label": "+1 reaction on fixture-user's comment: 1",
+      "bounds": {
+        "x": 301.0,
+        "y": 1406.0,
+        "w": 35.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5605356991367537098",
       "role": "TabList",
       "label": null,
       "bounds": {
@@ -272,68 +384,55 @@
       "focused": false
     },
     {
-      "accesskit_id": "6109212028610049342",
+      "accesskit_id": "5753740386942860074",
       "role": "Group",
-      "label": "Pull request details",
+      "label": "Merge status",
       "bounds": {
         "x": 955.0,
-        "y": 370.0,
+        "y": 185.0,
         "w": 288.0,
-        "h": 337.0
+        "h": 173.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "6545223395291672954",
-      "role": "Group",
-      "label": "Pull request sections: Conversation (5)",
+      "accesskit_id": "5933211007365337927",
+      "role": "Label",
+      "label": "Merging is blocked. Merging is blocked by required reviews or status checks",
       "bounds": {
-        "x": 288.0,
+        "x": 967.0,
+        "y": 197.0,
+        "w": 264.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6097584508694404275",
+      "role": "Tab",
+      "label": "Checks (9)",
+      "bounds": {
+        "x": 494.0,
         "y": 137.0,
-        "w": 955.0,
+        "w": 63.0,
         "h": 36.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "6805216314964913656",
-      "role": "Label",
-      "label": "review-bot, review pending",
+      "accesskit_id": "6441474944213350972",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 955.0,
-        "y": 482.0,
-        "w": 276.0,
-        "h": 26.0
+        "x": 301.0,
+        "y": 1507.0,
+        "w": 629.0,
+        "h": 23.0
       },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6965577906965235595",
-      "role": "Label",
-      "label": "team-01, review pending",
-      "bounds": {
-        "x": 955.0,
-        "y": 572.0,
-        "w": 276.0,
-        "h": 26.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7062079763634835111",
-      "role": "Label",
-      "label": "bug, area:parser, needs-review",
-      "bounds": {
-        "x": 955.0,
-        "y": 751.0,
-        "w": 276.0,
-        "h": 25.0
-      },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     },
     {
@@ -350,38 +449,25 @@
       "focused": false
     },
     {
-      "accesskit_id": "7191678516993685174",
-      "role": "Button",
-      "label": "Open pull request on GitHub",
+      "accesskit_id": "7428326929778498068",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 301.0,
+        "y": 1902.0,
+        "w": 629.0,
+        "h": 23.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "7365843581693617034",
-      "role": "Link",
-      "label": "Changes requested: reviewer-b. Show the review",
-      "bounds": {
-        "x": 967.0,
-        "y": 228.0,
-        "w": 264.0,
-        "h": 26.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8431834105712296243",
+      "accesskit_id": "7470797170651931093",
       "role": "Button",
-      "label": "Edit labels",
+      "label": "Edit assignees",
       "bounds": {
         "x": 1211.0,
-        "y": 729.0,
+        "y": 635.0,
         "w": 20.0,
         "h": 20.0
       },
@@ -389,12 +475,116 @@
       "focused": false
     },
     {
-      "accesskit_id": "8804653124249429303",
+      "accesskit_id": "7752650070477205176",
+      "role": "Button",
+      "label": "More actions for the description",
+      "bounds": {
+        "x": 910.0,
+        "y": 201.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7764897843440624072",
+      "role": "Button",
+      "label": "Edit milestone",
+      "bounds": {
+        "x": 1211.0,
+        "y": 792.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8169952325038705296",
+      "role": "Button",
+      "label": "Add reaction to the description",
+      "bounds": {
+        "x": 886.0,
+        "y": 201.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8567216996884394860",
       "role": "Label",
-      "label": "reviewer-b, changes requested",
+      "label": null,
+      "bounds": {
+        "x": 325.0,
+        "y": 360.0,
+        "w": 605.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8947886665290890890",
+      "role": "ComboBox",
+      "label": "Comment action",
+      "bounds": {
+        "x": 301.0,
+        "y": 2236.0,
+        "w": 543.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9129266738359566050",
+      "role": "Button",
+      "label": "octo-dev mentioned this pull request in Docs: manifest list syntax fixture-org/elsewhere#12, open issue. Opens in the browser.",
+      "bounds": {
+        "x": 288.0,
+        "y": 1729.0,
+        "w": 655.0,
+        "h": 60.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9486831128696214412",
+      "role": "Button",
+      "label": "reviewer-a mentioned this pull request in Manifest parser rejects trailing commas #201, open issue. Opens the issue.",
+      "bounds": {
+        "x": 288.0,
+        "y": 977.0,
+        "w": 655.0,
+        "h": 33.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9574543290899010323",
+      "role": "Button",
+      "label": "Comment",
+      "bounds": {
+        "x": 852.0,
+        "y": 2236.0,
+        "w": 78.0,
+        "h": 24.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9588191107762061210",
+      "role": "Label",
+      "label": "reviewer-e, review pending",
       "bounds": {
         "x": 955.0,
-        "y": 392.0,
+        "y": 542.0,
         "w": 276.0,
         "h": 26.0
       },
@@ -402,43 +592,17 @@
       "focused": false
     },
     {
-      "accesskit_id": "9382748387318015900",
-      "role": "Label",
+      "accesskit_id": "9956906611777294401",
+      "role": "Group",
       "label": null,
       "bounds": {
-        "x": 301.0,
-        "y": 436.0,
-        "w": 629.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9674893559307777140",
-      "role": "Label",
-      "label": "<age label>",
-      "bounds": {
-        "x": 1088.0,
-        "y": 71.0,
-        "w": 87.0,
-        "h": 19.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9689540147615460661",
-      "role": "Tab",
-      "label": "Checks (9)",
-      "bounds": {
-        "x": 494.0,
-        "y": 137.0,
-        "w": 63.0,
-        "h": 36.0
+        "x": 272.0,
+        "y": 53.0,
+        "w": 987.0,
+        "h": 670.0
       },
       "focusable": true,
-      "focused": false
+      "focused": true
     },
     {
       "accesskit_id": "10504040589855407073",
@@ -454,14 +618,14 @@
       "focused": false
     },
     {
-      "accesskit_id": "10671260825675072530",
-      "role": "ComboBox",
-      "label": "Comment action",
+      "accesskit_id": "10810955387704327144",
+      "role": "Button",
+      "label": "octo-dev mentioned this pull request in Docs: fix the manifest grammar example fixture-user/atlas#104, merged pull request. Opens the pull request.",
       "bounds": {
-        "x": 301.0,
-        "y": 2236.0,
-        "w": 543.0,
-        "h": 24.0
+        "x": 288.0,
+        "y": 1243.0,
+        "w": 655.0,
+        "h": 60.0
       },
       "focusable": true,
       "focused": false
@@ -480,40 +644,27 @@
       "focused": false
     },
     {
-      "accesskit_id": "10977177096399990553",
-      "role": "Button",
-      "label": "Add reaction to reviewer-b's review",
-      "bounds": {
-        "x": 910.0,
-        "y": 1463.0,
-        "w": 20.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11122281941767560599",
+      "accesskit_id": "11294896061743864407",
       "role": "Label",
-      "label": "reviewer-d, review pending",
+      "label": null,
       "bounds": {
-        "x": 955.0,
-        "y": 512.0,
-        "w": 276.0,
-        "h": 26.0
+        "x": 301.0,
+        "y": 1507.0,
+        "w": 629.0,
+        "h": 23.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "11407376683352483629",
+      "accesskit_id": "11328395611104995895",
       "role": "Button",
-      "label": "Copy branch name feature/trailing-commas",
+      "label": "Refresh",
       "bounds": {
-        "x": 646.0,
-        "y": 103.0,
-        "w": 175.0,
-        "h": 20.0
+        "x": 1183.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
       },
       "focusable": true,
       "focused": false
@@ -532,81 +683,55 @@
       "focused": false
     },
     {
-      "accesskit_id": "11513356832199453198",
+      "accesskit_id": "11791317318498788917",
       "role": "Label",
-      "label": "fixture-user",
+      "label": "<age label>",
       "bounds": {
-        "x": 955.0,
-        "y": 687.0,
-        "w": 276.0,
-        "h": 26.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12202303905546519827",
-      "role": "Label",
-      "label": "Edit on GitHub: a team review is requested",
-      "bounds": {
-        "x": 955.0,
-        "y": 600.0,
-        "w": 276.0,
+        "x": 1088.0,
+        "y": 71.0,
+        "w": 87.0,
         "h": 19.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "12405061814945847857",
+      "accesskit_id": "11908142371727720897",
       "role": "Button",
-      "label": "More pull request actions",
+      "label": "reviewer-b mentioned this pull request in Revert parser strictness #99, closed pull request. Opens the pull request.",
       "bounds": {
-        "x": 1207.0,
-        "y": 322.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 288.0,
+        "y": 1684.0,
+        "w": 655.0,
+        "h": 33.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "12431972551593525258",
-      "role": "Button",
-      "label": "+1 reaction on the description: 2",
-      "bounds": {
-        "x": 301.0,
-        "y": 471.0,
-        "w": 37.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12490348269335532559",
-      "role": "Button",
-      "label": "Choose merge method",
-      "bounds": {
-        "x": 1175.0,
-        "y": 322.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12636705923807069134",
-      "role": "Label",
-      "label": "Merging is blocked. Merging is blocked by required reviews or status checks",
+      "accesskit_id": "12016137730973773872",
+      "role": "Link",
+      "label": "Changes requested: reviewer-b. Show the review",
       "bounds": {
         "x": 967.0,
-        "y": 197.0,
+        "y": 228.0,
         "w": 264.0,
-        "h": 23.0
+        "h": 26.0
       },
-      "focusable": false,
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12386427463144752839",
+      "role": "Tab",
+      "label": "Commits (3)",
+      "bounds": {
+        "x": 404.0,
+        "y": 137.0,
+        "w": 74.0,
+        "h": 36.0
+      },
+      "focusable": true,
       "focused": false
     },
     {
@@ -623,42 +748,16 @@
       "focused": false
     },
     {
-      "accesskit_id": "12877433366087847263",
-      "role": "Label",
-      "label": "reviewer-a, approved",
-      "bounds": {
-        "x": 955.0,
-        "y": 422.0,
-        "w": 276.0,
-        "h": 26.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12985634266913909048",
+      "accesskit_id": "12951345509604298958",
       "role": "Button",
-      "label": "Edit assignees",
+      "label": "Choose merge method",
       "bounds": {
-        "x": 1211.0,
-        "y": 635.0,
-        "w": 20.0,
-        "h": 20.0
+        "x": 1175.0,
+        "y": 322.0,
+        "w": 24.0,
+        "h": 24.0
       },
       "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13285924667601422183",
-      "role": "Label",
-      "label": "reviewer-c, commented",
-      "bounds": {
-        "x": 955.0,
-        "y": 452.0,
-        "w": 276.0,
-        "h": 26.0
-      },
-      "focusable": false,
       "focused": false
     },
     {
@@ -688,65 +787,65 @@
       "focused": false
     },
     {
-      "accesskit_id": "13603226903685614290",
+      "accesskit_id": "13577532596337743702",
+      "role": "Button",
+      "label": "octo-dev mentioned this pull request in WIP: loader cleanup #103, draft pull request. Opens the pull request.",
+      "bounds": {
+        "x": 288.0,
+        "y": 1022.0,
+        "w": 655.0,
+        "h": 33.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14200025862044902776",
       "role": "Group",
-      "label": "Merge status",
+      "label": "Pull request sections: Conversation (5)",
+      "bounds": {
+        "x": 288.0,
+        "y": 137.0,
+        "w": 955.0,
+        "h": 36.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14354793768062744861",
+      "role": "Label",
+      "label": "octo-dev",
       "bounds": {
         "x": 955.0,
-        "y": 185.0,
-        "w": 288.0,
-        "h": 173.0
+        "y": 657.0,
+        "w": 276.0,
+        "h": 26.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "13843804161333239402",
-      "role": "Link",
-      "label": "Checks: 1 failed, 1 running, 2 waiting. Open the Checks tab",
+      "accesskit_id": "14421415365570752207",
+      "role": "Label",
+      "label": "No conflicts",
       "bounds": {
         "x": 967.0,
-        "y": 258.0,
+        "y": 288.0,
         "w": 264.0,
         "h": 26.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "13851902461864619205",
+      "accesskit_id": "14507405786059307452",
       "role": "Button",
-      "label": "Copy branch name main",
+      "label": "More pull request actions",
       "bounds": {
-        "x": 591.0,
-        "y": 103.0,
-        "w": 37.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14533551725059091572",
-      "role": "Button",
-      "label": "Add reaction to the description",
-      "bounds": {
-        "x": 886.0,
-        "y": 201.0,
-        "w": 20.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14699124423638856453",
-      "role": "Button",
-      "label": "+1 reaction on fixture-user's comment: 1",
-      "bounds": {
-        "x": 301.0,
-        "y": 1406.0,
-        "w": 35.0,
+        "x": 1207.0,
+        "y": 322.0,
+        "w": 24.0,
         "h": 24.0
       },
       "focusable": true,
@@ -766,14 +865,27 @@
       "focused": false
     },
     {
-      "accesskit_id": "15134095259948183899",
-      "role": "MultilineTextInput",
-      "label": "Leave a comment",
+      "accesskit_id": "14819579904531212718",
+      "role": "Button",
+      "label": "+1 reaction on the description: 2",
       "bounds": {
-        "x": 302.0,
-        "y": 2131.0,
-        "w": 627.0,
-        "h": 96.0
+        "x": 301.0,
+        "y": 471.0,
+        "w": 37.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14874172149225315945",
+      "role": "Button",
+      "label": "octo-dev mentioned this pull request in Tracking: migrate every manifest consumer to the new loader entry points, drop the legacy reader and document the strict-mode error in the guide fixture-user/atlas#57, closed issue (not planned). Opens the issue.",
+      "bounds": {
+        "x": 288.0,
+        "y": 1995.0,
+        "w": 655.0,
+        "h": 110.0
       },
       "focusable": true,
       "focused": false
@@ -786,27 +898,6 @@
         "x": 1090.0,
         "y": 730.0,
         "w": 129.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15521291935565598949",
-      "role": "TextRun",
-      "label": null,
-      "bounds": null,
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15706914905368362864",
-      "role": "Button",
-      "label": "More actions for fixture-user's comment",
-      "bounds": {
-        "x": 910.0,
-        "y": 1327.0,
-        "w": 20.0,
         "h": 20.0
       },
       "focusable": true,
@@ -826,40 +917,53 @@
       "focused": false
     },
     {
-      "accesskit_id": "15978383102065809225",
-      "role": "Tab",
-      "label": "Commits (3)",
+      "accesskit_id": "15893346326319321599",
+      "role": "Button",
+      "label": "Someone mentioned this pull request in Trailing comma crash #198, closed issue. Opens the issue.",
       "bounds": {
-        "x": 404.0,
-        "y": 137.0,
-        "w": 74.0,
-        "h": 36.0
+        "x": 288.0,
+        "y": 1950.0,
+        "w": 655.0,
+        "h": 33.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "16271922669361582964",
+      "accesskit_id": "16222857962855608259",
       "role": "Group",
       "label": null,
       "bounds": {
-        "x": 272.0,
-        "y": 53.0,
-        "w": 987.0,
-        "h": 670.0
+        "x": 301.0,
+        "y": 245.0,
+        "w": 629.0,
+        "h": 214.0
       },
       "focusable": true,
-      "focused": true
+      "focused": false
     },
     {
-      "accesskit_id": "16367060898689336197",
-      "role": "Label",
-      "label": "v1.4 parser cleanup",
+      "accesskit_id": "16706469585576846741",
+      "role": "Group",
+      "label": "Pull request details",
       "bounds": {
         "x": 955.0,
-        "y": 814.0,
-        "w": 276.0,
-        "h": 26.0
+        "y": 370.0,
+        "w": 288.0,
+        "h": 337.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16785764877143637716",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 310.0,
+        "y": 400.0,
+        "w": 611.0,
+        "h": 19.0
       },
       "focusable": false,
       "focused": false
@@ -878,20 +982,46 @@
       "focused": false
     },
     {
-      "accesskit_id": "16978753255102320266",
+      "accesskit_id": "16873287427804978503",
       "role": "Button",
-      "label": "octo-dev mentioned this pull request in Docs: manifest list syntax fixture-org/elsewhere#12, open issue. Opens in the browser.",
+      "label": "Copy branch name feature/trailing-commas",
       "bounds": {
-        "x": 288.0,
-        "y": 1729.0,
-        "w": 655.0,
-        "h": 60.0
+        "x": 646.0,
+        "y": 103.0,
+        "w": 175.0,
+        "h": 20.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "16993670666932534256",
+      "accesskit_id": "16979229842051660843",
+      "role": "Button",
+      "label": "Add reaction to octo-dev's comment",
+      "bounds": {
+        "x": 910.0,
+        "y": 1858.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17184554252851466679",
+      "role": "Label",
+      "label": "review-bot, review pending",
+      "bounds": {
+        "x": 955.0,
+        "y": 482.0,
+        "w": 276.0,
+        "h": 26.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17208215103535944609",
       "role": "Button",
       "label": "Merge pull request",
       "bounds": {
@@ -904,25 +1034,12 @@
       "focused": false
     },
     {
-      "accesskit_id": "17336317645438968628",
-      "role": "Button",
-      "label": "reviewer-a mentioned this pull request in Manifest parser rejects trailing commas #201, open issue. Opens the issue.",
-      "bounds": {
-        "x": 288.0,
-        "y": 977.0,
-        "w": 655.0,
-        "h": 33.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17655597243585059802",
+      "accesskit_id": "17344915844851788618",
       "role": "Label",
-      "label": "reviewer-e, review pending",
+      "label": "team-01, review pending",
       "bounds": {
         "x": 955.0,
-        "y": 542.0,
+        "y": 572.0,
         "w": 276.0,
         "h": 26.0
       },
@@ -930,27 +1047,66 @@
       "focused": false
     },
     {
-      "accesskit_id": "17841414863953622577",
-      "role": "Button",
-      "label": "Edit milestone",
+      "accesskit_id": "17441417701521388134",
+      "role": "Label",
+      "label": "bug, area:parser, needs-review",
       "bounds": {
-        "x": 1211.0,
-        "y": 792.0,
-        "w": 20.0,
-        "h": 20.0
+        "x": 955.0,
+        "y": 751.0,
+        "w": 276.0,
+        "h": 25.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17644853870465629692",
+      "role": "MultilineTextInput",
+      "label": "Leave a comment",
+      "bounds": {
+        "x": 302.0,
+        "y": 2131.0,
+        "w": 627.0,
+        "h": 96.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "18031890527546727102",
-      "role": "Button",
-      "label": "Refresh",
+      "accesskit_id": "18050151605940779980",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 1183.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 325.0,
+        "y": 333.0,
+        "w": 605.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18255485627953607326",
+      "role": "Tab",
+      "label": "Files changed (5)",
+      "bounds": {
+        "x": 573.0,
+        "y": 137.0,
+        "w": 104.0,
+        "h": 36.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18395675654669587327",
+      "role": "Button",
+      "label": "Add reaction to fixture-user's comment",
+      "bounds": {
+        "x": 886.0,
+        "y": 1327.0,
+        "w": 20.0,
+        "h": 20.0
       },
       "focusable": true,
       "focused": false

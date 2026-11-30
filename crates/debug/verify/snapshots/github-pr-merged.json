@@ -25,29 +25,55 @@
       "focused": false
     },
     {
-      "accesskit_id": "1226034269460008576",
-      "role": "Group",
-      "label": null,
+      "accesskit_id": "700135671410317853",
+      "role": "Button",
+      "label": "Open pull request on GitHub",
       "bounds": {
-        "x": 272.0,
-        "y": 53.0,
-        "w": 987.0,
-        "h": 670.0
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
       },
       "focusable": true,
-      "focused": true
+      "focused": false
     },
     {
-      "accesskit_id": "1228064005368689556",
-      "role": "Tab",
-      "label": "Commits (1)",
+      "accesskit_id": "903881868724733971",
+      "role": "TabList",
+      "label": null,
       "bounds": {
-        "x": 404.0,
+        "x": 288.0,
         "y": 137.0,
-        "w": 74.0,
+        "w": 955.0,
         "h": 36.0
       },
-      "focusable": true,
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1231735884722534800",
+      "role": "Label",
+      "label": "Merged. This pull request was merged",
+      "bounds": {
+        "x": 967.0,
+        "y": 197.0,
+        "w": 264.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1733121654387021093",
+      "role": "Button",
+      "label": "Comment",
+      "bounds": {
+        "x": 852.0,
+        "y": 691.0,
+        "w": 78.0,
+        "h": 24.0
+      },
+      "focusable": false,
       "focused": false
     },
     {
@@ -64,55 +90,89 @@
       "focused": false
     },
     {
-      "accesskit_id": "2199543341443844312",
-      "role": "Button",
-      "label": "Add reaction to the description",
+      "accesskit_id": "2228507834920562256",
+      "role": "Tab",
+      "label": "Checks (2)",
       "bounds": {
-        "x": 886.0,
-        "y": 201.0,
-        "w": 20.0,
-        "h": 20.0
+        "x": 494.0,
+        "y": 137.0,
+        "w": 63.0,
+        "h": 36.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "2814079381006721278",
-      "role": "Label",
-      "label": "docs",
+      "accesskit_id": "2793141602192712135",
+      "role": "Group",
+      "label": "Branches: main ← feature/trailing-commas",
       "bounds": {
-        "x": 955.0,
-        "y": 513.0,
-        "w": 276.0,
-        "h": 25.0
+        "x": 577.0,
+        "y": 103.0,
+        "w": 230.0,
+        "h": 20.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "2825704541516575850",
-      "role": "Button",
-      "label": "More actions for the description",
+      "accesskit_id": "3033551014642568769",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 910.0,
-        "y": 201.0,
-        "w": 20.0,
-        "h": 20.0
+        "x": 325.0,
+        "y": 360.0,
+        "w": 605.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3041858617609765790",
+      "role": "ComboBox",
+      "label": "Comment action",
+      "bounds": {
+        "x": 301.0,
+        "y": 691.0,
+        "w": 543.0,
+        "h": 24.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "2954440449432743639",
-      "role": "Button",
-      "label": "Refresh",
+      "accesskit_id": "3393023841719445304",
+      "role": "Group",
+      "label": null,
       "bounds": {
-        "x": 1183.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 272.0,
+        "y": 53.0,
+        "w": 987.0,
+        "h": 670.0
       },
       "focusable": true,
+      "focused": true
+    },
+    {
+      "accesskit_id": "3536258156838771305",
+      "role": "Group",
+      "label": "Pull request sections: Conversation (1)",
+      "bounds": {
+        "x": 288.0,
+        "y": 137.0,
+        "w": 955.0,
+        "h": 36.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3841406355193097611",
+      "role": "TextRun",
+      "label": null,
+      "bounds": null,
+      "focusable": false,
       "focused": false
     },
     {
@@ -129,16 +189,42 @@
       "focused": false
     },
     {
-      "accesskit_id": "4556652741621315470",
+      "accesskit_id": "3907700592319751757",
       "role": "Label",
-      "label": "reviewer-a, approved",
+      "label": "octo-dev",
       "bounds": {
         "x": 955.0,
-        "y": 385.0,
+        "y": 449.0,
         "w": 276.0,
         "h": 26.0
       },
       "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4514834479162162540",
+      "role": "Button",
+      "label": "Delete branch",
+      "bounds": {
+        "x": 967.0,
+        "y": 319.0,
+        "w": 86.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4526799332584943377",
+      "role": "Button",
+      "label": "More actions for the description",
+      "bounds": {
+        "x": 910.0,
+        "y": 201.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
       "focused": false
     },
     {
@@ -155,20 +241,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "4656243312503009929",
-      "role": "Button",
-      "label": "Comment",
+      "accesskit_id": "4889731066817556205",
+      "role": "MultilineTextInput",
+      "label": "Leave a comment",
       "bounds": {
-        "x": 852.0,
-        "y": 691.0,
-        "w": 78.0,
-        "h": 24.0
+        "x": 302.0,
+        "y": 586.0,
+        "w": 627.0,
+        "h": 96.0
       },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "5596800286216724652",
+      "accesskit_id": "5017441125219164243",
       "role": "Group",
       "label": "Merge status",
       "bounds": {
@@ -181,12 +267,12 @@
       "focused": false
     },
     {
-      "accesskit_id": "6937150614208702065",
+      "accesskit_id": "5830423323622768296",
       "role": "Link",
-      "label": "Approved: 1 approval. Show the review",
+      "label": "Checks passed: 2 of 2. Open the Checks tab",
       "bounds": {
         "x": 967.0,
-        "y": 255.0,
+        "y": 285.0,
         "w": 264.0,
         "h": 26.0
       },
@@ -194,16 +280,16 @@
       "focused": false
     },
     {
-      "accesskit_id": "7097122170177544043",
-      "role": "Tab",
-      "label": "Files changed (1)",
+      "accesskit_id": "6257477559154804787",
+      "role": "Label",
+      "label": "by octo-dev · 3d ago into main",
       "bounds": {
-        "x": 573.0,
-        "y": 137.0,
-        "w": 104.0,
-        "h": 36.0
+        "x": 967.0,
+        "y": 228.0,
+        "w": 264.0,
+        "h": 19.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
@@ -220,102 +306,29 @@
       "focused": false
     },
     {
-      "accesskit_id": "7191211608192842003",
+      "accesskit_id": "7873560892433395718",
       "role": "Label",
-      "label": "octo-dev",
-      "bounds": {
-        "x": 955.0,
-        "y": 449.0,
-        "w": 276.0,
-        "h": 26.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7516906959819038120",
-      "role": "Tab",
-      "label": "Conversation (1)",
-      "bounds": {
-        "x": 288.0,
-        "y": 137.0,
-        "w": 100.0,
-        "h": 36.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8492705697481286318",
-      "role": "Group",
-      "label": "Branches: main ← feature/trailing-commas",
-      "bounds": {
-        "x": 577.0,
-        "y": 103.0,
-        "w": 230.0,
-        "h": 20.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8676662726933446429",
-      "role": "TextRun",
       "label": null,
-      "bounds": null,
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8829523788175879331",
-      "role": "MultilineTextInput",
-      "label": "Leave a comment",
       "bounds": {
-        "x": 302.0,
-        "y": 586.0,
-        "w": 627.0,
-        "h": 96.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8859333044917277313",
-      "role": "Button",
-      "label": "Copy branch name feature/trailing-commas",
-      "bounds": {
-        "x": 632.0,
-        "y": 103.0,
-        "w": 175.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9187176048607280590",
-      "role": "Button",
-      "label": "Delete branch",
-      "bounds": {
-        "x": 967.0,
-        "y": 319.0,
-        "w": 86.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9929341058383454095",
-      "role": "Label",
-      "label": "Merged. This pull request was merged",
-      "bounds": {
-        "x": 967.0,
-        "y": 197.0,
-        "w": 264.0,
+        "x": 301.0,
+        "y": 436.0,
+        "w": 629.0,
         "h": 23.0
       },
       "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8517350789370910820",
+      "role": "Tab",
+      "label": "Commits (1)",
+      "bounds": {
+        "x": 404.0,
+        "y": 137.0,
+        "w": 74.0,
+        "h": 36.0
+      },
+      "focusable": true,
       "focused": false
     },
     {
@@ -327,19 +340,6 @@
         "y": 0.0,
         "w": 1276.0,
         "h": 773.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10560972512656362190",
-      "role": "Button",
-      "label": "Open pull request on GitHub",
-      "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
       },
       "focusable": true,
       "focused": false
@@ -358,13 +358,26 @@
       "focused": false
     },
     {
-      "accesskit_id": "11303858823429412889",
-      "role": "Button",
-      "label": "Copy branch name main",
+      "accesskit_id": "11252098894834702761",
+      "role": "Label",
+      "label": null,
       "bounds": {
-        "x": 577.0,
+        "x": 310.0,
+        "y": 400.0,
+        "w": 611.0,
+        "h": 19.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11339621445496043548",
+      "role": "Button",
+      "label": "Copy branch name feature/trailing-commas",
+      "bounds": {
+        "x": 632.0,
         "y": 103.0,
-        "w": 37.0,
+        "w": 175.0,
         "h": 20.0
       },
       "focusable": true,
@@ -384,6 +397,84 @@
       "focused": false
     },
     {
+      "accesskit_id": "11521382840212805132",
+      "role": "Group",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 245.0,
+        "w": 629.0,
+        "h": 214.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11540347681963359781",
+      "role": "Button",
+      "label": "Refresh",
+      "bounds": {
+        "x": 1183.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11672753971932545611",
+      "role": "Label",
+      "label": "<age label>",
+      "bounds": {
+        "x": 1088.0,
+        "y": 71.0,
+        "w": 87.0,
+        "h": 19.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11907751719212453179",
+      "role": "Label",
+      "label": "docs",
+      "bounds": {
+        "x": 955.0,
+        "y": 513.0,
+        "w": 276.0,
+        "h": 25.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12516485623631845025",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 325.0,
+        "y": 333.0,
+        "w": 605.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12525413754441030241",
+      "role": "Button",
+      "label": "Add reaction to the description",
+      "bounds": {
+        "x": 886.0,
+        "y": 201.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
       "accesskit_id": "12782369444481205663",
       "role": "Button",
       "label": "Back",
@@ -392,45 +483,6 @@
         "y": 22.0,
         "w": 24.0,
         "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12836118084480549764",
-      "role": "Label",
-      "label": null,
-      "bounds": {
-        "x": 301.0,
-        "y": 436.0,
-        "w": 629.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13385965124627892607",
-      "role": "Tab",
-      "label": "Checks (2)",
-      "bounds": {
-        "x": 494.0,
-        "y": 137.0,
-        "w": 63.0,
-        "h": 36.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13415111193915433297",
-      "role": "Link",
-      "label": "Checks passed: 2 of 2. Open the Checks tab",
-      "bounds": {
-        "x": 967.0,
-        "y": 285.0,
-        "w": 264.0,
-        "h": 26.0
       },
       "focusable": true,
       "focused": false
@@ -462,16 +514,55 @@
       "focused": false
     },
     {
-      "accesskit_id": "14443668104319817931",
-      "role": "ComboBox",
-      "label": "Comment action",
+      "accesskit_id": "13650325079894156235",
+      "role": "Label",
+      "label": "reviewer-a, approved",
       "bounds": {
-        "x": 301.0,
-        "y": 691.0,
-        "w": 543.0,
-        "h": 24.0
+        "x": 955.0,
+        "y": 385.0,
+        "w": 276.0,
+        "h": 26.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13784147224008179124",
+      "role": "Button",
+      "label": "Copy branch name main",
+      "bounds": {
+        "x": 577.0,
+        "y": 103.0,
+        "w": 37.0,
+        "h": 20.0
       },
       "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14386408954179765307",
+      "role": "Tab",
+      "label": "Files changed (1)",
+      "bounds": {
+        "x": 573.0,
+        "y": 137.0,
+        "w": 104.0,
+        "h": 36.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14734685278988329179",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 245.0,
+        "w": 629.0,
+        "h": 26.0
+      },
+      "focusable": false,
       "focused": false
     },
     {
@@ -488,29 +579,16 @@
       "focused": false
     },
     {
-      "accesskit_id": "14925026400645720427",
-      "role": "Group",
-      "label": "Pull request sections: Conversation (1)",
+      "accesskit_id": "14806193743754150520",
+      "role": "Tab",
+      "label": "Conversation (1)",
       "bounds": {
         "x": 288.0,
         "y": 137.0,
-        "w": 955.0,
+        "w": 100.0,
         "h": 36.0
       },
       "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14955082732748615218",
-      "role": "Label",
-      "label": "by octo-dev · 3d ago into main",
-      "bounds": {
-        "x": 967.0,
-        "y": 228.0,
-        "w": 264.0,
-        "h": 19.0
-      },
-      "focusable": false,
       "focused": false
     },
     {
@@ -540,7 +618,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "16549529484783602455",
+      "accesskit_id": "15970170323853150910",
       "role": "Group",
       "label": "Pull request details",
       "bounds": {
@@ -548,6 +626,19 @@
         "y": 363.0,
         "w": 288.0,
         "h": 344.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16023322797456984587",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 301.0,
+        "y": 279.0,
+        "w": 629.0,
+        "h": 46.0
       },
       "focusable": false,
       "focused": false
@@ -566,29 +657,16 @@
       "focused": false
     },
     {
-      "accesskit_id": "17372318067221119794",
-      "role": "Label",
-      "label": "<age label>",
+      "accesskit_id": "17799206817625588679",
+      "role": "Link",
+      "label": "Approved: 1 approval. Show the review",
       "bounds": {
-        "x": 1088.0,
-        "y": 71.0,
-        "w": 87.0,
-        "h": 19.0
+        "x": 967.0,
+        "y": 255.0,
+        "w": 264.0,
+        "h": 26.0
       },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18312550572182508018",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 288.0,
-        "y": 137.0,
-        "w": 955.0,
-        "h": 36.0
-      },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     }
   ]
