@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use gpui::{AppContext as _, TestAppContext};
+use gpui::{AppContext as _, Entity, TestAppContext, VisualTestContext};
 
 use super::{NewIssuePage, PREVIEW};
 use crate::drafts::DraftStore;
@@ -12,14 +12,19 @@ use crate::markdown::selection_testing::{
 };
 use crate::service::{GithubCache, GithubState};
 
+const WRAPPER: &str = "new-issue-body-preview-body";
+
 impl HasBodies for NewIssuePage {
     fn page_bodies(&self) -> &PageBodies {
         &self.bodies
     }
 }
 
-#[gpui::test]
-fn the_preview_selects_copies_and_clears_on_escape(cx: &mut TestAppContext) {
+/// The page with `text` typed and the preview shown.
+fn previewing<'a>(
+    text: &'static str,
+    cx: &'a mut TestAppContext,
+) -> (Entity<NewIssuePage>, &'a mut VisualTestContext) {
     cx.update(gpui_component::init);
     cx.update(dashboard_core::status::init);
     cx.update(|cx| cx.background_executor().allow_parking());
@@ -40,12 +45,18 @@ fn the_preview_selects_copies_and_clears_on_escape(cx: &mut TestAppContext) {
     });
     vcx.update(|window, cx| {
         page.update(cx, |page, cx| {
-            page.body
-                .update(cx, |s, cx| s.set_value("preview body", window, cx));
+            page.body.update(cx, |s, cx| s.set_value(text, window, cx));
             page.toggle_preview(cx);
         });
     });
     vcx.run_until_parked();
+    (page, vcx)
+}
+
+#[gpui::test]
+fn the_preview_selects_copies_and_clears_on_escape(cx: &mut TestAppContext) {
+    let (page, vcx) = previewing("preview body", cx);
+    assert!(vcx.debug_bounds(WRAPPER).is_some());
 
     let from = at(&page, vcx, PREVIEW, 0, 0);
     let to = at(&page, vcx, PREVIEW, 0, 7);
@@ -60,4 +71,10 @@ fn the_preview_selects_copies_and_clears_on_escape(cx: &mut TestAppContext) {
     keys(&secondary("a"), vcx);
     keys(&secondary("c"), vcx);
     assert_eq!(clipboard(vcx).as_deref(), Some("preview body"));
+}
+
+#[gpui::test]
+fn an_empty_preview_has_no_selectable_body(cx: &mut TestAppContext) {
+    let (_, vcx) = previewing("", cx);
+    assert!(vcx.debug_bounds(WRAPPER).is_none());
 }
