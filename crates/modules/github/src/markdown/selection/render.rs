@@ -34,6 +34,20 @@ impl LeafBuilder {
         highlights: Vec<(Range<usize>, HighlightStyle)>,
         links: Vec<(Range<usize>, String)>,
     ) -> LeafElement {
+        let (id, index, text) = self.take();
+        let styled = StyledText::new(text.clone()).with_highlights(highlights);
+        LeafElement::new(id, index, text, styled, links, self.state.clone())
+    }
+
+    /// The next leaf of the plan, preformatted: drawn plain, and selected
+    /// line by line (docs/0087 §7).
+    pub(crate) fn code_leaf(&mut self) -> LeafElement {
+        let (id, index, text) = self.take();
+        LeafElement::by_line(id, index, text, self.state.clone())
+    }
+
+    /// The node id, number and text of the next leaf of the plan.
+    fn take(&mut self) -> (SharedString, usize, SharedString) {
         let index = self.next;
         self.next += 1;
         // A renderer that draws more than was planned shows nothing there.
@@ -43,15 +57,8 @@ impl LeafBuilder {
             .get(index)
             .map(|leaf| leaf.text.clone())
             .unwrap_or_default();
-        let styled = StyledText::new(text.clone()).with_highlights(highlights);
-        LeafElement::new(
-            format!("{}-text-{index}", self.id_prefix).into(),
-            index,
-            text,
-            styled,
-            links,
-            self.state.clone(),
-        )
+        let id = format!("{}-text-{index}", self.id_prefix).into();
+        (id, index, text)
     }
 
     /// `row`, a table row whose next `cells` children each hold the next
@@ -127,10 +134,7 @@ pub(crate) fn render_raw(
         cell: None,
     };
     render_leaves(vec![leaf].into(), id_prefix, selected, |leaves| {
-        div()
-            .w_full()
-            .child(leaves.leaf(Vec::new(), Vec::new()))
-            .into_any_element()
+        div().w_full().child(leaves.code_leaf()).into_any_element()
     })
 }
 

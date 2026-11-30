@@ -1,19 +1,23 @@
 //! One selectable text node: its slice of the selection under the glyphs,
-//! the I-beam, its a11y node, and the plain-click rule for links.
+//! the I-beam, its a11y node, and the plain-click rule for links. Code is
+//! drawn as one text per line and stays one node.
 
 use std::{cell::RefCell, ops::Range, rc::Rc, sync::Arc};
 
 use gpui::{
     AnyElement, App, Bounds, CursorStyle, DispatchPhase, Element, ElementId, Global,
     GlobalElementId, Hitbox, HitboxBehavior, InspectorElementId, InteractiveText, IntoElement,
-    LayoutId, MouseButton, MouseDownEvent, Pixels, Point, SharedString, StyledText, TextLayout,
+    LayoutId, MouseButton, MouseDownEvent, ParentElement, Pixels, Point, SharedString, StyledText,
     Window,
     accesskit::{Node, Role},
-    fill, point, px,
+    div, fill, point, px,
 };
 use gpui_component::ActiveTheme;
 
-use super::state::BodyState;
+use super::{
+    lines::{LeafLayout, Line},
+    state::BodyState,
+};
 
 /// How far the pointer may travel between press and release and still count
 /// as a click on a link.
@@ -42,7 +46,7 @@ pub(crate) struct LeafElement {
     id: ElementId,
     index: usize,
     text: SharedString,
-    layout: TextLayout,
+    lines: Rc<[Line]>,
     has_links: bool,
     child: AnyElement,
     /// `None` for a body nothing can select.
@@ -60,6 +64,7 @@ impl LeafElement {
     ) -> Self {
         let layout = styled.layout().clone();
         let has_links = !links.is_empty();
+        let lines = Line::whole(text.clone(), layout);
         let child = if has_links {
             let (ranges, urls): (Vec<_>, Vec<_>) = links.into_iter().unzip();
             let urls: Arc<[String]> = urls.into();
@@ -80,11 +85,35 @@ impl LeafElement {
             id: id.into(),
             index,
             text,
-            layout,
+            lines,
             has_links,
             child,
             state,
         }
+    }
+
+    /// Plain text drawn as one text per line, each its own selection run
+    /// (docs/0087 §7). For code, which can be thousands of lines long.
+    pub(super) fn by_line(
+        id: SharedString,
+        index: usize,
+        text: SharedString,
+        state: Option<Rc<RefCell<BodyState>>>,
+    ) -> Self {
+        let (texts, lines) = Line::stack(&text);
+        Self {
+            id: id.into(),
+            index,
+            text,
+            lines,
+            has_links: false,
+            child: div().children(texts).into_any_element(),
+            state,
+        }
+    }
+
+    fn layout(&self, bounds: Bounds<Pixels>) -> LeafLayout {
+        LeafLayout::new(self.lines.clone(), bounds)
     }
 }
 
@@ -134,7 +163,7 @@ impl Element for LeafElement {
         if let Some(state) = &self.state
             && let Some(slot) = state.borrow_mut().layouts.get_mut(self.index)
         {
-            *slot = Some(self.layout.clone());
+            *slot = Some(self.layout(bounds));
         }
         hitbox
     }
@@ -143,7 +172,7 @@ impl Element for LeafElement {
         &mut self,
         _: Option<&GlobalElementId>,
         _: Option<&InspectorElementId>,
-        _: Bounds<Pixels>,
+        bounds: Bounds<Pixels>,
         _: &mut Self::RequestLayoutState,
         hitbox: &mut Self::PrepaintState,
         window: &mut Window,
@@ -162,7 +191,7 @@ impl Element for LeafElement {
                 .filter(|range| !range.is_empty())
         });
         if let Some(range) = selected {
-            for quad in selection_quads(&self.layout, range) {
+            for quad in selection_quads(&self.layout(bounds), range) {
                 window.paint_quad(fill(quad, cx.theme().selection));
             }
         }
@@ -182,7 +211,7 @@ impl Element for LeafElement {
 
 /// The rectangles covering `range`: one on a single row, else the rest of
 /// the first row, the full rows between and the start of the last.
-fn selection_quads(layout: &TextLayout, range: Range<usize>) -> Vec<Bounds<Pixels>> {
+fn selection_quads(layout: &LeafLayout, range: Range<usize>) -> Vec<Bounds<Pixels>> {
     let (Some(start), Some(end)) = (
         layout.position_for_index(range.start),
         layout.position_for_index(range.end),

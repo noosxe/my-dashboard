@@ -705,7 +705,7 @@ pub(crate) fn render_block(block: &Block, leaves: &mut LeafBuilder, cx: &App) ->
             div()
                 .font_family(cx.theme().mono_font_family.clone())
                 .text_xs()
-                .child(leaves.leaf(Vec::new(), Vec::new())),
+                .child(leaves.code_leaf()),
         )
         .rounded_md()
         .border_1()

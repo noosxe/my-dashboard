@@ -2,11 +2,12 @@
 
 use std::{cell::RefCell, ops::Range, rc::Rc};
 
-use gpui::{App, Bounds, EntityId, FocusHandle, Pixels, Point, Subscription, TextLayout, Window};
+use gpui::{App, Bounds, EntityId, FocusHandle, Pixels, Point, Subscription, Window};
 use gpui_base::{TextSelection, TextSelectionHandle};
 
 use super::{
     compose,
+    lines::LeafLayout,
     plan::{CellId, Leaf, plan},
 };
 use crate::markdown::Block;
@@ -34,7 +35,7 @@ pub(crate) struct BodySelection {
 pub(super) struct BodyState {
     pub leaves: Rc<[Leaf]>,
     /// By leaf; `None` for a leaf that has not been laid out.
-    pub layouts: Vec<Option<TextLayout>>,
+    pub layouts: Vec<Option<LeafLayout>>,
     pub cells: Vec<(CellId, Bounds<Pixels>)>,
     /// The selected bytes of each leaf, as painted.
     pub ranges: Vec<Option<Range<usize>>>,

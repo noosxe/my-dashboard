@@ -9,7 +9,7 @@ use gpui::{
 };
 use gpui_base::{TextSelectionRegistration, TextSelectionRun, TextSelectionScopeId};
 
-use super::{compose, press, state::BodySelection};
+use super::{compose, lines::LeafLayout, press, state::BodySelection};
 
 pub(super) struct SelectableBody {
     pub selection: BodySelection,
@@ -120,22 +120,22 @@ impl SelectableBody {
     /// selected range of each for the leaves to paint and for copying. Only
     /// a drag that started in this body selects in it (docs/0087 §4).
     fn project(&self, bounds: Bounds<Pixels>, cx: &mut App) {
-        let (indices, runs): (Vec<usize>, Vec<TextSelectionRun>) = {
+        // Every laid-out leaf, and the runs of them all in one list.
+        let laid_out: Vec<(usize, LeafLayout)> = {
             let state = self.selection.state.borrow();
             state
                 .layouts
                 .iter()
                 .enumerate()
-                .filter_map(|(ix, layout)| {
-                    let layout = layout.clone()?;
-                    let bounds = layout.bounds();
-                    let text = state.leaves[ix].text.clone();
-                    let run =
-                        TextSelectionRun::new(text, layout, bounds).with_document_order(ix as u64);
-                    Some((ix, run))
-                })
-                .unzip()
+                .filter_map(|(ix, layout)| Some((ix, layout.clone()?)))
+                .collect()
         };
+        let runs: Vec<TextSelectionRun> = laid_out
+            .iter()
+            .flat_map(|(_, layout)| layout.runs())
+            .enumerate()
+            .map(|(order, run)| run.with_document_order(order as u64))
+            .collect();
         let projection = self.selection.handle.update_runs(&runs, cx);
         // The window offers a selection to every participant between its two
         // ends, and hands a press beside all of them to a neighbour; both
@@ -164,8 +164,11 @@ impl SelectableBody {
         let Some(points) = points else {
             return;
         };
-        for (ix, range) in indices.into_iter().zip(projection.ranges()) {
-            state.ranges[ix] = range.clone();
+        let mut ranges = projection.ranges();
+        for (ix, layout) in laid_out {
+            let (of_leaf, rest) = ranges.split_at(layout.run_count().min(ranges.len()));
+            ranges = rest;
+            state.ranges[ix] = layout.selected(of_leaf, points.anchor(), points.cursor());
         }
         let held = compose::cell_of_both(
             state.cells.iter().copied(),
