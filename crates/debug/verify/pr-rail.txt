@@ -3,7 +3,7 @@
 #   101  Edit on the sections the viewer can use; the team request hides
 #        Edit reviewers and says why; the Labels picker opens in place with
 #        its filter focused, the rail scrolls to Save and Cancel, and Save
-#        is disabled while nothing changed; Esc closes the card first. `github-pr-picker` pins the
+#        is disabled while nothing changed; Escape closes the card first. `github-pr-picker` pins the
 #        open card (structural golden, 0065 D5).
 #        Reviewers merge reviews and requests (docs/0083 D8, #741): the
 #        changes-requested, approved and commenter-only reviewers, the
@@ -73,8 +73,8 @@ mouse down 1221 613
 mouse up 1221 613 --wait-frame
 wait-label "Filter labels"
 assert-baseline github-pr-picker
-# Esc closes the card first and leaves the page open (docs/0043 D7).
-key esc
+# Escape closes the card first and leaves the page open (docs/0043 D7).
+key escape
 assert-no-label "Filter labels"
 assert-label "Conversation (5)"
 wait-label "Edit labels"

@@ -725,7 +725,7 @@ container over the docs/0081 §12.1 fixtures:
     it runs over fixture #109 now, like the others;
   - `pr-update-branch.txt`: the button moves into the gate row; it runs over
     fixtures #107 and #113 and asserts the recorded writes;
-  - `pr-esc-order.txt`.
+  - `pr-esc-order.txt` (since replaced by `escape.txt`).
 - **New receipt** `pr-rail.txt`. It covers:
   - the rail scrolls on 102 at 1280×800;
   - the 34-label picker's Save is reachable;
