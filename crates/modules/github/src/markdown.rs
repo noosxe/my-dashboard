@@ -822,8 +822,10 @@ fn render_runs(runs: &[Run], leaves: &mut LeafBuilder, cx: &App) -> Div {
         let st = &run.style;
         if st.code {
             // No `font_family` on HighlightStyle in this gpui rev — inline
-            // code carries a muted tint only; blocks are mono (D3 note).
-            h.background_color = Some(cx.theme().muted.opacity(0.6));
+            // code carries a faint tint only; blocks are mono (D3 note).
+            // The tint paints over the selection (docs/0087 §4), so it is a
+            // trace of the text colour: a surface colour would hide it.
+            h.background_color = Some(cx.theme().foreground.opacity(0.06));
         }
         if st.strong {
             h.font_weight = Some(FontWeight::BOLD);
