@@ -1,0 +1,171 @@
+# escape.txt — Escape dismisses what is open and never closes or navigates
+# a page (docs/0043 D7, docs/0022 §11, #976): on the PR, issue,
+# notification, new-issue and new-PR pages. Navigation is by the crumb or
+# Cancel. A PR page holding unsent review drafts asks before the crumb
+# drops it.
+#
+# Prerequisites: the containerized env (docs/0071), the fixture overlay
+# that adds a notification, the pinned clock, and a session named `escape`
+# at 1280x800:
+#   crates/debug/verify/pr-notification-open-fixtures.sh /tmp/fixtures-notif
+#   export DASHBOARD_GITHUB_FIXTURE=/tmp/fixtures-notif
+#   export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
+#   dashboard-debug session start --name escape --size 1280x800 \
+#     --binary /tmp/target/debug/my-dashboard
+# Run (in-container): dashboard-debug run crates/debug/verify/escape.txt
+#
+# Clicks are bridge mouse clicks at the controls' centres, frozen for this
+# fixture set at 1280x800 (see pr-writes.txt). #102 is BEHIND its base and
+# the viewer may update it, so the Mergeability row offers Update → rebase.
+# `key escape` is the key name a keyboard sends. A press with nothing to
+# dismiss draws no frame, so the script sleeps after it.
+
+--session escape
+
+assert-label "Open GitHub module"
+click 11447690740305500471 --wait-frame
+wait-label "Filter repositories"
+click 349678605523893363
+type beacon
+key down
+key enter
+wait-label "PR #108: Loader: a PR that fails its detail read"
+
+# The notification page.
+mouse down 779 227
+mouse up 779 227 --wait-frame
+# The lane can come up empty on first entry; a Refresh fills it.
+sleep 2
+click-label "Refresh" --exact
+wait-label "PullRequest: Parser: accept trailing commas in manifest lists"
+mouse down 800 336
+mouse up 800 336 --wait-frame
+wait-label "Open Parser: accept trailing commas in manifest lists #101"
+key escape
+sleep 1
+key escape
+sleep 1
+assert-label "Open Parser: accept trailing commas in manifest lists #101"
+snapshot notification-after-escape
+audit
+mouse down 532 34
+mouse up 532 34 --wait-frame
+wait-label "Open PRs"
+mouse down 599 227
+mouse up 599 227 --wait-frame
+
+# The PR page.
+wait-label "PR #108: Loader: a PR that fails its detail read"
+mouse down 900 376
+mouse up 900 376 --wait-frame
+wait-label "Conversation (252)"
+
+# Update's caret → rebase arms the force-push confirm. Escape closes an
+# open menu first, then the confirm.
+click-label "Choose how to update the branch"
+wait-frame
+click-label "Update with rebase" --role MenuItem --exact
+wait-frame
+wait-label "Rebase branch"
+snapshot rebase-confirm
+click-label "More actions for the description"
+wait-frame
+# This press goes to the menu, so the confirm stays.
+key escape
+sleep 1
+assert-label "Rebase branch"
+key escape
+sleep 1
+assert-no-label "Rebase branch"
+
+# Nothing open: Escape does nothing.
+key escape
+sleep 1
+key escape
+sleep 1
+assert-label "Conversation (252)"
+click 12782369444481205663 --wait-frame
+wait-label "PR #108: Loader: a PR that fails its detail read"
+assert-no-label "Conversation (252)"
+
+# 107, Files tab: the line composer keeps its text through Escape.
+mouse down 900 564
+mouse up 900 564 --wait-frame
+wait-label "Conversation (3)"
+mouse down 639 155
+mouse up 639 155 --wait-frame
+wait-label "Add annotation to line 11"
+mouse down 595 294
+mouse up 595 294 --wait-frame
+wait-label "Leave a review comment"
+mouse down 875 645
+mouse up 875 645 --wait-frame
+type "Please handle the empty list"
+key escape
+sleep 1
+assert-label "Leave a review comment"
+snapshot composer-after-escape
+screenshot composer-after-escape
+
+# Queued as a review draft: Escape asks nothing; the crumb does. Escape on
+# the confirm is Keep editing.
+mouse down 685 688
+mouse up 685 688 --wait-frame
+wait-label "Submit review"
+key escape
+sleep 1
+assert-no-label "Discard 1 review draft?"
+assert-label "Files changed (3)"
+click 12782369444481205663 --wait-frame
+wait-label "Discard 1 review draft?"
+assert-label "Keep editing"
+snapshot discard-confirm
+audit
+key escape
+sleep 1
+assert-no-label "Discard 1 review draft?"
+assert-label "Submit review"
+click 12782369444481205663 --wait-frame
+wait-label "Discard 1 review draft?"
+mouse down 336 236
+mouse up 336 236 --wait-frame
+wait-label "PR #108: Loader: a PR that fails its detail read"
+assert-no-label "Submit review"
+
+# The issue page.
+click-label "Open issues" --role Tab
+wait-label "Issue #201"
+click-label "Issue #201" --role ListItem
+wait-label "Leave a comment"
+key escape
+sleep 1
+key escape
+sleep 1
+assert-label "Close issue"
+snapshot issue-after-escape
+audit
+click 12782369444481205663 --wait-frame
+wait-label "Issue #201"
+
+# The creators: Escape leaves them up, Cancel hides them.
+click-label "New issue" --exact
+wait-label "Create"
+key escape
+sleep 1
+key escape
+sleep 1
+assert-label "Create"
+snapshot new-issue-after-escape
+audit
+click-label "Cancel" --exact
+wait-label "Issue #201"
+click-label "New pull request" --exact
+wait-label "Create"
+key escape
+sleep 1
+key escape
+sleep 1
+assert-label "Create"
+snapshot new-pr-after-escape
+click-label "Cancel" --exact
+wait-label "Issue #201"

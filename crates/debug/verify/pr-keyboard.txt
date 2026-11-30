@@ -133,7 +133,11 @@ mouse down 936 239
 mouse up 936 239 --wait-frame
 wait-label "Editing description"
 tab-stops
-key esc
+# Escape leaves the editor open; Cancel closes it.
+key escape
+sleep 1
+assert-label "Editing description"
+click-label "Cancel" --exact
 wait-label "More actions for the description"
 
 # Conversation: the comment box is a Tab stop and Tab leaves it. A click
@@ -163,7 +167,10 @@ mouse up 1116 399 --wait-frame
 wait-label "Reply to review thread"
 type ok
 tab-stops
-key esc
+# The reply composer stays through Escape; the crumb leaves the page.
+key escape
+sleep 1
+assert-label "Reply to review thread"
 click 12782369444481205663 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 

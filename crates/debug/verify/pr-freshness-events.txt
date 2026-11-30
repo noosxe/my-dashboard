@@ -61,6 +61,7 @@ assert-request "PrDetail" generation=1 status=200
 # Past the list's 60 s floor, closing the page refreshes the Open PRs lane:
 # the list answers generation 1 and the row carries the new title.
 sleep 33
-key esc
+# The repo crumb.
+click 12782369444481205663 --wait-frame
 wait-label "PR #101: Parser: accept trailing commas in manifest lists (v2)"
 assert-request "RepoPulls" generation=1 status=200

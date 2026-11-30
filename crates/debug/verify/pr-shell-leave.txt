@@ -11,14 +11,14 @@
 #     --binary /tmp/target/debug/my-dashboard
 # Run (in-container): dashboard-debug run crates/debug/verify/pr-shell-leave.txt
 #
-# The queueing steps repeat pr-esc-order.txt (coordinates frozen for this
+# The queueing steps repeat escape.txt (coordinates frozen for this
 # fixture set at 1280x800).
 
 --session shellleave
 
 assert-label "Open GitHub module"
 click 11447690740305500471 --wait-frame
-assert-label "Filter repositories"
+wait-label "Filter repositories"
 click 349678605523893363
 type beacon
 key down
@@ -27,7 +27,7 @@ wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 376
 mouse up 900 376 --wait-frame
 wait-label "Conversation (252)"
-key esc
+click 12782369444481205663 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 564
 mouse up 900 564 --wait-frame
@@ -74,7 +74,8 @@ assert-label "Submit review"
 click-label "Settings" --role TreeItem
 wait-label "Discard 1 review draft?"
 click-label "Discard" --exact
-wait-frame
+# The jump may already be drawn, so there may be no further frame.
+sleep 1
 assert-no-label "Submit review"
 assert-no-label "Discard 1 review draft?"
 snapshot after-discard

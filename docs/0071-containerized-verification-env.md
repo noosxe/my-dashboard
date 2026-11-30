@@ -245,7 +245,7 @@ what a click sent with `assert-write` (docs/0010 D11). `pr-writes.txt`
 metadata pickers' Save (#857), Ready for review, Convert to draft (through the
 `⋯` menu and its confirm), Reopen and Delete branch (a confirm, on a closed
 and a merged PR; no button where the branch is gone or lives in a fork the
-viewer can't write), then Enable auto-merge (the caret's method, after a confirm Esc
+viewer can't write), then Enable auto-merge (the caret's method, after a confirm Escape
 backs out of), Disable auto-merge, Merge when ready, Enable auto-merge on a queued
 base and Remove from queue (#774, #775):
 
@@ -262,10 +262,28 @@ scripts/verify.sh sh -c '
 '
 ```
 
-`pr-esc-order.txt` (session `escorder`, same fixtures and clock) walks
-the PR page's Esc ordering and the discard confirm (docs/0043 D7, #744):
-Esc closes the rebase confirm before the page, and Esc over a queued
-review draft asks "Discard 1 review draft?" first.
+`escape.txt` (session `escape`, 1280x800, same clock, over the notification
+overlay described below) walks Escape on the PR, issue, notification,
+new-issue and new-PR pages (docs/0043 D7): it closes an open menu and then
+the rebase confirm, leaves the line composer open, and with nothing to
+dismiss leaves every page up. Going back takes the repo crumb or Cancel;
+over a queued review draft the crumb asks "Discard 1 review draft?" first,
+and Escape there is Keep editing. It runs `audit` on the discard confirm and
+on the notification, issue and new-issue pages:
+
+```sh
+scripts/verify.sh sh -c '
+  set -e
+  cargo build -p dashboard-app
+  crates/debug/verify/pr-notification-open-fixtures.sh /tmp/fixtures-notif
+  export DASHBOARD_GITHUB_FIXTURE=/tmp/fixtures-notif
+  export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
+  cargo run -p dashboard-debug -- session start --name escape --size 1280x800 \
+    --binary /tmp/target/debug/my-dashboard
+  cargo run -p dashboard-debug -- run crates/debug/verify/escape.txt
+  cargo run -p dashboard-debug -- session stop escape
+'
+```
 
 `pr-notification-open.txt` (session `prnotif`, 1280x800, same clock) opens
 beacon's PR 101 from a notification and goes back: the Open PRs lane must
@@ -301,7 +319,7 @@ with the new head after `fixture bump`, read back through `assert-request`.
 `pr-freshness-events.txt` (session `prfresh`, 1280x800, same fixtures and
 clock; about 70 s, two `sleep` steps wait out the floors) opens PR 101,
 runs `fixture bump`, switches tabs inside and then past the 30 s floor
-(the new comment counts only after the second), and closes the page past
+(the new comment counts only after the second), and leaves by the repo crumb past
 the 60 s list floor (the row carries generation 1's title), reading
 the refetches back through `assert-request` (docs/0084 D2).
 
@@ -457,7 +475,7 @@ scripts/verify.sh sh -c '
 the Conversation rail's metadata sections (docs/0083 D7–D12): the rail
 scrolls on 102, the Labels picker of 101 opens in place with its filter
 focused and its Save and Cancel reachable, Save stays disabled while
-nothing changed, Esc closes the card first and returns focus to Edit,
+nothing changed, Escape closes the card first and returns focus to Edit,
 Edit is hidden on 104 and 105, the reason lines show on 101 and 102, and the reviewer rows carry their review state in their names (101, 102, 104).
 It pins the open picker as the `github-pr-picker` golden. No step writes,
 so `dashboard-debug writes` must print nothing afterwards:
