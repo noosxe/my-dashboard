@@ -1,0 +1,128 @@
+# body-selection.txt — selecting and copying rendered Markdown bodies
+# (docs/0087) on fixture PR #122: word, line, shift-click and a drag
+# across blocks; a drag into the next body copies only the first; Escape
+# clears a selection and leaves the page up; Ctrl+A takes one body. On the
+# Files tab a drag from a thread card stays in the card, and a drag from a
+# diff line keeps the diff's selection while over a card.
+#
+# Prerequisites: the containerized env (docs/0071), the committed fixtures,
+# the pinned clock, and a session named `bodyselect` at 1280x1400 (the
+# whole description is on screen, and the coordinates are this fixture's at
+# that size).
+# Run (in-container): dashboard-debug run crates/debug/verify/body-selection.txt
+#
+# `assert-selected` reads what the last drawn frame holds and a gesture may
+# not draw a new one, so each assert follows a one-second `sleep`.
+
+--session bodyselect
+
+# Home → GitHub → beacon → PR 122.
+assert-label "Open GitHub module"
+click 11447690740305500471 --wait-frame
+wait-label "Filter repositories"
+click 349678605523893363
+type beacon
+key down
+key enter
+wait-label "PR #122: Docs: describe how the loader reads entries"
+mouse down 900 1124
+mouse up 900 1124
+wait-label "Conversation (1)"
+sleep 2
+assert-selected --none
+
+# Double-click: a word.
+mouse down 350 290
+mouse up 350 290
+mouse down 350 290 --clicks=2
+mouse up 350 290 --clicks=2
+sleep 1
+assert-selected "loader"
+screenshot word
+
+# Triple-click: the logical line, which the hard break ends.
+mouse down 700 700
+mouse up 700 700
+mouse down 350 290
+mouse up 350 290
+mouse down 350 290 --clicks=2
+mouse up 350 290 --clicks=2
+mouse down 350 290 --clicks=3
+mouse up 350 290 --clicks=3
+sleep 1
+assert-selected "The loader reads each entry in order and stops at the first bad one."
+screenshot line
+
+# Click, then Shift-click: from the first to the second.
+mouse down 700 700
+mouse up 700 700
+mouse down 305 290
+mouse up 305 290
+mouse down 500 366 --modifiers=shift
+mouse up 500 366 --modifiers=shift
+sleep 1
+assert-selected "The loader reads each entry in order and stops at the first bad one.\nThis line follows a hard break.\n\nSome emphasis, some struck text, inline_code(), a grammar link, https://example.com/autolink, a reference to #101 and an image"
+screenshot shift
+
+# A drag across blocks: heading to the first ordered step.
+mouse down 304 257
+mouse move 700 502 --held --wait-frame
+mouse up 700 502
+sleep 1
+assert-selected "Selecting text\n\nThe loader reads each entry in order and stops at the first bad one.\nThis line follows a hard break.\n\nSome emphasis, some struck text, inline_code(), a grammar link, https://example.com/autolink, a reference to #101 and an image: manifest diagram\n\n- outer item\n  - nested item\n- second item\n\n1. first step"
+screenshot blocks
+
+# Escape drops the selection; the page stays.
+key escape
+sleep 1
+assert-selected --none
+assert-label "Conversation (1)"
+
+# From the description's last line into the next comment: only the first.
+mouse down 304 968
+mouse move 600 1100 --held --wait-frame
+sleep 1
+assert-selected "Closing line after the rule."
+screenshot next-body
+mouse up 600 1100
+sleep 1
+assert-selected "Closing line after the rule."
+
+# Ctrl+A in the comment: that body, not the page.
+mouse down 350 1060
+mouse up 350 1060
+key ctrl-a
+sleep 1
+assert-selected "A second body starts here.\n\nIt has two paragraphs."
+screenshot select-all
+key escape
+sleep 1
+assert-selected --none
+
+# Files changed: the thread card sits between diff lines.
+mouse down 608 155
+mouse up 608 155 --wait-frame
+wait-label "Suggested change"
+sleep 2
+
+# From the card onto the diff line below it: the card only.
+mouse down 532 386
+mouse move 760 596 --held --wait-frame
+sleep 1
+assert-selected "Keep the error's span:\n\n    let entries = tolerant(tokens)\n        .map_err(|e| e.at_span(input))?;\n\nThe rest reads well."
+screenshot card-to-diff
+mouse up 760 596
+sleep 1
+assert-selected "Keep the error's span:\n\n    let entries = tolerant(tokens)\n        .map_err(|e| e.at_span(input))?;\n\nThe rest reads well."
+
+# From a diff line into the card: the diff's selection stays, held and
+# released. The second move meets the card after it has stood aside.
+mouse down 640 252
+mouse move 800 497 --held --wait-frame
+mouse move 802 497 --held
+sleep 1
+assert-selected "let tokens = lex(input)?;\n    let entries = tolerant(tokens)\n"
+screenshot diff-over-card
+mouse up 802 497
+sleep 1
+assert-selected "let tokens = lex(input)?;\n    let entries = tolerant(tokens)\n"

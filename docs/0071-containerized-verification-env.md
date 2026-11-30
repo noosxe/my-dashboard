@@ -412,6 +412,27 @@ scripts/verify.sh sh -c '
 '
 ```
 
+`body-selection.txt` (session `bodyselect`, the committed fixtures, pinned
+clock, at **1280x1400** so PR #122's whole description is on screen) drags,
+multi-clicks and Shift-clicks rendered Markdown bodies and asserts the
+window's selected text (docs/0087): a drag into the next comment keeps only
+the first body, Escape clears the selection and leaves the page up, Ctrl+A
+takes one body, and on the Files tab a drag from a thread card stays in the
+card while a drag from a diff line keeps the diff's selection over a card.
+
+```sh
+scripts/verify.sh sh -c '
+  set -e
+  cargo build -p dashboard-app
+  export DASHBOARD_GITHUB_FIXTURE=/work/crates/debug/verify/fixtures/github
+  export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
+  cargo run -p dashboard-debug -- session start --name bodyselect --size 1280x1400 \
+    --binary /tmp/target/debug/my-dashboard
+  cargo run -p dashboard-debug -- run crates/debug/verify/body-selection.txt
+  cargo run -p dashboard-debug -- session stop bodyselect
+'
+```
+
 The PR detail page (docs/0081 §12.1, #769) runs over the same fixtures.
 `pr-page.txt` opens its scenarios from `fixture-user/beacon` in one
 session, walks their tabs and asserts the Conversation goldens for the
