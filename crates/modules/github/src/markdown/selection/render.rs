@@ -99,7 +99,8 @@ pub(super) const KEY_CONTEXT: &str = "MarkdownBody";
 
 /// Draws `blocks` through `build`, which must take their leaves in plan
 /// order. With a selection, which must be the one made for `blocks`, the
-/// result selects and copies; without, it only draws.
+/// result selects and copies; without, or with no leaf to select, it only
+/// draws.
 pub(crate) fn render(
     blocks: &[Block],
     id_prefix: &str,
@@ -150,13 +151,16 @@ fn render_leaves(
     };
     let child = build(&mut builder);
     debug_assert_eq!(builder.next, builder.leaves.len(), "leaves left undrawn");
-    let Some(selection) = selected else {
+    // A body with no text would be an empty, zero-height group.
+    let Some(selection) = selected.filter(|_| !builder.leaves.is_empty()) else {
         return child;
     };
     let all = selection.clone();
+    let name = format!("{id_prefix}-body");
     // A focused element needs a role to have an a11y node (#360).
     div()
-        .id(SharedString::from(format!("{id_prefix}-body")))
+        .id(SharedString::from(name.clone()))
+        .debug_selector(move || name)
         .role(Role::Group)
         .w_full()
         .min_w_0()
