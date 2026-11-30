@@ -3,6 +3,7 @@
 //! the bin layer.
 
 use crate::cli::MouseAction;
+use crate::mouse::MouseFlags;
 
 /// One parsed step of a script.
 #[derive(Debug, Clone, PartialEq)]
@@ -29,6 +30,7 @@ pub enum StepOp {
         x: f32,
         y: f32,
         dy: f32,
+        flags: MouseFlags,
         wait_frame: Option<u64>,
     },
     /// `wait-frame` — bare, the runner's default budget.
@@ -43,6 +45,9 @@ pub enum StepOp {
     Diff(String, String),
     /// `assert-label <substr>` — some node label contains the substring.
     AssertLabel(String),
+    /// `assert-selected <text>|--none` — the window's selected text is
+    /// exactly this (docs/0010 D13). Follow the gesture with a frame wait.
+    AssertSelected(Option<String>),
     /// `wait-label <substr>` — poll until some node label contains the
     /// substring (bounded, 5 s unless `--timeout <secs>` widens it):
     /// settles on a page whose content lands after a background read
@@ -331,6 +336,9 @@ fn parse_line(text: &str, line_no: usize) -> Result<StepOp, String> {
                 _ => StepOp::AssertNoLabel(substr.clone()),
             })
         }
+        "assert-selected" => Ok(StepOp::AssertSelected(
+            crate::selection::parse_expected(rest).map_err(|message| err(&message))?,
+        )),
         "assert-write" => {
             let (op, pairs) = crate::cli::parse_assert_write(rest).map_err(|m| err(&m))?;
             Ok(StepOp::AssertWrite { op, pairs })
@@ -473,13 +481,14 @@ fn parse_mouse(rest: &[String]) -> Result<StepOp, String> {
         "scroll" => MouseAction::Scroll,
         other => return Err(format!("unknown mouse action {other:?}")),
     };
+    let (flags, args) = crate::mouse::split_flags(action, args)?;
     let (x, y, dy) = if action == MouseAction::Scroll {
-        let [x, y, dy] = args else {
+        let [x, y, dy] = &args[..] else {
             return Err("mouse scroll needs <x> <y> <dy>".into());
         };
         (parse_coord(x)?, parse_coord(y)?, parse_coord(dy)?)
     } else {
-        let [x, y] = args else {
+        let [x, y] = &args[..] else {
             return Err("mouse move|down|up needs <x> <y>".into());
         };
         (parse_coord(x)?, parse_coord(y)?, 0.0)
@@ -489,6 +498,7 @@ fn parse_mouse(rest: &[String]) -> Result<StepOp, String> {
         x,
         y,
         dy,
+        flags,
         wait_frame,
     })
 }
@@ -712,6 +722,28 @@ mod tests {
         assert!(parse_script("--session qa\nclick-label x --role").is_err());
         assert!(parse_script("--session qa\nclick-label x --bogus").is_err());
         assert_eq!(script.steps[7].op, StepOp::Screenshot("opened".into()));
+    }
+
+    #[test]
+    fn a_drag_and_its_assertion_parse() {
+        let script = parse_script(
+            "--session qa\nmouse down 1 2 --clicks=2\nmouse move 3 4 --held --wait-frame\n\
+             assert-selected \"two words\\nand more\"\nassert-selected --none",
+        )
+        .unwrap();
+        assert!(matches!(
+            &script.steps[0].op,
+            StepOp::Mouse { flags, .. } if flags.clicks == Some(2)
+        ));
+        assert!(matches!(
+            &script.steps[1].op,
+            StepOp::Mouse { flags, wait_frame: Some(_), .. } if flags.held
+        ));
+        assert_eq!(
+            script.steps[2].op,
+            StepOp::AssertSelected(Some("two words\nand more".into()))
+        );
+        assert_eq!(script.steps[3].op, StepOp::AssertSelected(None));
     }
 
     #[test]

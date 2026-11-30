@@ -18,7 +18,9 @@ Decisions (2026-09-02), recorded:
 
 - **v1 = seven commands** (§3 D6 table): `tree.dump`, `input.dispatch`,
   `input.click_node`, `input.focus_node`, `window.list`, `window.geometry`,
-  `app.logs` — plus `app.quit` (0055 D11), `app.writes` (D11 below) and `app.requests` / `app.fixture` (D12), the later additions.
+  `app.logs` — plus `app.quit` (0055 D11), `app.writes` (D11 below),
+  `app.requests` / `app.fixture` (D12) and `window.selected_text` (D13),
+  the later additions.
 - **MCP bridge deferred** — v1 ships a CLI; MCP is revisited only if the
   CLI cannot provide what agents need.
 - **No upstream filings** — upstream gpui gaps are worked around in-repo;
@@ -294,7 +296,8 @@ The seven, in full: `tree.dump`, `input.dispatch`, `input.click_node`,
 `PlatformInput` subset we need:
 
 ```jsonc
-{"type": "mouse_move",   "x": 120, "y": 40}
+{"type": "mouse_move",   "x": 120, "y": 40,
+                         "pressed_button": "left", "modifiers": []}
 {"type": "mouse_down",   "x": 120, "y": 40, "button": "left",
                          "click_count": 1, "modifiers": ["shift"]}
 {"type": "mouse_up",     … same shape …}
@@ -302,6 +305,11 @@ The seven, in full: `tree.dump`, `input.dispatch`, `input.click_node`,
 {"type": "key_down",     "keystroke": "ctrl-s"}   // Keystroke::parse
 {"type": "key_up",       "keystroke": "ctrl-s"}
 ```
+
+`pressed_button` and `modifiers` on a move are optional. A move without
+`pressed_button` is a hover: it ends any drag in progress, so a text
+selection (docs/0087) needs it held. `click_count` 2 and 3 are the
+double and triple click.
 
 Text entry = repeated `key_down`/`key_up` per character (ime simulation
 kicks in via `dispatch_keystroke`); the CLI provides a `type` verb for
@@ -364,7 +372,12 @@ dashboard-debug focus <accesskit_id> [--window N]
 dashboard-debug key <keystroke> [--window N]  # one press: down+up
 dashboard-debug type "hello" [--window N]     # per-char key loop
 dashboard-debug mouse move|down|up <x> <y> # raw dispatch
+        [--held]                           # move: left button down (a drag)
+        [--clicks=N]                       # down|up: click count
+        [--modifiers=shift,cmd]            # ctrl|alt|shift|cmd|fn
 dashboard-debug mouse scroll <x> <y> <dy>
+dashboard-debug selected-text [--window N] # D13
+dashboard-debug assert-selected <text>|--none  # D13
 dashboard-debug logs [-f]                  # drain ring; -f polls 500ms
 dashboard-debug shell                      # REPL over the same verbs
 ```
@@ -505,6 +518,37 @@ which keep only the normalized label, so it takes the token form.
 Nothing records outside fixture mode: only the fixture transport calls
 `write_log::record`, and it is built only in debug builds with
 `DASHBOARD_GITHUB_FIXTURE` set.
+
+### D13 — `window.selected_text`: asserting a selection (docs/0087)
+
+A selection is painted, not part of the a11y tree, so a receipt asks the
+window for it.
+
+| Method | Params | Result |
+|---|---|---|
+| `window.selected_text` | `{window?}` | `{text}` — the window's text selection as the last drawn frame has it, untrimmed; empty with nothing selected |
+
+It covers every participant of the window's selection (Markdown bodies and
+the diff view). A text input keeps its own selection and does not show
+here. This is the selected text, not the clipboard: a page's Copy also
+drops trailing newlines.
+
+CLI verbs (also receipt-script steps):
+
+- `selected-text` — print it on one line as a JSON string.
+- `assert-selected <text>` — red unless the selected text is exactly
+  `<text>`; write newlines, tabs and backslashes as `\n`, `\t`, `\\` so it
+  fits one script line (a `"` cannot be quoted in a script).
+  `assert-selected --none` — red unless nothing is selected.
+
+The text follows the paint, so end the gesture with a frame wait:
+
+```
+mouse down 100 200
+mouse move 300 200 --held --wait-frame
+mouse up 300 200 --wait-frame
+assert-selected "first line\nsecond"
+```
 
 ## 4. Risks
 

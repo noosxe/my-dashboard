@@ -8,6 +8,7 @@
 //! connect, auth, request/response, render.
 
 mod receipts;
+mod selection;
 mod session;
 
 use std::io::{BufRead, BufReader, Write};
@@ -16,7 +17,7 @@ use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use dashboard_debug::cli::{self, Command, MouseAction, TreeView, USAGE};
+use dashboard_debug::cli::{self, Command, TreeView, USAGE};
 use dashboard_debug::protocol::error_code;
 use dashboard_debug::snapshot;
 use serde_json::{Value, json};
@@ -445,19 +446,11 @@ pub(crate) fn run_command(conn: &mut Conn, command: &Command) -> i32 {
             x,
             y,
             dy,
+            flags,
             wait_frame,
         } => {
             let before = pre_dispatch_frame(conn, &None, *wait_frame);
-            let event = match action {
-                MouseAction::Move => json!({"type": "mouse_move", "x": x, "y": y}),
-                MouseAction::Down | MouseAction::Up => json!({
-                    "type": if action == &MouseAction::Down { "mouse_down" } else { "mouse_up" },
-                    "x": x, "y": y,
-                }),
-                MouseAction::Scroll => {
-                    json!({"type": "scroll_wheel", "x": x, "y": y, "dx": 0.0, "dy": dy})
-                }
-            };
+            let event = dashboard_debug::mouse::event(*action, *x, *y, *dy, flags);
             let response = match conn.call("input.dispatch", json!({"event": event})) {
                 Ok(response) => response,
                 Err(code) => return code,
@@ -467,6 +460,19 @@ pub(crate) fn run_command(conn: &mut Conn, command: &Command) -> i32 {
             }
             println!("{}", compact(&response["result"]));
             wait_frame_receipt(conn, &None, *wait_frame, before)
+        }
+        Command::SelectedText { window } => selection::print(conn, window),
+        Command::AssertSelected { expected } => {
+            match selection::assert(conn, expected.as_deref()) {
+                Ok(line) => {
+                    println!("{line}");
+                    0
+                }
+                Err(msg) => {
+                    eprintln!("{msg}");
+                    1
+                }
+            }
         }
         Command::Logs { follow } => logs(conn, *follow),
         Command::Writes => match fetch_writes(conn) {

@@ -14,9 +14,10 @@ use serde_json::Value;
 
 use crate::protocol::{
     AppQuitParams, DispatchOutcome, InputDispatchParams, METHOD_APP_QUIT, METHOD_INPUT_DISPATCH,
-    METHOD_WINDOW_GEOMETRY, METHOD_WINDOW_LIST, Request, RpcError, SyntheticInput,
-    WindowGeometryParams, error_code,
+    METHOD_WINDOW_GEOMETRY, METHOD_WINDOW_LIST, METHOD_WINDOW_SELECTED_TEXT, Request, RpcError,
+    SyntheticInput, WindowGeometryParams, error_code,
 };
+use crate::selection::{SelectedTextParams, selected_text};
 
 /// A unit of main-thread work. The closure sends its own reply (unbounded,
 /// never blocks) so the executor stays completely generic.
@@ -70,6 +71,12 @@ pub fn build(request: &Request, reply: Sender<Result<Value, RpcError>>) -> Resul
             let params: WindowGeometryParams = parse_params(&request.params)?;
             Ok(Box::new(move |app: &mut App| {
                 respond(window_geometry(app, params));
+            }))
+        }
+        METHOD_WINDOW_SELECTED_TEXT => {
+            let params: SelectedTextParams = parse_params(&request.params)?;
+            Ok(Box::new(move |app: &mut App| {
+                respond(selected_text(app, params));
             }))
         }
         METHOD_INPUT_DISPATCH => {
