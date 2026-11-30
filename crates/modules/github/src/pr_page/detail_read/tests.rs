@@ -117,7 +117,7 @@ impl Rig {
 
     /// Open a page without running the executors, so its open read is
     /// armed but unanswered; returns the window so a test can drop it. No test
-    /// holds the page entity: a held handle would keep it alive after Esc.
+    /// holds the page entity: a held handle would keep it alive after a close.
     fn open(&self, cx: &mut TestAppContext) -> gpui::AnyWindowHandle {
         let state = self.state.clone();
         cx.update(|cx| {

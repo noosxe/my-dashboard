@@ -6,14 +6,14 @@
 //! repo list (D6). No optimistic writes; a failure renders a scoped
 //! inline error on the form and leaves the draft untouched.
 //!
-//! Draft retention (D7): the entity stays alive once opened — Cancel/Esc
-//! only *hide* it (the host keeps it in memory keyed to its repo), so
+//! Draft retention (D7): the entity stays alive once opened — Cancel only
+//! *hides* it (the host keeps it in memory keyed to its repo), so
 //! reopening restores title and body. The host drops it on successful
 //! creation and on repo switch.
 //!
-//! Close paths: `Esc` (the `DismissNewIssuePage` action, bound to this
-//! page's `GithubNewIssuePage` key context), the Cancel button, the repo
-//! crumb, and sign-out (the host auto-drops it when auth drops).
+//! Close paths: the Cancel button, the repo crumb, history navigation
+//! (docs/0048), and sign-out (the host auto-drops it when auth drops).
+//! Escape does not close the page.
 
 use dashboard_core::ui::{page_canvas, page_title};
 use gpui::prelude::FluentBuilder as _;
@@ -39,8 +39,6 @@ use crate::service::{
     FetchSpec, GithubState, Kind, Mutation, SpecResult, run_mutation, run_spec_tracked,
 };
 use crate::usage::{Origin, Surface, Trigger};
-
-actions!(github, [DismissNewIssuePage]);
 
 /// The preview's key among the page's bodies.
 const PREVIEW: &str = "preview";
@@ -585,12 +583,7 @@ impl Render for NewIssuePage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
-            // D7: Esc always asks the host to close — the creator has no
-            // nested editors for it to consume first.
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
-            .on_action(cx.listener(|this, _: &DismissNewIssuePage, _, cx| {
-                this.request_close(cx);
-            }))
             .size_full()
             .overflow_y_scroll()
             // Header: what is being created, and where it will land.

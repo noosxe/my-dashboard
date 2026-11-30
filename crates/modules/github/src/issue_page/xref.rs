@@ -1,8 +1,8 @@
 //! The issue page's cross-reference rows (docs/0085): the shared row, wired
 //! to this page's navigation. A tracked repo's source opens in the app
 //! through the host (`IssuePageEvent::OpenSubject`); any other source opens
-//! in the browser and the page stays. The issue page has no leave guard (Esc
-//! closes it at once; its drafts persist in the draft store), so activation
+//! in the browser and the page stays. The issue page has no leave guard (its
+//! drafts persist in the draft store), so activation
 //! emits straight away.
 
 use gpui::{AnyElement, Context, Window};

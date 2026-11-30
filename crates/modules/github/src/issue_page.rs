@@ -17,9 +17,9 @@
 //! issues are the same `IssueComment` nodes (0019), so the affordances,
 //! one-editor rule, and node-id keying transfer wholesale.
 //!
-//! Close paths: `Esc` (the `DismissIssuePage` action, bound to this
-//! page's `GithubIssuePage` key context), the repo crumb, and sign-out
-//! (the page auto-clears in `page.rs` when auth drops).
+//! Close paths: the repo crumb, history navigation (docs/0048), and
+//! sign-out (the page auto-clears in `page.rs` when auth drops). Escape
+//! only dismisses what is open on the page (`dismiss`).
 
 use dashboard_core::ui::{empty_state, page_canvas, page_title};
 use gpui::prelude::FluentBuilder as _;
@@ -65,11 +65,10 @@ use crate::state_pill::{Glyph, Tone, state_pill};
 use crate::usage::{Origin, Surface, Trigger};
 use dashboard_core::freshness::{Freshness, freshness_row, relative_age};
 
-actions!(github, [DismissIssuePage]);
+actions!(github, [DismissIssueSurface]);
 
 /// Ask the hosting `GithubPage` to close the issue sub-page (docs/0020 D1).
 pub(crate) enum IssuePageEvent {
-    CloseRequested,
     /// A cross-reference row for a tracked repo (docs/0085 D6); `title`
     /// seeds the opened page's first paint.
     OpenSubject {
@@ -173,6 +172,7 @@ use crate::pickers::{
 
 mod body_selection;
 mod detail_read;
+mod dismiss;
 mod pause_gate;
 #[cfg(test)]
 mod render_wake_tests;
@@ -620,7 +620,7 @@ impl IssueDetailPage {
         }
     }
 
-    /// D3/D4: dismiss (Esc, blur, submit). No-op when closed.
+    /// D3/D4: dismiss (Escape, blur, submit). No-op when closed.
     fn mention_dismiss(&mut self, cx: &mut Context<Self>) {
         if self.mention.take().is_some() {
             cx.notify();
@@ -953,33 +953,6 @@ impl IssueDetailPage {
             || self.timeline_edit.is_some()
             || self.delete_confirm.is_some()
             || self.rail_edit.is_some()
-    }
-
-    /// Esc consumes the topmost open editor (D4/D5 Cancel/Esc) and only
-    /// closes the page when nothing is open. Priority: the delete
-    /// confirm (most destructive to leave up) first.
-    fn cancel_top_editor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        if self.delete_confirm.take().is_some() {
-            cx.notify();
-            return true;
-        }
-        if self.timeline_edit.take().is_some() {
-            self.refocus_page(window, cx);
-            cx.notify();
-            return true;
-        }
-        if self.description_edit.take().is_some() || self.title_edit.take().is_some() {
-            self.ack_error(ErrorScope::Timeline, cx);
-            self.refocus_page(window, cx);
-            cx.notify();
-            return true;
-        }
-        if self.rail_edit.take().is_some() {
-            self.ack_error(ErrorScope::Rail, cx);
-            cx.notify();
-            return true;
-        }
-        false
     }
 
     /// Open the title editor (D4), prefilled with the current title.
@@ -1520,7 +1493,7 @@ impl IssueDetailPage {
 
     /// The description/row editor holds keyboard focus while open;
     /// dropping its entity would leave the page with a dead focus handle
-    /// — no key context, so `Esc` would stop working (PR-page lesson).
+    /// — no key context, so the page keys would stop working (PR-page lesson).
     fn refocus_page(&self, window: &mut Window, cx: &mut Context<Self>) {
         self.focus_handle.focus(window, cx);
     }
@@ -1628,15 +1601,6 @@ impl IssueDetailPage {
                 s.clear_issue_error(&self.repo.clone(), self.number)
             });
         }
-    }
-
-    /// A mutation came back: success clears the surface it came from, any
-    /// failure lands as a scoped inline error — then the detail refetches
-    /// in every case (0020 D2), so the page never disagrees with GitHub.
-    /// A 200 with GraphQL `errors` (server-side rejections — closing an
-    /// issue that was just locked, say) is a failure here.
-    fn request_close(&mut self, cx: &mut Context<Self>) {
-        cx.emit(IssuePageEvent::CloseRequested);
     }
 
     // --- regions -------------------------------------------------------------
@@ -2991,12 +2955,11 @@ impl Render for IssueDetailPage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
-            // 0022 D4/D5: an open editor or picker consumes Esc (its
-            // Cancel); the page only closes when nothing is open.
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
-            .on_action(cx.listener(|this, _: &DismissIssuePage, window, cx| {
-                if !this.cancel_top_editor(window, cx) {
-                    this.request_close(cx);
+            .on_action(cx.listener(|this, _: &DismissIssueSurface, _, cx| {
+                // docs/0022 §11: never closes the page.
+                if !this.dismiss_top_surface(cx) {
+                    cx.propagate();
                 }
             }))
             .size_full()
@@ -5148,7 +5111,7 @@ mod tests {
         vcx.run_until_parked();
 
         // §10 amendment: the picker is a component-owned PopupMenu on
-        // the + button — no page state to drive, Esc/dismiss are the
+        // the + button — no page state to drive, Escape/dismiss are the
         // menu's. The frozen per-row direction is the pure helper; the
         // armed direction posts removeReaction through the same toggle.
         vcx.update(|window, cx| {

@@ -10,14 +10,14 @@
 //! leaves the draft and branch choices untouched.
 //!
 //! Draft retention (D7): the 0024 D7 mechanism — the entity stays alive
-//! once opened; Cancel/Esc only *hide* it, so reopening restores title,
+//! once opened; Cancel only *hides* it, so reopening restores title,
 //! body and the draft flag. Branch lists are the exception: each open
 //! re-fetches (fresh branch state beats a stale list), and the choices
 //! re-default only when the branch page lands.
 //!
-//! Close paths: `Esc` (the `DismissNewPrPage` action, bound to this
-//! page's `GithubNewPrPage` key context), the Cancel button, the repo
-//! crumb, and sign-out (the host auto-drops it when auth drops).
+//! Close paths: the Cancel button, the repo crumb, history navigation
+//! (docs/0048), and sign-out (the host auto-drops it when auth drops).
+//! Escape does not close the page.
 
 use dashboard_core::ui::{page_canvas, page_title};
 use gpui::prelude::FluentBuilder as _;
@@ -45,8 +45,6 @@ use crate::gql;
 use crate::markdown;
 use crate::service::{FetchSpec, GithubState, Kind, Mutation, run_mutation, run_spec_tracked};
 use crate::usage::{Origin, Surface, Trigger};
-
-actions!(github, [DismissNewPrPage]);
 
 /// The preview's key among the page's bodies.
 const PREVIEW: &str = "preview";
@@ -896,12 +894,7 @@ impl Render for NewPrPage {
             // "focus without node" gap class (the walk and
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
-            // D7: Esc always asks the host to close — the creator has no
-            // nested editors for it to consume first.
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
-            .on_action(cx.listener(|this, _: &DismissNewPrPage, _, cx| {
-                this.request_close(cx);
-            }))
             .size_full()
             .overflow_y_scroll()
             // Header: what is being created, and where it will land.

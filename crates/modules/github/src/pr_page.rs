@@ -13,10 +13,10 @@
 //! `GithubState::apply` so the shared 401/403 handling keeps working.
 //! Session-only state, no cache.
 //!
-//! Close paths: `Esc` (the `DismissPrPage` action, bound to this page's
-//! `GithubPrPage` key context), the repo crumb (docs/0014 deferred that
-//! `on_click` to the sub-pages doc), and sign-out (the page auto-clears in
-//! `page.rs::sync_from_state_in` when auth drops).
+//! Close paths: the repo crumb (docs/0014 deferred that `on_click` to the
+//! sub-pages doc), history navigation (docs/0048), and sign-out (the page
+//! auto-clears in `page.rs::sync_from_state_in` when auth drops). Escape
+//! only dismisses what is open on the page (`dismiss`).
 
 use dashboard_core::ui::{empty_state, page_canvas, page_title, section_header};
 use gpui::prelude::FluentBuilder as _;
@@ -66,6 +66,7 @@ mod default_method;
 mod detail_read;
 mod diff_anchor;
 pub(crate) mod diff_notice;
+mod dismiss;
 mod files_etag;
 pub(crate) mod freshness;
 mod gate_decision;
@@ -129,12 +130,12 @@ use dashboard_core::freshness::{Freshness, freshness_row_labelled, relative_age}
 /// The check-run log pane's max height before it scrolls (0002 D10).
 const CHECK_LOG_MAX_H: f32 = 384.0;
 
-actions!(github, [DismissPrPage]);
+actions!(github, [DismissPrSurface]);
 
 // Mention popup keys (docs/0075 D4): bound in the module init against
 // "GithubPrPage && Mention && Input" — three matched context segments
 // outrank the textarea's own "Input" bindings (gpui keymap depth wins),
-// so the popup owns up/down/enter/tab/esc while open and the composer
+// so the popup owns up/down/enter/tab/escape while open and the composer
 // keeps focus throughout.
 actions!(
     github,
@@ -2596,7 +2597,7 @@ impl PrDetailPage {
         }
     }
 
-    /// D3/D4: dismiss (Esc, blur, submit). No-op when closed.
+    /// D3/D4: dismiss (Escape, blur, submit). No-op when closed.
     fn mention_dismiss(&mut self, cx: &mut Context<Self>) {
         if self.mention.take().is_some() {
             cx.notify();
@@ -3459,7 +3460,7 @@ impl PrDetailPage {
         }
         self.update_rebase_confirm = true;
         self.merge_confirm.cancel();
-        // The menu item that armed it leaves the tree; keep Esc working
+        // The menu item that armed it leaves the tree; keep Escape working
         // (#744).
         self.refocus_page(window, cx);
         cx.notify();
@@ -4004,60 +4005,9 @@ impl PrDetailPage {
 
     /// The description editor holds keyboard focus while open; dropping
     /// its entity (cancel, or save success) would leave the page with a
-    /// dead focus handle — no key context, so `Esc` would stop working
+    /// dead focus handle — no key context, so the page keys would stop working
     /// (found via the bridge during stage-2 verification). Hand focus
     /// back to the page root.
-    /// Esc cancels the topmost surface (docs/0043 D7, 0022 §11
-    /// ordering): delete confirms first, then row editors, the
-    /// description editor, the rail pickers — and only closes the page
-    /// when nothing is open.
-    fn cancel_top_editor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        if self.cancel_leave_confirm(window, cx) || self.cancel_merge_confirm(window, cx) {
-            return true;
-        }
-        if self.update_rebase_confirm {
-            self.cancel_update_rebase(cx);
-            self.refocus_page(window, cx);
-            return true;
-        }
-        if self.gate_review.is_some() {
-            self.dismiss_gate_review(cx);
-            self.refocus_page(window, cx);
-            return true;
-        }
-        if self.delete_confirm.take().is_some() || self.thread_delete_confirm.take().is_some() {
-            cx.notify();
-            return true;
-        }
-        if self.timeline_edit.take().is_some() || self.thread_edit.take().is_some() {
-            self.refocus_page(window, cx);
-            cx.notify();
-            return true;
-        }
-        if self.line_composer.take().is_some() || self.reply_composer.take().is_some() {
-            self.refocus_page(window, cx);
-            cx.notify();
-            return true;
-        }
-        if self.resolve_picker.is_some() {
-            self.cancel_resolve_picker(cx);
-            return true;
-        }
-        if self.description_edit.take().is_some() {
-            self.mutation_error = None;
-            self.refocus_page(window, cx);
-            cx.notify();
-            return true;
-        }
-        if self.meta_edit.is_some() {
-            self.close_meta_editor();
-            self.mutation_error = None;
-            cx.notify();
-            return true;
-        }
-        false
-    }
-
     fn refocus_page(&self, window: &mut Window, cx: &mut Context<Self>) {
         self.focus_handle.focus(window, cx);
     }
@@ -5382,11 +5332,10 @@ impl Render for PrDetailPage {
             // assistive tech both land here blind otherwise).
             .role(accesskit::Role::Group)
             .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
-            .on_action(cx.listener(|this, _: &DismissPrPage, window, cx| {
-                // docs/0043 D7 (0022 §11): Esc cancels the topmost
-                // surface and only closes the page when nothing is open.
-                if !this.cancel_top_editor(window, cx) {
-                    this.esc_leave(window, cx);
+            .on_action(cx.listener(|this, _: &DismissPrSurface, window, cx| {
+                // docs/0043 D7: never closes the page.
+                if !this.dismiss_top_surface(window, cx) {
+                    cx.propagate();
                 }
             }))
             .size_full()
@@ -7487,7 +7436,7 @@ mod tests {
 
     // docs/0043 §7 — the rail metadata panels: display states render,
     // Edit swaps the panel to the checklist card, the one-editor rule
-    // holds across pickers, busy blocks arming, Esc cancels topmost,
+    // holds across pickers, busy blocks arming, Escape dismisses topmost,
     // and a team request keeps the reviewers panel display-only (D3).
     #[gpui::test]
     fn pr_metadata_panels_swap_and_follow_one_editor(cx: &mut gpui::TestAppContext) {
@@ -7593,15 +7542,15 @@ mod tests {
             });
         });
 
-        // Esc cancels the topmost surface and only then would close the
-        // page (D7) — drive the same handler the action binds.
+        // Escape dismisses the topmost surface (D7) — drive the same
+        // handler the action binds.
         vcx.update(|window, cx| page.update(cx, |p, cx| p.start_milestone_picker(window, cx)));
         assert!(vcx.debug_bounds("pr-milestones-card").is_some());
         vcx.update(|window, cx| {
             page.update(cx, |p, cx| {
                 assert!(
-                    p.cancel_top_editor(window, cx),
-                    "Esc consumed by the picker"
+                    p.dismiss_top_surface(window, cx),
+                    "Escape consumed by the picker"
                 );
             });
         });
@@ -9923,7 +9872,7 @@ mod tests {
 
     #[gpui::test]
     fn merge_and_rebase_confirms_exclude_each_other(cx: &mut gpui::TestAppContext) {
-        // #738: one confirm at a time; Esc backs out; losing the gate
+        // #738: one confirm at a time; Escape backs out; losing the gate
         // (state change) closes the confirm.
         let (page, vcx) = probe_pr_anchored(cx, None);
         vcx.update(|_, cx| {
@@ -9961,7 +9910,9 @@ mod tests {
         assert!(vcx.debug_bounds("pr-merge-confirm-go").is_some());
         assert!(vcx.debug_bounds("pr-update-rebase-go").is_none());
         assert!(vcx.debug_bounds("pr-merge").is_none(), "buttons swap out");
-        vcx.update(|window, cx| page.update(cx, |p, cx| assert!(p.cancel_top_editor(window, cx))));
+        vcx.update(|window, cx| {
+            page.update(cx, |p, cx| assert!(p.dismiss_top_surface(window, cx)))
+        });
         let _ = vcx.debug_bounds("pr-merge");
         assert!(vcx.debug_bounds("pr-merge-confirm-go").is_none());
         assert!(vcx.debug_bounds("pr-merge").is_some());
@@ -10766,7 +10717,7 @@ mod tests {
                 page.sync_mention_for(crate::mentions::MentionComposer::Comment, cx);
                 assert!(page.mention.is_none());
 
-                // D4: Esc-path dismiss (the handler behind MentionDismiss).
+                // D4: Escape-path dismiss (the handler behind MentionDismiss).
                 page.comment.update(cx, |st, cx| {
                     st.set_value("hi @", window, cx);
                     // set_value resets the selection to 0 — park the
