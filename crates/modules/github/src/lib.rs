@@ -84,6 +84,7 @@ impl Module for GithubModule {
         // the page focus sits inside its context while it owns the
         // module content.
         tab_escape::register(cx);
+        markdown::bind_keys(cx);
         cx.bind_keys([
             KeyBinding::new("esc", pr_page::DismissPrPage, Some("GithubPrPage")),
             KeyBinding::new("esc", issue_page::DismissIssuePage, Some("GithubIssuePage")),

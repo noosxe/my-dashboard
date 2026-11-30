@@ -12,8 +12,6 @@ use super::{compose, state::BodySelection};
 
 pub(super) struct SelectableBody {
     pub selection: BodySelection,
-    /// Where this body sits among the page's bodies, top to bottom.
-    pub document_order: u64,
     pub child: AnyElement,
 }
 
@@ -68,7 +66,7 @@ impl Element for SelectableBody {
             .map(|layout| layout.bounds())
             .collect();
         let registration = TextSelectionRegistration::new(hitbox, bounds)
-            .with_document_order(self.document_order)
+            .with_document_order(document_order(bounds))
             .with_text_bounds(text_bounds)
             .with_rendered_element(&self.selection.handle, window, cx);
         self.selection.handle.register(registration, window, cx);
@@ -87,6 +85,16 @@ impl Element for SelectableBody {
         self.project(cx);
         self.child.paint(window, cx);
     }
+}
+
+/// A body's place among the window's selected text: by where it is painted,
+/// which is the order the bodies are read in, whatever order a list built
+/// them in. Never 0: that is a participant which sets no order, as the diff
+/// does, and a body must not tie with it.
+fn document_order(bounds: Bounds<Pixels>) -> u64 {
+    // Far enough that anything scrolled above the window stays positive.
+    const ABOVE: f64 = 1e9;
+    (f64::from(f32::from(bounds.top())) + ABOVE).max(1.) as u64
 }
 
 impl SelectableBody {

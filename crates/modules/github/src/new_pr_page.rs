@@ -23,6 +23,7 @@ use dashboard_core::ui::{page_canvas, page_title};
 use gpui::prelude::FluentBuilder as _;
 use gpui::*;
 
+use gpui_component::input::Copy;
 use gpui_component::{
     ActiveTheme, Disableable, IndexPath, Sizable as _,
     button::{Button, ButtonVariants},
@@ -46,6 +47,9 @@ use crate::service::{FetchSpec, GithubState, Kind, Mutation, run_mutation, run_s
 use crate::usage::{Origin, Surface, Trigger};
 
 actions!(github, [DismissNewPrPage]);
+
+/// The preview's key among the page's bodies.
+const PREVIEW: &str = "preview";
 
 /// Ask the hosting `GithubPage` to close (hide) the creator (docs/0044
 /// D7 — the draft survives; only the takeover ends).
@@ -154,6 +158,8 @@ pub(crate) struct NewPrPage {
     /// keystroke).
     preview: bool,
     md: Option<Arc<[markdown::Block]>>,
+    /// docs/0087 D2: the preview's selection.
+    bodies: markdown::PageBodies,
     /// The branch page (D4), fetched on construction and on every host
     /// open (D7 — branches are not retained).
     branches: BranchPage,
@@ -258,6 +264,7 @@ impl NewPrPage {
             draft_restored,
             preview: false,
             md: None,
+            bodies: Default::default(),
             branches: None,
             base_search: None,
             head_search: None,
@@ -800,7 +807,14 @@ impl NewPrPage {
         } else {
             let body = self.body.read(cx).value().trim().to_string();
             // Ambient repo for bare `#123` refs (docs/0017 D1 extension).
-            self.md = Some(markdown::parse_markdown_in_repo(&body, Some(&self.repo)));
+            let md = markdown::parse_markdown_in_repo(&body, Some(&self.repo));
+            let source = markdown::BodySource {
+                node: PREVIEW.to_string(),
+                text: body.clone(),
+                blocks: Some(md.clone()),
+            };
+            self.bodies.sync([source], cx.entity_id(), cx);
+            self.md = Some(md);
             self.preview = true;
         }
         cx.notify();
@@ -884,8 +898,12 @@ impl Render for NewPrPage {
             .role(accesskit::Role::Group)
             // D7: Esc always asks the host to close — the creator has no
             // nested editors for it to consume first.
-            .on_action(cx.listener(|this, _: &DismissNewPrPage, _, cx| {
-                this.request_close(cx);
+            .on_action(|_: &Copy, window, cx| markdown::copy_selection(window, cx))
+            .on_action(cx.listener(|this, _: &DismissNewPrPage, window, cx| {
+                // docs/0087 D2: selected text goes first.
+                if !markdown::clear_selection(window, cx) {
+                    this.request_close(cx);
+                }
             }))
             .size_full()
             .overflow_y_scroll()
@@ -997,10 +1015,11 @@ impl Render for NewPrPage {
                                 ),
                             )
                             .child(if self.preview {
+                                let body = self.bodies.view(PREVIEW, self.md.as_ref());
                                 markdown::render_blocks(
-                                    self.md.as_deref().unwrap_or_default(),
+                                    body.blocks.map(|b| &**b).unwrap_or_default(),
                                     "new-pr-body-preview",
-                                    None,
+                                    body.selected,
                                     cx,
                                 )
                             } else {
@@ -1178,6 +1197,9 @@ impl Focusable for NewPrPage {
         self.focus_handle.clone()
     }
 }
+
+#[cfg(test)]
+mod body_selection_tests;
 
 #[cfg(test)]
 mod tests {
