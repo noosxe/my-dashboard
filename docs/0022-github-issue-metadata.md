@@ -128,7 +128,8 @@ with.
 
 Header title gains an Edit affordance (gated `viewerCanUpdate`). Swapping to
 an `inline_edit_card` ("Edit title"), Save gated on non-empty (same pure
-submit-gate pattern as comments), Cancel/Esc restores. The title editor
+submit-gate pattern as comments), Cancel restores. Escape leaves the editor
+open (§11). The title editor
 participates in the one-editor rule (D7).
 
 ### D5 — pickers are checklists in the rail
@@ -262,7 +263,7 @@ this split; decide at implementation, not by growing this design.
 
 ## 10. Acceptance criteria
 
-1. Title edits a scratch issue; empty title is refused; Esc cancels.
+1. Title edits a scratch issue; empty title is refused; Cancel restores.
 2. Labels/assignees add and remove via the pickers; Save posts once and the
    rail reflects the refetch; an issue with >20 labels hides the label Edit
    (D3) instead of offering a destructive save.
@@ -293,10 +294,11 @@ Implementation notes beyond the design text:
   panel renders nothing (as designed); with the set permission it shows a
   muted "None" cell carrying the Edit affordance — the affordance needs
   a home when the issue has no milestone yet.
-- **D4/D5, Esc**: `DismissIssuePage` is intercepted while an editor or
-  picker is open — Esc cancels the topmost surface (delete-confirm first,
-  then row editor, description, title, pickers) and only closes the page
-  when nothing is open.
+- **D4/D5, Escape**: Escape dismisses the delete confirm, then the open
+  rail picker (`DismissIssueSurface`). It leaves the title, description,
+  row and comment editors open, so typed text is never lost to it, and it
+  never closes the page: navigation has its own keys (0048). With nothing
+  to dismiss it does nothing.
 - **Picker failure copy**: a failed source fetch renders its message in
   the panel (danger) with Cancel still live — mirroring the files
   sidebar's failure treatment (0018).

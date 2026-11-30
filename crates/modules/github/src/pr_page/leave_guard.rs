@@ -6,10 +6,11 @@
 //! not persisted here (#281).
 //!
 //! Paths that go through the guard: the repo crumb, the module crumb, a
-//! cross-reference row that opens another page, and shell-driven navigation (a sidebar jump to another module,
-//! history Back/Forward), which the shell asks about before it commits
-//! (`ModuleNav::can_leave`, docs/0048). Sign-out is handled by the host
-//! page (`page/shell_leave.rs`).
+//! cross-reference row that opens another page, and shell-driven
+//! navigation (a sidebar jump to another module, history Back/Forward),
+//! which the shell asks about before it commits (`ModuleNav::can_leave`,
+//! docs/0048). Sign-out is handled by the host page
+//! (`page/shell_leave.rs`).
 
 use gpui::{
     AnyElement, Context, InteractiveElement as _, IntoElement as _, ParentElement as _,

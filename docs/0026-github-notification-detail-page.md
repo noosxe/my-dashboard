@@ -13,7 +13,8 @@ the upstream constraint that GitHub's API has no "mark as unread"
 - Notification rows in the repo view (the `Notifications (N)` group box,
   docs/0012 D4 + 0015) open the **notification detail page** — the
   PR/issue-page takeover pattern (full-content sub-page, repo crumb gains a
-  suffix, Esc closes, focus moves). The row's browser hand-off (0015 D2)
+  suffix, focus moves). Escape never closes it: navigation has its own
+  keys. The row's browser hand-off (0015 D2)
   moves into the page header's ↗ button, like the PR/issue rows before it.
 - The page renders from the row it was opened with (title, kind, age, unread)
   and upgrades itself with a `GET /notifications/threads/{id}` fetch
@@ -69,7 +70,7 @@ GitHub REST docs (Notifications, apiVersion 2022-11-28).
 
 `open_notification(n: api::Notification)` in `page.rs`, the
 `open_pr`/`open_issue` clone: builds `NotificationDetailPage::new(state,
-n, window, cx)`, subscribes for its `CloseRequested` event (Esc), enforces
+n, window, cx)`, subscribes for its events, enforces
 the single-sub-page rule (docs/0020 D1) across the now-quad family
 {pr, issue, notification} + creator hidden, moves focus, `cx.notify()`.
 The repo crumb gains the suffix `· notification` (0014 chain; no number —
@@ -265,7 +266,7 @@ Issue/PR subjects, over the field 0026 carried but left unused (D5,
    `IssueDetail`; module refetch helper after a settled mark
    (RepoNotifications + Notifications).
 3. `notification_page.rs`: the page (seed render, thread upgrade, auto
-   PATCH, mark-read button, ↗, `Open #n`, Esc event); `web_url(subject)`
+   PATCH, mark-read button, ↗, `Open #n`); `web_url(subject)`
    pure fn; crumb suffix plumbing in `page.rs` (`· notification`).
 4. Tests (gpui::test + pure tables): mark-read fires on open and flips the
    page state; failure reverts; refetch after settle; `web_url` table per
@@ -280,7 +281,7 @@ Issue/PR subjects, over the field 0026 carried but left unused (D5,
 - Debug bridge (`docs/0010`): open repo view → `tree` shows notification
   rows; `click` a row → page takeover, crumb `· notification`; verify the
   unread dot flips and the row leaves the list on close; `key tab`/`enter`
-  through mark-read; ↗ button presence per subject kind; Esc returns.
+  through mark-read; ↗ button presence per subject kind; the repo crumb returns.
   Done round trip (D8, #153): `click notif-done-{id}` on a row → the
   row leaves the unread list and the card count drops, no page opened;
   open a notification page → `click notification-mark-done` (present
@@ -293,7 +294,7 @@ Issue/PR subjects, over the field 0026 carried but left unused (D5,
   opens the page at the top.
 - Human: real-account round trip — open an unread PR notification (row
   vanishes from the unread list, card count drops), check github.com shows
-  it read, Esc, open a Discussion notification (metadata-only page, ↗ to
+  it read, go back by the repo crumb, open a Discussion notification (metadata-only page, ↗ to
   the repo notifications page), open an Issue notification and follow
   `Open #n` into the native page; done: mark a thread done (row button
   and page button) and check github.com's inbox no longer lists it;

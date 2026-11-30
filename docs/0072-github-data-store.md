@@ -142,7 +142,7 @@ of out of the page.
 **The detail read's result lands on the store, not the page (#743).** The
 flight record (`books.in_flight`) lives on the document, so whoever armed
 the read, the result clears it: the page that dispatched folds the landed
-detail into its own caches too, but a page dropped mid-flight (Esc) no
+detail into its own caches too, but a page dropped mid-flight (closed) no
 longer takes the result with it. The spawn lands or fails the read on the
 state entity regardless (`pr_page/detail_read.rs`), the same
 session-scoped rule as D4's resolver. A reopen during the flight is

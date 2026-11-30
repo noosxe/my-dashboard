@@ -188,8 +188,8 @@ with the button role (docs/0010 D10 — invisible otherwise). Actions
 `actions!(nav, [Back, Forward])`, bound globally in the shell's key
 registrations: `KeyBinding::new("alt-left", Back, None)` and
 `alt-right` (Linux/IDE-conventional; conflict-check against existing
-bindings before merge — current bindings are `esc` in focus contexts
-and module-local chords). `Reentered` (module crumb clicked
+bindings before merge — current bindings are `escape` in focus contexts,
+which only dismisses and never navigates, and module-local chords). `Reentered` (module crumb clicked
 mid-module, docs/0014 §5 D7) becomes an ordinary visit to the module
 root: record + collapse — one semantics for #100 and the trail.
 
@@ -305,7 +305,7 @@ final shapes now authoritative:
   repo arm closes the takeover slots (`pr`/`issue`/notification; creators
   hidden, drafts retained) exactly as a live click-out would. Without it
   the open issue/PR page stayed mounted and Back appeared dead.
-- **D4 confirmed**: dismissal paths (Esc/`close_pr`/`close_issue`) and
+- **D4 confirmed**: closing paths (`close_pr`/`close_issue`) and
   the notification page itself record nothing; the notification page's
   hand-off to an issue/PR records through the normal `open_*` path.
 - **D7**: actions `nav::Back`/`nav::Forward`, bound to `alt-left` /

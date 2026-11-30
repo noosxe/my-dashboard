@@ -81,7 +81,7 @@ In:
   `addComment`, `addPullRequestReview`, `updateIssue` (body), `mergePullRequest`,
   `closePullRequest`.
 - Crumbs `Home > GitHub > <repo> > #<number>`; repo crumb becomes clickable
-  (back to repo root); `Esc` closes the page.
+  (back to repo root). Escape never closes the page (0043 D7).
 - Doc + README index row (this PR); implementation lands as staged PRs (§6).
 
 Out (non-goals):
@@ -241,12 +241,14 @@ pub struct GithubPage {
   .into_any_element(); }` — org Select and repo list unmount while a PR is
   open; they remount unchanged on close (their state lives in the page
   entity, so selection survives).
-- Close paths: `Esc` (key binding on the PR page), the repo crumb `on_click`
-  (0014 deferred this to the sub-pages doc — now wired to `self.pr = None`),
-  and auto-close on sign-out (the connect panel owns the module again).
-  Esc, the crumbs, shell navigation and Settings' Disconnect ask first
-  when unsent review drafts would be lost; an auth loss drops them with
-  a toast (0043 D7, #744, #841).
+- Close paths: the repo crumb `on_click` (0014 deferred this to the
+  sub-pages doc — now wired to `self.pr = None`), history navigation
+  (0048), and auto-close on sign-out (the connect panel owns the module
+  again). Escape is not one of them: navigation has its own keys, and
+  Escape only dismisses what is open on the page (0043 D7).
+  The crumbs, shell navigation and Settings' Disconnect ask first when
+  unsent review drafts would be lost; an auth loss drops them with a
+  toast (0043 D7, #744, #841).
 - Crumbs: entering appends the `#<number>` suffix via the existing
   `sync_repo_crumb` path — `Home > GitHub > <repo> > #482`. The repo crumb
   gets `on_click` = back-to-repo-root; the `#n` crumb is current-location
@@ -726,8 +728,7 @@ crates/modules/github/src/
                     PrCheckRow/PrFile wire structs (+ mutation documents)
   service.rs        FetchSpec kinds { PrDetail, PrFiles }, run_mutation,
                     patch parse entry, state plumbing for the open PR
-  page.rs           pr field + takeover + row click swap + crumb suffix +
-                    Esc binding
+  page.rs           pr field + takeover + row click swap + crumb suffix
 docs/               this doc + README row (implementation PRs update 0009/0012
                     row-click wording when the behavior ships)
 ```
@@ -759,7 +760,7 @@ in the element, not the bridge.
 ## 6. Implementation plan (staged — one issue + PR per stage, after this doc merges)
 
 1. **Stage 1 — shell + conversation read path:** `pr_page.rs` skeleton,
-   takeover + row click + crumbs + Esc, `PR_DETAIL_QUERY` + wire structs,
+   takeover + row click + crumbs, `PR_DETAIL_QUERY` + wire structs,
    header, tab chrome, description card (read-only), timeline render, comment
    box (read state), skeletons/empty/error.
 2. **Stage 2 — write path:** `addComment`/`addPullRequestReview` action
@@ -793,7 +794,7 @@ With the app running, a repo selected, an open PR present:
 
 1. `tree` → PR rows (`pr-{key}`) still present; `click pr-<key>` → the PR
    page mounts: header, `pr-tabs` with four tab nodes, crumb gains `#n`.
-2. `key esc` → back to the repo view; crumb suffix cleared; repo selection
+2. `click` the repo crumb → back to the repo view; crumb suffix cleared; repo selection
    intact.
 3. Tab clicks via bridge → only the active tab's nodes in the dump; counts in
    labels.
@@ -805,8 +806,8 @@ With the app running, a repo selected, an open PR present:
 
 ## 9. Acceptance criteria
 
-1. Clicking a PR row opens the in-app PR page as a full takeover; `Esc` and
-   the repo crumb return to the repo view; breadcrumb reads
+1. Clicking a PR row opens the in-app PR page as a full takeover; the repo
+   crumb returns to the repo view; breadcrumb reads
    `Home > GitHub > <repo> > #<number>` throughout.
 2. Header shows state badge, title, number, author/branch meta; refresh and
    open-on-GitHub act.
@@ -837,8 +838,8 @@ With the app running, a repo selected, an open PR present:
 - [ ] Edit a description; cancel an edit mid-way (draft discarded).
 - [ ] Scroll the commits list, open Checks, open Files changed, collapse and
       expand a file card, switch tabs away and back (scroll kept).
-- [ ] `Esc` and the repo crumb both return to the repo view with selection
-      intact.
+- [ ] The repo crumb returns to the repo view with selection intact;
+      Escape leaves the page open.
 
 ## 11. Follow-ups (GitHub issues, not this PR)
 

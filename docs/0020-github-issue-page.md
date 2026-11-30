@@ -17,7 +17,7 @@ row is a dead end: `render_issue_row`'s `on_click` hands off to the browser
 
 The PR page (0016) already built almost everything an issue page needs:
 
-1. **The sub-page pattern** — module takeover, crumb suffix, Esc close,
+1. **The sub-page pattern** — module takeover, crumb suffix,
    module-crumb re-entry (#100), tracked detail fetch + refetch-on-mutation
    (0013), the mutation POST path (0016 §D2).
 2. **The conversation internals** — markdown bodies (0017), inline editors,
@@ -58,8 +58,9 @@ In:
 - **Data:** one GraphQL detail query on open + refetch after every mutation
   and on manual refresh; no cache; tracked fetches (0013). New mutations:
   `closeIssue { issueId stateReason }`, `reopenIssue { issueId }`.
-- Crumbs `Home > GitHub > <repo> > #<number>`; `Esc` closes; module-crumb
-  re-entry closes the issue page too (#100 pattern).
+- Crumbs `Home > GitHub > <repo> > #<number>`; the repo crumb goes back;
+  module-crumb re-entry closes the issue page too (#100 pattern). Escape
+  never closes the page (0022 §11).
 - Doc + README index row (this PR); implementation lands as one PR (§6).
 
 Out (non-goals):
@@ -132,8 +133,8 @@ markdown renderer, `Select` (close-reason). Theme semantic
   `.id("issue-{key}")` + `ListItem` role.
 - `GithubPage.pr: Option<Entity<PrDetailPage>>` + the render-time takeover
   guard (page.rs ~810); `open_pr` / `close_pr` / `return_to_root` are the
-  lifecycle trio to mirror; `PrPageEvent` subscription is the Esc-close
-  channel.
+  lifecycle trio to mirror; the `PrPageEvent` subscription is the page's
+  channel to its host.
 - `sync_repo_crumb` derives the `#number` suffix from `self.pr` (page.rs
   ~230) — the issue page's number must feed the same derivation.
 - `run_specs` / `run_spec_tracked` (0013) is the fetch path; `FetchSpec`
@@ -173,8 +174,7 @@ pub struct GithubPage {
 - `Render for GithubPage`: the takeover guard checks `pr` then `issue` —
   whichever is `Some` replaces the module content (same unmount/remount
   semantics as 0016 D1; repo selection survives, per #100).
-- Close paths mirror 0016: `Esc` on the issue page emits `IssuePageEvent::Close`
-  → the host's subscription calls `close_issue`; the repo crumb `on_click`
+- Close paths mirror 0016: the repo crumb `on_click`
   (back to repo root, selection survives) calls both closers;
   `return_to_root` (module crumb) also closes the issue page; sign-out
   auto-closes (the connect panel owns the module).
@@ -334,8 +334,8 @@ With the app running, a repo selected, an open issue present:
 
 1. `tree` → issue rows (`issue-<key>`) present; `click issue-<key>` → the
    issue page mounts: header, rail groups, crumb gains `#n`.
-2. `key esc` → back to the repo view; crumb suffix cleared; selection
-   intact. Module crumb → repo list, page closed (#100).
+2. `click` the repo crumb → back to the repo view; crumb suffix cleared;
+   selection intact. Module crumb → repo list, page closed (#100).
 3. Comment flow: `type` into the textarea, `click issue-comment-submit` →
    `logs` show the POST + refetch; the comment appears.
 4. Close → badge flips to Closed; Reopen → back to Open; both in `logs`.
@@ -346,7 +346,7 @@ machine — until it's fixed these run as manual human checks in the PR body.)
 ## 9. Acceptance criteria
 
 1. Clicking an issue row opens the in-app issue page as a full takeover;
-   `Esc`, the repo crumb, and the module crumb all return correctly;
+   the repo crumb and the module crumb return correctly;
    breadcrumb reads `Home > GitHub > <repo> > #<number>` throughout.
 2. Opening an issue while a PR page is open (or vice versa) swaps pages
    cleanly — never both mounted.

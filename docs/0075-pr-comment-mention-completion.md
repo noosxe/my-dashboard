@@ -61,7 +61,8 @@ within the token restarts the token fresh.
 **D4 — Keyboard contract; focus never leaves the textarea.** While the
 popup is open the composer keeps focus (combobox pattern): ↑/↓ move the
 selection with wrap-around, Enter and Tab accept, Esc dismisses — and Esc
-must not bubble into page-level handlers (takeover close, history back).
+must not bubble into page-level handlers (which would dismiss a confirm
+or picker under the popup).
 Typing filters; mouse hover highlights and click accepts. Bridge-visible
 per docs/0010 D10: the popup is named "Mention suggestions", rows carry
 `.id()`s and `ListItem` roles inside a `Group`, and the active row reports
