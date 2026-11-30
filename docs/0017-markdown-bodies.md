@@ -237,8 +237,10 @@ all recorded here so the doc stays the source of truth:
   left-aligned v1) and the code-fence info string is not captured (no
   highlighting to feed it to).
 - **D3:** `HighlightStyle` has no `font_family` in the pinned gpui rev —
-  inline code renders with a muted background tint only; code *blocks*
-  stay mono via the container.
+  inline code renders with a background tint only; code *blocks*
+  stay mono via the container. The tint is the text colour at 6%: it
+  paints over the selection (docs/0087 §4), and a surface colour such
+  as `muted` would hide it.
 - **D1:** linkify 0.10 does not match scheme-less `www.` hosts (GitHub
   does) — http(s):// URLs and emails autolink, bare `www.` stays plain
   text until a dedicated scanner is justified.
