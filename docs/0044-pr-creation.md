@@ -10,7 +10,7 @@ creator sub-page: base/head branch selects (branch list fetched on
 open), title + body (markdown), preview via the 0017 renderer, a draft
 toggle, one `createPullRequest` mutation, then the in-app PR page for
 the new number. Same-repo PRs only in v1 (forks are a §9 follow-up).
-Drafts survive cancel/Esc for the session; refetch-on-create; probes on
+Drafts survive cancel for the session; refetch-on-create; probes on
 every interactive element.
 
 The 0024 prerequisite carries over unchanged: the mutation takes the
@@ -73,8 +73,9 @@ repository's **GraphQL node id**, which `Repo.node_id` has carried since
   like the issue creator, with full mutual exclusion: opening it closes
   any open issue/PR page, issue creator, or notification page, and
   vice versa. Crumb suffix **`#new-pr`**, reconciled through the 0014
-  D3 compare-first guard. Esc asks the host to close it (the
-  `NewIssuePageEvent` subscription pattern, docs/0024 D3).
+  D3 compare-first guard. Cancel asks the host to close it (the
+  `NewIssuePageEvent` subscription pattern, docs/0024 D3). Escape does
+  not.
 - **D4 — the form.** Two branch selects (**Base**, **Head**) above the
   0024 D4 title/body chrome: title input (required), body textarea,
   Preview toggle (parse-once 0017 blocks, no per-keystroke reparse), a
@@ -126,7 +127,7 @@ repository's **GraphQL node id**, which `Repo.node_id` has carried since
   (refetch-on-create — the house D6; no optimistic insertion).
 - **D7 — draft retention: session-scoped, per open.** The 0024 D7
   mechanism verbatim: the creator entity stays alive once opened
-  (visibility flag + crumb reconcile); Cancel/Esc hide it, reopening
+  (visibility flag + crumb reconcile); Cancel hides it, reopening
   restores title/body/draft-flag. Dropped on successful creation (D6)
   and on repo switch. Unlike 0024, branch lists are *not* retained —
   each open re-fetches (fresh branch state beats a stale list; the
@@ -194,7 +195,8 @@ the repo refetch. No OS-level input injection, per the bridge rules.
 - [ ] New pull request button appears only on repos where the node id
       is known and the viewer is connected; hidden otherwise.
 - [ ] Creator opens as a full-content sub-page with crumb `#new-pr`;
-      Esc and Cancel return to the list with the draft intact.
+      Cancel returns to the list with the draft intact; Escape does
+      nothing.
 - [ ] Branch selects load on open, default to the repository's default
       base and the first differing head; base == head or empty title
       disables Create.
@@ -212,7 +214,7 @@ the repo refetch. No OS-level input injection, per the bridge rules.
 
 - [ ] Create a PR on a real repo (a scratch fork-branch pair); verify
       on github.com (title, body, draft flag, branches).
-- [ ] Draft survives cancel/reopen and Esc; dies on repo switch and on
+- [ ] Draft survives cancel/reopen; dies on repo switch and on
       successful create.
 - [ ] Branch select feels right on a repo with many branches
       (alphabetical order is the only upstream option — confirm it

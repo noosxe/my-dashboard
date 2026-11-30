@@ -234,32 +234,37 @@ that must not fork between the two pages. The panel/checklist renderers
 and `panel_title` stay page-local — they are thin, and their probe ids,
 gates and listeners are page-specific.
 
-### D7 — one editor at a time; busy blocks arming; Esc ordering
+### D7 — one editor at a time; busy blocks arming; Escape ordering
 
 The PR page's existing editor set (description editor) extends with the
 four pickers under the 0019 one-editor rule: mutually exclusive, opening
-one closes the others, `busy` blocks arming. Esc cancels the topmost
-surface and only closes the page when nothing is open (0022 §11 Esc
-note). `BusyOp::*` failures render in the rail error slot (D2).
+one closes the others, `busy` blocks arming. `BusyOp::*` failures render
+in the rail error slot (D2).
 
-The surfaces Esc cancels, topmost first (#744): the discard confirm
-(below), the Merge/Close confirm, the Update-branch rebase confirm, the
-gated-runs review panel, the delete confirms, the row and thread-comment
-editors, the line and reply composers, the resolve-reason picker, the
-description editor, the rail pickers. A surface added to the page joins
-this list in `cancel_top_editor`.
+Escape dismisses what is open on top of the page and nothing else. It
+never closes or navigates the page, because navigation has its own keys
+(0048), and it never closes an inline editor, so typed text is not lost
+to it. The surfaces it dismisses, topmost first (#744, #976): the discard
+confirm (below), the Merge/Close and other rail-action confirms, the
+Update-branch rebase confirm, the gated-runs review panel while its
+comment box is empty, the delete confirms, the resolve-reason picker, the
+rail pickers. A surface added to the page joins this list in
+`dismiss_top_surface`, unless it holds typed text. The description, row
+and thread-comment editors and the line and reply composers stay open;
+their Cancel buttons close them. Menus and popovers dismiss themselves,
+before anything under them. With nothing to dismiss, Escape does nothing.
 
-When nothing is open, Esc closes the page — unless it holds unsent review
-drafts (queued review comments, the finish-review summary, or text in the
-line composer). Then an inline confirm asks "Discard N review drafts?"
-with **Discard** and **Keep editing**; Esc on the confirm is Keep
-editing. The same confirm guards the repo crumb and the module crumb.
+Leaving the page with unsent review drafts (queued review comments, the
+finish-review summary, or text in the line composer) asks first. An inline
+confirm asks "Discard N review drafts?" with **Discard** and **Keep
+editing**; Escape on the confirm is Keep editing.
+The same confirm guards the repo crumb and the module crumb.
 It guards shell-driven navigation too — a sidebar jump to another
 module and history Back/Forward, including Back/Forward from the PR page
 to the repo view inside the module: the shell asks the module before it
 commits (`ModuleNav::can_leave`, docs/0048 amendment), the PR page
 answers no and shows this confirm, **Discard** resumes the navigation
-and **Keep editing** (or Esc) cancels it with the trail unmoved.
+and **Keep editing** (or Escape) cancels it with the trail unmoved.
 
 Sign-out drops the drafts, because they are session-scoped to a
 connected session (docs/0024 D7); parking them across sign-ins could
@@ -429,9 +434,8 @@ Implementation notes beyond the design text:
 - **D7, the 0022 refusal model**: a second picker cannot open while one
   is up (the Edit affordances hide and `start_*` refuses) — the probe
   test pins the refusal, not a close.
-- **Esc extends the PR page**: `DismissPrPage` now cancels the topmost
-  surface (delete confirms → row editors → composers → description →
-  picker) before closing the page — the 0022 §11 ordering.
+- **Escape on the PR page**: `DismissPrSurface` dismisses the topmost
+  confirm or picker (D7); it never closes the page or an editor.
 - **Realign on auto-refresh** (docs/0032 interplay): a picker open
   across a detail refetch rebuilds by id, choices preserved.
 - **`pr_meta_mutation`** is the single pure (mutation, variables)

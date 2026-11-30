@@ -97,7 +97,7 @@ gpui-fast 0.1.19.
 | Shift-click | extends the current selection, within its body |
 | Cmd/Ctrl+C | copies the selection |
 | Cmd/Ctrl+A | selects the whole body last pressed, never the page; no effect if no body has focus |
-| Escape | in a body with selected text, clears it and nothing else; otherwise does what it does today |
+| Escape | in a body with selected text, clears it and nothing else; otherwise the key goes on up to the page |
 | Press elsewhere | clears the selection |
 
 - Pressing in a body focuses it (not a tab stop). Without this, a
@@ -107,9 +107,9 @@ gpui-fast 0.1.19.
   there. A drag that starts on a diff line stays the diff's. A desktop app
   keeps its contexts apart, unlike a web page, so a copy never mixes one
   comment's text with another's or with code from the diff.
-- Escape in a body never closes or navigates a page. How the pages
-  themselves respond to Escape is
-  [#976](https://github.com/noosxe/my-dashboard/issues/976).
+- Escape never closes or navigates a page, in a body or elsewhere. Passed
+  up from a body, it dismisses what the page has open (0043 D7, 0022 §11)
+  or does nothing.
 - The pointer is an I-beam over body text and a hand over links.
 - No context menu in this version (§10, Q2).
 
@@ -203,8 +203,7 @@ call sites):
 - Escape is the body's own action: with
   `TextSelection::selected_text` empty it propagates, otherwise it clears
   the selection and stops. `has_selection` is not usable here, since a
-  plain click on text already counts. The pages' dismiss handlers are
-  untouched.
+  plain click on text already counts.
 
 ### D3 — Repaint (docs/0086 §3)
 
@@ -339,8 +338,7 @@ code, a table, inline code and a link, in a light and a dark theme.
 
 1. **Escape.** In a body with selected text, Escape clears it and stops
    there: that press closes nothing. With no selected text the key goes on
-   up. Closing pages with Escape is not part of this design
-   ([#976](https://github.com/noosxe/my-dashboard/issues/976)).
+   up, where it can dismiss a confirm or picker but never close a page.
 2. **Context menu.** Not in this version: keyboard copy first, the menu is
    deferred.
 3. **Quotes.** Copied quote lines carry no `> `, to keep "rendered text"

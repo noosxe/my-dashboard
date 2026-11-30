@@ -169,8 +169,7 @@ single-choice action). Cancel/Esc closes without writing.
 - Rows: all eight contents, canonical order, with current counts; the
   viewer's reacted content shows armed.
 - The picker participates in the one-editor rule (0022 D7): opening it
-  closes any other editor surface; `cancel_top_editor` picks it up before
-  the page closes (Esc interception order extends to six surfaces).
+  closes any other editor surface; Escape dismisses it.
 - Probe ids: `issue-reaction-pick`, `issue-reaction-pick-cancel`. The
   picker rows have no probe key (see the §10 amendment).
 

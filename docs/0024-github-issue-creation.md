@@ -9,7 +9,7 @@ addition to the existing issue page.
 A "New issue" affordance in the repo view opens a full-content creator
 sub-page: title + body (markdown), preview via the 0017 renderer, one
 `createIssue` mutation, then the in-app issue page for the new number.
-Drafts survive cancel/Esc for the session. Refetch-on-create; no
+Drafts survive cancel for the session. Refetch-on-create; no
 optimistic writes; probes on every interactive element.
 
 The one non-obvious prerequisite: the mutation takes the repository's
@@ -67,8 +67,9 @@ creation gate reads them.
   creator is pushed like the issue/PR detail pages, with full mutual
   exclusion: opening it closes any open issue/PR page, and opening an
   issue/PR page closes it. Crumb suffix **`#new`**, reconciled through
-  the 0014 D3 compare-first guard. Esc asks the host to close it (the
-  `IssuePageEvent` subscription pattern).
+  the 0014 D3 compare-first guard. Cancel asks the host to close it (the
+  `IssuePageEvent` subscription pattern). Escape does not: navigation has
+  its own keys, and a half-written issue stays in view.
   *(Amended by docs/0046: the form card opens with a **template pill
   row** above the title field when the repo has Markdown issue
   templates — mutually-exclusive pills plus "Blank", `about` as muted
@@ -99,7 +100,7 @@ creation gate reads them.
   list (refetch-on-create — the house D6, same one-refetch path as
   every other mutation; no optimistic insertion).
 - **D7 — draft retention: session-scoped, per open.** Once opened, the
-  creator *entity stays alive* — Cancel/Esc only hide it (visibility
+  creator *entity stays alive* — Cancel only hides it (visibility
   flag + crumb reconcile), so reopening restores title and body.
   The draft is dropped on successful creation (D6) and on repo switch
   (the draft belongs to the repo it was opened for). No disk
@@ -154,8 +155,8 @@ and the refetch. No OS-level input injection, per the bridge rules.
 
 - [ ] New issue button appears only on repos where creation is possible
       (issues enabled, node id known, connected), hidden otherwise.
-- [ ] Creator opens as a full-content sub-page with crumb `#new`; Esc
-      and Cancel return to the list with the draft intact.
+- [ ] Creator opens as a full-content sub-page with crumb `#new`;
+      Cancel returns to the list with the draft intact; Escape does nothing.
 - [ ] Preview toggle renders the 0017 blocks of the current body.
 - [ ] Create with empty title is disabled; with a title it posts, shows
       busy, and on success lands on the in-app issue page for the new
@@ -170,7 +171,7 @@ and the refetch. No OS-level input injection, per the bridge rules.
 
 - [ ] Create an issue on a real repo; verify it on github.com (title,
       body, markdown rendering).
-- [ ] Draft survives cancel/reopen and Esc; dies on repo switch and on
+- [ ] Draft survives cancel/reopen; dies on repo switch and on
       successful create.
 - [ ] Button hidden on a repo with issues disabled.
 - [ ] Preview toggle feels right (no flicker/reparse cost).

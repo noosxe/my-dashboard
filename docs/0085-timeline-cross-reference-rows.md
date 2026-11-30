@@ -228,7 +228,7 @@ The pages emit the request up: `PrPageEvent::OpenSubject{…}` and
 `IssuePageEvent::OpenSubject{…}`, as `Leave` and `CloseRequested` already
 travel. Leaving a PR page runs the existing leave guard (unsent review drafts,
 `LeaveIntent`), so `LeaveIntent` gains a `Subject` variant routed through the
-same confirm; the issue page applies whatever guard it has for Esc. Reason:
+same confirm; the issue page has no leave guard. Reason:
 no navigation path may drop a draft silently.
 
 Self-references (source is the page's own subject) are not possible from

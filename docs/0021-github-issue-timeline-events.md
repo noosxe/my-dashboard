@@ -290,7 +290,7 @@ the PR page (`xref_row/`, `gql/xref_events.rs`); the page-specific wiring is
   title; the host opens the in-app page through its `open_subject` (the
   notification page's hand-off), which records a trail place, so Back returns
   to the issue. Any other source opens in the browser and the page stays.
-- **No leave guard:** the issue page has none. Esc closes it at once, and it
+- **No leave guard:** the issue page has none. It
   holds nothing that opening another page could lose: the comment draft
   saves to the draft store 500 ms after the last keystroke (docs/0045) and
   is restored when the page reopens (verified: an unsent draft survives

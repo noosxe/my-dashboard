@@ -194,7 +194,7 @@ follow-up. The amendment:
   repo restores it (switching repos keeps each repo's draft separately;
   D2 keys make that free). The 0024 D7 wording "the draft belongs to the
   repo it was opened for" is *kept* — it now survives the switch.
-- Cancel/Esc retention, drop-on-successful-creation, and the one-refetch
+- Cancel retention, drop-on-successful-creation, and the one-refetch
   flow (D6) are untouched.
 
 ### D7 — scope: four surfaces in, composers-of-record out
@@ -222,7 +222,7 @@ every mechanism):
   surface, zero urgency — separate doc if it bites.
 - **Title/description *edit* editors** (0022/0043 `title_edit` /
   `description_edit`): editing existing content, not drafting — the
-  original text is one Esc away and the refusal model keeps one editor
+  original text is one Cancel away and the refusal model keeps one editor
   at a time. Persisting an edit-in-progress would need conflict
   semantics against concurrent upstream edits.
 - **Picker selections on the creators** (labels/milestones/draft-flag):
