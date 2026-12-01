@@ -43,7 +43,10 @@ caller has to remember. The same default reaches further than the cache
 **Threat model.** The guards stop accidents by this project's own code
 and tooling. They are not a sandbox: a process with a shell as the same
 user can read any file and open any socket without going through this
-code (§7).
+code (§7). The path check (D3) derives the real roots from the same inputs
+as the app (`dirs`, `XDG_*_HOME`, `HOME`), so a process whose environment
+moves `XDG_CACHE_HOME` also moves what the check considers real. The scope
+is accidents, not a hostile environment.
 
 ## 3. Audit
 
@@ -157,13 +160,13 @@ The cost is that a release build made from a checkout is the real app. So
 "agents never build, run or test a release build" is a rule backed by
 guards (D8), not something the structure guarantees.
 
-`dashboard-core` exposes `identity::is_sealed()`, backed by
+`dashboard-core` exposes `identity::is_debug()`, backed by
 `cfg!(debug_assertions)`, as the one place other crates ask. The three
 existing test hooks, which key on `debug_assertions` today, call it: the
 fixture directory (`github/src/fixture.rs:76`), the pinned clock
 (`core/src/freshness.rs:114`) and the usage seed
 (`github/src/lib.rs:154`). Resolution and the guards are pure functions
-of an `Identity` argument (`Release` or `Sealed`), so the release arm is
+of an `Identity` argument (`Release` or `Debug`), so the release arm is
 testable from a debug build.
 
 ### D2 — Sealed roots: a per-process test root, a dev profile for binaries
@@ -186,15 +189,29 @@ become safe without being edited. A binary that forgets the call gets a
 fresh root on every launch, which is noticed at once and never reaches a
 real folder. Detecting tests from the binary's location was rejected:
 nothing about a path says whether it is a test. A test requires the call
-in each `main`, and calling it after the roots have been read panics.
+in each `main` and calling it after the roots have been read panics.
+
+The test parses each `main` and requires the call before the first
+`AppPaths::init` and before the GUI starts. The panic is the runtime half:
+a misordered binary fails on its first launch, which every manual run and
+every receipt session exercises. A behaviour test would have to start the
+binary, which the receipts already do.
 
 **The per-process root.** A test binary runs from `<target>/…/deps/`, so
 the root is `<target>/test-roots/<pid>-<nonce>`. It follows
 `CARGO_TARGET_DIR`, needs no `/tmp` and goes with `cargo clean`. A
 process that does not run from `deps/` uses the system temp directory
 (`TMPDIR`). The root is removed when the process exits, passing or
-failing (an `atexit` handler). A killed or aborted process leaves it
-behind, so creating a root also removes siblings older than a day.
+failing (an `atexit` handler, registered with `libc::atexit`; std has no
+equivalent, `libc` is already a dependency of `dashboard-debug` and
+`dashboard-core` adds it). It runs when libtest exits normally, passing or
+failing. It does not run after SIGKILL, a timeout or `panic=abort`, which
+leave their root behind. A root is created on first use, so a test that
+never resolves paths creates none; under nextest every test is its own
+process and so has its own root, each removed at its exit. Doctests run
+from a temporary directory and use the `TMPDIR` fallback. Whenever a root
+is created, in whichever directory, the process also removes siblings
+older than a day, so leftovers do not accumulate.
 
 **The dev profile** is for a person's manual debug runs. Agents use
 `dashboard-debug session`, or a `DASHBOARD_STATE_DIR` of their own. That
@@ -299,45 +316,90 @@ feature that does not depend on the profile, so the installed app serves
 `:314`) change from `cfg(feature = "debug-tools")` to
 `cfg(all(feature = "debug-tools", debug_assertions))`. Why the code gate
 and not only the flake: a flake setting protects the package and leaves a
-hand-built release serving the bridge. The flake also builds with
-`buildNoDefaultFeatures`, so the package does not compile the bridge at
-all, and its install check fails if the packaged binary contains
-`debug.sock`. The agent bridge (`agent.sock`) stays: it is a product
-feature (docs/0068 D1).
+hand-built release serving the bridge. The flake also builds without the
+default features, so the package does not compile the bridge at all. The
+agent bridge (`agent.sock`) stays: it is a product feature (docs/0068 D1).
 
 **The package ships the MCP binary.** `cargoBuildHook` runs `cargo build`
-at the repository root, where `default-members` selects the app, and the
-install hook copies the executables it finds, so the package holds
-`my-dashboard` alone. The flake adds `--package dashboard-agent` to
-`cargoBuildFlags` so that `dashboard-agent-mcp` is built, in release, and
-installed beside it. Debug builds from a checkout can no longer reach the
-installed app (D3), so this is how a person's MCP client does. The
-install check requires both binaries. If the MCP binary needs the
-libraries the app wrapper provides, it is wrapped the same way; that is
-checked at implementation.
+at the repository root, where `default-members` selects the app
+(`Cargo.toml:18`), and the install hook copies the executables it finds,
+so the package holds `my-dashboard` alone. A `--package` flag replaces
+`default-members`, so naming only the agent crate would build no app. The
+flake sets:
+
+- `cargoBuildFlags = [ "--package" "dashboard-app" "--package" "dashboard-agent" ]`
+  (the app's cargo package is `dashboard-app`; its binary is
+  `my-dashboard`);
+- `buildNoDefaultFeatures = true`, which the hook turns into
+  `--no-default-features`.
+
+Checked with `cargo tree --locked --offline`: with both packages and no
+default features, `dashboard-debug` is absent and both crates are present;
+with default features `dashboard-debug` is present; with
+`--package dashboard-agent` alone the app is absent. Features belong to
+packages, `dashboard-agent` declares none, and so the flag changes only the
+app.
+
+Debug builds from a checkout can no longer reach the installed app (D3),
+so the release `dashboard-agent-mcp` is how a person's assistants read the
+dashboard (docs/0068). That is intended and is not blocked. Because
+`dashboard-agent` depends on gpui, the package wraps it like the app:
+`wrapProgram $out/bin/dashboard-agent-mcp` with the same `LD_LIBRARY_PATH`.
+The install checks are:
+
+- both binaries exist;
+- `dashboard-agent-mcp --version` runs, which fails if the libraries are
+  missing (it answers before it touches any folder);
+- the real app binary, `.my-dashboard-wrapped`, not the wrapper script,
+  contains no `debug.sock`.
 
 **Agents never build, run or test a release build.** Only debug builds,
-which stay sealed. The rule goes in `AGENTS.md` now. The guards:
+which stay sealed. The rule goes in `AGENTS.md` now. It covers anything
+that switches debug assertions off, since such a build has release
+semantics: `--release`, a `--profile` other than `dev` and `test`,
+`CARGO_PROFILE_*_DEBUG_ASSERTIONS`, `--config profile.*.debug-assertions`,
+`-C debug-assertions` and a custom profile. The guards:
 
-- Every debug build embeds the string `my-dashboard-debug-build` in a
-  `#[used]` static that exists only when `debug_assertions` is on.
-  `dashboard-debug session start --binary` reads the file **before**
-  launching it and refuses one that lacks it: a release binary, or the
-  Nix wrapper script. The CLI assembles the string at run time so that a
-  binary linking the CLI code does not carry it by accident.
+- Every debug build carries the string `my-dashboard-debug-build`, in a
+  static that exists only when `debug_assertions` is on, so a build with
+  assertions switched off lacks it. `dashboard-debug session start
+  --binary` reads the file **before** launching it and refuses one that
+  lacks the string: a release binary, a release-semantics debug build, or
+  the Nix wrapper script. The CLI assembles the string at run time so that
+  a binary linking the CLI code does not carry it by accident.
+- Retention: `#[used(linker)]` is unstable on the pinned toolchain (E0658,
+  checked), and plain `#[used]` only stops the compiler from removing the
+  item, not the linker's `--gc-sections`. So a function called at startup
+  also reads the string, for the log line that says the build is a debug
+  build, and the linker keeps it by reference. A unit test requires the
+  test binary itself to carry the string, and every `session start` of a
+  freshly built debug app exercises the real binary. I could not link in
+  the environment this was written in, so retention is argued, not
+  measured; the implementation PR measures it.
 - A release `dashboard-debug` exits with a message: it has no bridge to
   talk to.
-- `scripts/verify.sh` refuses `--release` and `--profile release` anywhere
-  in its arguments. A release build inside the container cannot reach
-  host files, but the rule applies there for simplicity.
+- `scripts/verify.sh` refuses its arguments when they contain `--release`,
+  a `--profile` other than `dev` and `test`, `debug-assertions`,
+  `DEBUG_ASSERTIONS`, or `-r` after a cargo subcommand. The script does not
+  forward the host environment, so a bypass has to appear in the
+  arguments. A release build inside the container cannot reach host
+  files, but the rule applies there for simplicity.
 - `cargo test --release` does not compile: each crate root carries
   `#[cfg(all(test, not(debug_assertions)))] compile_error!(…)`, naming
-  this doc. A downstream package that turns `doCheck` on has to check in a
-  debug profile; the flake keeps it off.
-- CI's `cargo check --workspace --release` stays. It only compiles.
+  this doc. Checked on the pinned toolchain with a probe crate: it blocks
+  `cargo test --release`, a test run with
+  `--config profile.dev.debug-assertions=false` and `cargo bench`. It does
+  **not** block doctests (rustdoc builds the library as a normal crate),
+  integration tests under `tests/` (they link the normal library, so each
+  would need the same guard in its own root; the scan test requires it,
+  and none exist today), or `cargo check --release`, which CI keeps. A
+  downstream package that turns `doCheck` on has to check in a debug
+  profile; the flake keeps it off.
 
-What these do not do: nothing in the app can tell who started a release
-build, and a shell can still run `cargo run --release`. That is the rule.
+What stays rule-only: a shell running `cargo run --release`, edits to
+profile settings in manifests or `.cargo/config.toml`, and pointing any MCP
+or bridge client at the real app. Nothing in the app can tell who started
+it.
 
 **Performance measurements** by agents use the dev profile with
 `CARGO_PROFILE_DEV_OPT_LEVEL=3`, which keeps `debug_assertions` on.
@@ -392,7 +454,7 @@ on order, such as "the cache is empty", behave as they do today.
 
 | Guard | Test that proves it |
 |---|---|
-| D1 identity | A test in a dependency crate sees `is_sealed()`. The three hooks answer when sealed |
+| D1 identity | A test in a dependency crate sees `is_debug()`. The three hooks answer when sealed |
 | D1 release arm | With `Identity::Release`, resolution matches today's `resolve` on Linux and macOS, with and without the override and the runtime directory |
 | D2 test root | In `dashboard-module-github`, `AppPaths::init()` with no variable resolves under `test-roots`. A child test process's root is gone after it exits |
 | D2 dev profile | Resolution yields `my-dashboard-dev` for all five roots, and `<state>/runtime` with `XDG_RUNTIME_DIR` unset |
@@ -404,9 +466,9 @@ on order, such as "the cache is empty", behave as they do today.
 | D5 network | `UreqClient::new` panics; the gpui client refuses a request |
 | D6 fixtures | With no variable the module reports the fixture viewer; `signed-out` reports signed out |
 | D7 browser | Opening a URL lands in the recorder |
-| D8 bridge | The scan test finds every start under the combined cfg; the package install check finds no `debug.sock` and finds both binaries; CI's release check compiles |
-| D8 session | `session start --binary` refuses, before spawning, a file without the debug marker |
-| D8 release tests | The scan test finds the `compile_error!` in each crate root; `verify.sh` rejects `--release` (a shell test) |
+| D8 bridge | The scan test finds every start under the combined cfg (presence only); CI's release check compiles it. The package install checks find both binaries, no `debug.sock` in `.my-dashboard-wrapped`, and a `--version` run of the wrapped MCP binary |
+| D8 session | `session start --binary` refuses, before spawning, a file without the debug marker; the test binary itself carries it |
+| D8 release tests | The scan test finds the `compile_error!` in each crate root and in any `tests/*.rs` (presence only). No CI check watches it fire: that needs a release build of the whole dependency tree to see one error, and the behaviour is rustc's, checked here with a probe crate. `verify.sh` is covered by a shell test for each refused form |
 | D9 lints | `#[expect]` at the wrapping sites; the scan test fails on a planted string |
 
 ## 6. Open questions
@@ -422,6 +484,10 @@ the debug bridge on purpose (D8, requirement 4).
   data; agents never use one.
 - Sandboxing agent processes at OS level (files, sockets, network). Nothing
   stops a shell from running a release build.
+- Stopping an agent that points an MCP or bridge client at the real app.
+  The release `dashboard-agent-mcp` exists so a person's assistants can
+  read the dashboard, so it is not blocked. Agents doing dev work never use
+  it or any bridge client against the real app; that is a rule only.
 - Cutting the network of the verification container or CI as a second line
   of defence. Builds still download dependencies.
 - Isolating the host session bus for dev runs: `ScreenReaderEnabled`, the
@@ -436,26 +502,35 @@ the debug bridge on purpose (D8, requirement 4).
 ## 8. Implementation plan
 
 One issue and one PR each, in this order. Each carries its tests (§5) and
-doc updates.
+doc updates, and removes the "not yet implemented" pointers of the
+amended docs for the part it ships.
 
-1. **Folders, keychain and GitHub for debug builds** (D1–D4, the
+1. **Packaging and the bridge** (the bridge gate and the flake part of D8):
+   the code gate, `cargoBuildFlags`, `buildNoDefaultFeatures`, the MCP
+   wrapper and the install checks. It comes first because it is the only
+   step that changes the installed app, which a person tests by hand, and
+   because the step that cuts a checkout's MCP binary off from the
+   installed app (step 2) must not land before the package ships a binary
+   that can reach it. It touches no folder or identity code, so it can be
+   built in parallel with step 2 but merges first.
+2. **Folders, keychain and GitHub for debug builds** (D1–D4, the
    `UreqClient` part of D5, the `signed-out` mode of D6): the identity
    helper and the hooks, dev profile, per-process roots and their cleanup,
    database name, the path check on resolved roots, the keychain and
    `UreqClient` panics, and the `compile_error!` against release tests. A
    sealed process with no fixture directory is signed out; goldens that
    show it are re-captured. This ends the incident. Image fetches and
-   `open_url` remain until steps 3 and 4.
-2. **Release builds and the bridge** (D8): the bridge gate, the flake
-   (no default features, the MCP binary, install checks), the debug
-   marker with the session check, the release `dashboard-debug` refusal,
+   `open_url` remain until steps 4 and 5.
+3. **Guards against release builds** (the agent part of D8): the debug
+   marker and the session check, the release `dashboard-debug` refusal,
    the `verify.sh` guard.
-3. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
+4. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
    client, fixtures by default, the receipts and docs/0071 recipes.
-4. **Outward effects and tooling** (D7, D3's external inputs, the
+5. **Outward effects and tooling** (D7, D3's external inputs, the
    process-id match).
-5. **Lints and rules** (D9): `clippy.toml`, the scan test, `AGENTS.md`
-   (replacing the interim rule), the README development section.
+6. **Lints, rules and cleanup** (D9): `clippy.toml`, the scan test,
+   `AGENTS.md` (replacing the interim rule), the README development
+   section, and any "not yet implemented" pointer still left.
 
 Documents to bring up to date in those PRs, beyond the pointers added with
 this one: docs/0004 §4.1 listing, docs/0005 §8–§9, docs/0010 §3 and D1
