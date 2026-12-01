@@ -373,9 +373,8 @@ semantics: `--release`, a `--profile` other than `dev` and `test`,
   also reads the string, for the log line that says the build is a debug
   build, and the linker keeps it by reference. A unit test requires the
   test binary itself to carry the string, and every `session start` of a
-  freshly built debug app exercises the real binary. I could not link in
-  the environment this was written in, so retention is argued, not
-  measured; the implementation PR measures it.
+  freshly built debug app exercises the real binary. Retention is argued
+  here, not measured; the implementation PR measures it.
 - A release `dashboard-debug` exits with a message: it has no bridge to
   talk to.
 - `scripts/verify.sh` refuses its arguments when they contain `--release`,
@@ -508,7 +507,7 @@ amended docs for the part it ships.
 1. **Packaging and the bridge** (the bridge gate and the flake part of D8):
    the code gate, `cargoBuildFlags`, `buildNoDefaultFeatures`, the MCP
    wrapper and the install checks. It comes first because it is the only
-   step that changes the installed app, which a person tests by hand, and
+   step that changes the installed app, and
    because the step that cuts a checkout's MCP binary off from the
    installed app (step 2) must not land before the package ships a binary
    that can reach it. It touches no folder or identity code, so it can be
