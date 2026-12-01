@@ -2,9 +2,10 @@
 
 - **Date:** 2026-12-01
 - **Amends:** docs/0004 §4.1 and Q8 (root resolution), docs/0005 Q3
-  (keychain in dev builds), docs/0055 D3 (what a session shares with the
-  host), docs/0068 D8 (which app the MCP binary finds), docs/0081 §12.1
-  (fixture mode is no longer opt-in)
+  (keychain in debug builds), docs/0010 D1 (the bridge in release
+  builds), docs/0055 D3 (what a session shares with the host), docs/0068
+  D8 (which app the MCP binary finds), docs/0081 §12.1 (fixture mode is
+  no longer opt-in)
 
 ## 1. Problem
 
@@ -30,10 +31,14 @@ caller has to remember. The same default reaches further than the cache
    network service. Everything runs on mock or fixture data.
 3. Dev state starts fresh. Nothing is migrated or copied from the
    installed folders.
-4. The installed app is the Nix `buildRustPackage` release build. Dev
-   builds and tests have `debug_assertions` on. The installed app's
-   behaviour does not change.
-5. A violation fails loudly in code, and each guard has a test.
+4. The installed app is a release build (the Nix `buildRustPackage`
+   package, or one made by hand). Dev builds and tests have
+   `debug_assertions` on. A release build behaves as today, with one
+   deliberate exception: it no longer includes the debug bridge (D8).
+5. Agents never build, run or test a release build. Only debug builds,
+   which stay isolated.
+6. A violation fails loudly in code where that is reasonable, and each
+   guard has a test.
 
 **Threat model.** The guards stop accidents by this project's own code
 and tooling. They are not a sandbox: a process with a shell as the same
@@ -64,8 +69,11 @@ the CLI tools.
 | `crates/debug/src/bin/dashboard-debug/main.rs:158`, `:180` | Without `--session`, the CLI attaches to the installed app |
 | `crates/agent/src/bin/dashboard-agent-mcp.rs:68` | Without `--runtime-dir`, the MCP binary reads the installed token and connects |
 
-The Nix package builds with default features (`flake.nix:110`), so the
-installed app includes `debug-tools` and serves `debug.sock`. A bare
+The Nix package runs `cargo build` at the repository root, where
+`default-members` selects the app, and installs what it finds, so it ships
+`my-dashboard` alone and not `dashboard-agent-mcp` (`flake.nix:110`). It
+builds with default features, so the installed app includes `debug-tools`
+and serves `debug.sock`. A bare
 `dashboard-debug click …` from a checkout therefore drives the signed-in
 installed app, including controls that write to GitHub. `app.quit`
 closes it.
@@ -83,9 +91,8 @@ closes it.
 - `crates/debug/src/a11y.rs:197` takes `current_exe`'s file name and
   matches the first app of that name on the accessibility bus
   (`:207-232`), so the bridge identifies its own app by name only. The
-  Nix wrapper renames the installed binary; an unwrapped installed binary
+  Nix wrapper renames the installed binary, but a hand-built release app
   would share the name with a dev build.
-- No crate has a `build.rs` yet.
 
 ### 3.3 Keychain
 
@@ -123,82 +130,63 @@ transports, and gpui's test context has a fake HTTP client and records
 |---|---|---|
 | `DASHBOARD_STATE_DIR` | All five roots | Anything when unset; keychain; network |
 | Fixture mode (docs/0081 §12.1) | The GitHub module's transport and token store | It is opt-in, and release builds ignore it. Images, `open_url`, storage roots |
-| `dashboard-debug session start` (`session.rs:231`) | Sets `DASHBOARD_STATE_DIR`, own headless compositor | Without the fixture variable the app uses the **real keychain and real GitHub** (docs/0055 D3 shares the session bus on purpose). Network, `open_url`. `--binary` accepts the installed app |
+| `dashboard-debug session start` (`session.rs:231`) | Sets `DASHBOARD_STATE_DIR`, own headless compositor | Without the fixture variable the app uses the **real keychain and real GitHub** (docs/0055 D3 shares the session bus on purpose). Network, `open_url`. `--binary` accepts any binary, the installed app included |
 | Verification container (docs/0071) | Host files and keyring: only the repo is mounted, with its own D-Bus session | The network is open. Fixtures are still opt-in |
 
 ## 4. Decisions
 
-### D1 — Every build is sealed unless packaging says otherwise
+### D1 — The build profile is the boundary
 
-One build identity, decided in `dashboard-core`, with two values:
+- **Release builds** (`debug_assertions` off) are the real app: keychain,
+  OS folders, GitHub, exactly as today. That holds for the Nix package
+  and for a release build that a person makes from the repo and runs by
+  hand.
+- **Debug builds** (`debug_assertions` on), every test included, are
+  sealed: the guarded behaviour below.
 
-- **Installed:** behaves exactly as today.
-- **Sealed:** the guarded behaviour below.
+The installed app is always a release build, and agents only ever build
+debug ones (D8), so the profile separates them with nothing to configure
+and nothing to lose in packaging. Alternatives considered:
 
-A process is installed only if **both** hold:
-
-1. It was built with `MY_DASHBOARD_BUILD=installed` in the build
-   environment. A new `build.rs` in `dashboard-core` turns that into a cfg
-   (`rerun-if-env-changed`, `rustc-check-cfg`), and `compile_error!`
-   rejects it together with `debug_assertions`.
-2. Its `main` called `identity::claim_binary()` first thing.
-
-Everything else is sealed: every debug build, every release build made by
-hand or in CI, and every test, including tests of an installed-cfg build.
-`flake.nix` sets the variable in the package derivation, which also
-covers the modules, the overlay and `nix profile`.
-
-Why not the obvious alternatives:
-
-- `cfg(debug_assertions)` leaves `cargo test --release` and
-  `cargo run --release` pointed at the installed folders.
 - `cfg(test)` does not reach dependency crates.
 - A cargo feature is switched on by `--all-features`.
+- A marker set by the packaging and claimed by `main` could be lost, which
+  would make the real app run on sample data. The profile cannot be lost.
 
-The second condition covers a downstream package that turns `doCheck` on:
-its tests inherit the build variable, but no test calls `claim_binary`,
-so they run sealed. No test-harness detection is needed.
+The cost is that a release build made from a checkout is the real app. So
+"agents never build, run or test a release build" is a rule backed by
+guards (D8), not something the structure guarantees.
 
-Other crates ask `identity::is_sealed()`; they never test a cfg of their
-own. The three existing test hooks, which `debug_assertions` gates today,
-move to it: the fixture directory (`github/src/fixture.rs:76`), the pinned
-clock (`core/src/freshness.rs:114`) and the usage seed
-(`github/src/lib.rs:154`). There is then one meaning of "not the real
-app". The installed app reads none of them, as today; a sealed release
-build, for example for a measurement, reads all of them.
-
-**A lost marker degrades the real app.** The default is chosen so that the
-mistake never touches real data, but it has a cost: an app meant to be
-installed and built without the variable, or whose `main` lost the claim,
-runs sealed. It starts from an empty dev profile, cannot sign in and
-raises no real notifications. Mitigations:
-
-- Every sealed app says so: the window title ends in `(sealed)` and the
-  title bar carries a `Sealed build` label.
-- Each binary embeds a marker (D8). The Nix derivation's install check
-  requires `installed`, and the macOS scripts that build installed apps
-  check their output the same way.
-- A test requires the claim to be the first statement of each `main`.
-
-The install check does not cover a downstream `overrideAttrs` that
-replaces the check along with the variable, or `cargo install`. Those
-rely on the visible label.
+`dashboard-core` exposes `identity::is_sealed()`, backed by
+`cfg!(debug_assertions)`, as the one place other crates ask. The three
+existing test hooks, which key on `debug_assertions` today, call it: the
+fixture directory (`github/src/fixture.rs:76`), the pinned clock
+(`core/src/freshness.rs:114`) and the usage seed
+(`github/src/lib.rs:154`). Resolution and the guards are pure functions
+of an `Identity` argument (`Release` or `Sealed`), so the release arm is
+testable from a debug build.
 
 ### D2 — Sealed roots: a per-process test root, a dev profile for binaries
 
 A sealed process resolves `AppPaths` in this order:
 
 1. `DASHBOARD_STATE_DIR`, if set and non-empty (as today), subject to D3.
-2. Otherwise, if `main` claimed the binary: the OS folders named
-   `my-dashboard-dev` instead of `my-dashboard`, runtime root included
-   (with the same `<state>/runtime` fallback when `XDG_RUNTIME_DIR` is
-   unset).
+2. Otherwise, if its `main` called `AppPaths::use_dev_profile()`: the OS
+   folders named `my-dashboard-dev` instead of `my-dashboard`, runtime
+   root included (with the same `<state>/runtime` fallback when
+   `XDG_RUNTIME_DIR` is unset).
 3. Otherwise: a fresh per-process root, mode 0700.
 
-Tests never claim, so a test in any crate gets its own root without
-opting in, and the 69 calls in §3.1 become safe without being edited.
-Claiming after the identity or the roots have been read panics, so a
-process cannot change profile half way.
+`use_dev_profile()` is the first statement of the `main` of the app,
+`dashboard-debug` and `dashboard-agent-mcp`. It only chooses between the
+dev profile and a test root; it has no effect in a release build, which
+always resolves the OS folders. Tests never call it, so a test in any
+crate gets its own root without opting in, and the 69 calls in §3.1
+become safe without being edited. A binary that forgets the call gets a
+fresh root on every launch, which is noticed at once and never reaches a
+real folder. Detecting tests from the binary's location was rejected:
+nothing about a path says whether it is a test. A test requires the call
+in each `main`, and calling it after the roots have been read panics.
 
 **The per-process root.** A test binary runs from `<target>/…/deps/`, so
 the root is `<target>/test-roots/<pid>-<nonce>`. It follows
@@ -208,32 +196,31 @@ process that does not run from `deps/` uses the system temp directory
 failing (an `atexit` handler). A killed or aborted process leaves it
 behind, so creating a root also removes siblings older than a day.
 
-**The dev profile** is for a person's manual dev runs. Agents use
+**The dev profile** is for a person's manual debug runs. Agents use
 `dashboard-debug session`, or a `DASHBOARD_STATE_DIR` of their own. That
-part is a rule, not a guard: what it protects is dev state, never the
-installed app's.
+part is a rule, not a guard: what it protects is dev state, never the real
+app's.
 
 The profile outlives branch switches, and branches can differ in database
 schema. So a sealed build names the database after its migration chain,
 `usage-<hash of the schema statements>.db`: a different schema starts a
 fresh database instead of migrating, or misreading, another branch's. Old
-files stay until deleted by hand. The installed app keeps `usage.db`.
+files stay until deleted by hand. A release build keeps `usage.db`.
 
 One profile, not one per checkout, so the CLI tools find a running dev
 app without configuration.
 
-### D3 — No sealed path may reach an installed one
+### D3 — No sealed path may reach a real one
 
-A sealed process computes where the installed app's roots are (the
-installed arm of the same resolution, including both possible runtime
-roots) and **panics** on a forbidden path, naming the variable or flag and
-the path.
+A sealed process computes where the real app's roots are (the release arm
+of the same resolution, including both possible runtime roots) and
+**panics** on a forbidden path, naming the variable or flag and the path.
 
 - A resolved root, wherever it came from (`DASHBOARD_STATE_DIR`, the dev
-  profile, the per-process root and so `TMPDIR`), must not equal an
-  installed root, lie inside one or contain one.
-- Any other path taken from outside must not equal an installed root or
-  lie inside one:
+  profile, the per-process root and so `TMPDIR`), must not equal a real
+  root, lie inside one or contain one.
+- Any other path taken from outside must not equal a real root or lie
+  inside one:
   - `DASHBOARD_GITHUB_FIXTURE` (read);
   - `dashboard-agent-mcp --runtime-dir`, and the socket and token
     `dashboard-debug` is about to connect to;
@@ -283,16 +270,15 @@ In a sealed process the GitHub module always runs offline:
 | a directory | That directory, as today. Fixture mode only reads it; recorded writes stay in memory |
 | `signed-out` | An empty in-memory token store and a transport that refuses everything, for the signed-out and connect surfaces |
 
-The default directory is a compile-time path
-(`CARGO_MANIFEST_DIR`). It lives in `dashboard-core` behind
-`cfg(not(installed_build))`, so an installed binary never embeds a build
-path. The installed app never reads the variable, as today.
+The default directory is a compile-time path (`CARGO_MANIFEST_DIR`),
+compiled only into debug builds. Release builds never read the variable
+and embed no build path.
 
 ### D7 — Nothing opens on the host
 
 URLs are opened through a `UrlOpener` global in `dashboard-core`. A sealed
 process installs a recorder, which stores and logs the URL and calls
-nothing; the installed app installs the real opener, `App::open_url`. With
+nothing; a release build installs the real opener, `App::open_url`. With
 no global set, the helper behaves as the identity says. Tests assert on
 the recorder (the assertions in
 `github/src/markdown/selection/body/tests.rs` move to it), and debug
@@ -305,22 +291,59 @@ it that way.
 File dialogs stay: they need a person to choose a file. Export writes go
 through D3's check.
 
-### D8 — Tooling
+### D8 — Release builds, the bridge and agents
 
-- Each binary embeds exactly one marker,
-  `my-dashboard-identity:<installed|sealed>`, for its build cfg, in a
-  `#[used]` static so that LTO and stripping keep it.
-- `dashboard-debug session start` reads the file named by `--binary`
-  **before** launching it and refuses it unless it carries the `sealed`
-  marker and not the `installed` one. The CLI assembles the strings it
-  searches for at run time, so that no binary linking the bridge contains
-  the other variant's marker. The installed app's Nix wrapper is a shell
-  script with no marker, so it is refused.
-- `dashboard-debug` and `dashboard-agent-mcp` built from a checkout find
-  the dev app. They can no longer reach the installed app, by default or by
-  flag (D3).
-- The bridge finds its own app on the accessibility bus by process id,
-  not by executable name alone.
+**No debug bridge in release builds.** `debug-tools` is a default cargo
+feature that does not depend on the profile, so the installed app serves
+`debug.sock` today. The calls in `crates/app/src/main.rs` (`:113-131`,
+`:314`) change from `cfg(feature = "debug-tools")` to
+`cfg(all(feature = "debug-tools", debug_assertions))`. Why the code gate
+and not only the flake: a flake setting protects the package and leaves a
+hand-built release serving the bridge. The flake also builds with
+`buildNoDefaultFeatures`, so the package does not compile the bridge at
+all, and its install check fails if the packaged binary contains
+`debug.sock`. The agent bridge (`agent.sock`) stays: it is a product
+feature (docs/0068 D1).
+
+**The package ships the MCP binary.** `cargoBuildHook` runs `cargo build`
+at the repository root, where `default-members` selects the app, and the
+install hook copies the executables it finds, so the package holds
+`my-dashboard` alone. The flake adds `--package dashboard-agent` to
+`cargoBuildFlags` so that `dashboard-agent-mcp` is built, in release, and
+installed beside it. Debug builds from a checkout can no longer reach the
+installed app (D3), so this is how a person's MCP client does. The
+install check requires both binaries. If the MCP binary needs the
+libraries the app wrapper provides, it is wrapped the same way; that is
+checked at implementation.
+
+**Agents never build, run or test a release build.** Only debug builds,
+which stay sealed. The rule goes in `AGENTS.md` now. The guards:
+
+- Every debug build embeds the string `my-dashboard-debug-build` in a
+  `#[used]` static that exists only when `debug_assertions` is on.
+  `dashboard-debug session start --binary` reads the file **before**
+  launching it and refuses one that lacks it: a release binary, or the
+  Nix wrapper script. The CLI assembles the string at run time so that a
+  binary linking the CLI code does not carry it by accident.
+- A release `dashboard-debug` exits with a message: it has no bridge to
+  talk to.
+- `scripts/verify.sh` refuses `--release` and `--profile release` anywhere
+  in its arguments. A release build inside the container cannot reach
+  host files, but the rule applies there for simplicity.
+- `cargo test --release` does not compile: each crate root carries
+  `#[cfg(all(test, not(debug_assertions)))] compile_error!(…)`, naming
+  this doc. A downstream package that turns `doCheck` on has to check in a
+  debug profile; the flake keeps it off.
+- CI's `cargo check --workspace --release` stays. It only compiles.
+
+What these do not do: nothing in the app can tell who started a release
+build, and a shell can still run `cargo run --release`. That is the rule.
+
+**Performance measurements** by agents use the dev profile with
+`CARGO_PROFILE_DEV_OPT_LEVEL=3`, which keeps `debug_assertions` on.
+
+**The bridge finds its own app on the accessibility bus by process id**,
+not by executable name alone.
 
 ### D9 — Lints keep new code inside the guards
 
@@ -351,69 +374,54 @@ stops matching. For entries with no wrapping site, the PR that adds them
 plants a call once and shows the lint firing. The `gpui_component` paths
 are verified that way at implementation.
 
-A test in `dashboard-core` scans `crates/` for `"HOME"`, `XDG_*_HOME` and
-`claim_binary` outside an explicit allow list.
+A test in `dashboard-core` scans `crates/` for `"HOME"` and `XDG_*_HOME`
+outside an explicit allow list, for `use_dev_profile` in each `main`, for
+the `compile_error!` in each crate root and for every
+`dashboard_debug::start` under the combined cfg of D8.
 
 ## 5. Guards and their tests
 
 No test reads or writes a real app folder. Resolution and the D3 check are
 tested as pure functions over made-up OS folders; only the symlink and
-cleanup tests need to create files.
+cleanup tests need to create files. The guards are debug-build behaviour,
+and agents never run a release build, so release-only behaviour is checked
+by compilation (CI) and by the package's install checks.
 
 Tests in one binary share the per-process root, so assertions that depend
 on order, such as "the cache is empty", behave as they do today.
 
 | Guard | Test that proves it |
 |---|---|
-| D1 identity | A test in a dependency crate sees `sealed`. An unclaimed process is sealed whatever the build cfg. CI's existing `cargo check --workspace --release` job (`ci-jobs.yml:386`) is modified to also check with the marker, so installed-only code compiles. The Nix install check requires `installed` |
-| D1 installed arm | With `Identity::Installed`, resolution matches today's `resolve` on Linux and macOS, with and without the override and the runtime directory |
-| D1 hooks | The three test hooks answer when sealed and not when installed |
-| D1 label, claim | A sealed shell renders the `Sealed build` label; the scan test requires the claim in each `main` |
+| D1 identity | A test in a dependency crate sees `is_sealed()`. The three hooks answer when sealed |
+| D1 release arm | With `Identity::Release`, resolution matches today's `resolve` on Linux and macOS, with and without the override and the runtime directory |
 | D2 test root | In `dashboard-module-github`, `AppPaths::init()` with no variable resolves under `test-roots`. A child test process's root is gone after it exits |
 | D2 dev profile | Resolution yields `my-dashboard-dev` for all five roots, and `<state>/runtime` with `XDG_RUNTIME_DIR` unset |
-| D2 claim order | `claim_binary()` after `AppPaths::init()` panics |
-| D2 database name | A changed schema statement changes the sealed file name; installed stays `usage.db` |
-| D3 roots | Each installed root, a child, a parent, a symlink to one and a `TMPDIR` inside one panic; `my-dashboard-dev` passes; macOS ignores case |
-| D3 external paths | Each input listed in D3 refuses an installed path |
+| D2 call order | `use_dev_profile()` after `AppPaths::init()` panics |
+| D2 database name | A changed schema statement changes the sealed file name; release stays `usage.db` |
+| D3 roots | Each real root, a child, a parent, a symlink to one and a `TMPDIR` inside one panic; `my-dashboard-dev` passes; macOS ignores case |
+| D3 external paths | Each input listed in D3 refuses a real path |
 | D4 keychain | `KeyringTokenStore::load` panics before any keyring call |
 | D5 network | `UreqClient::new` panics; the gpui client refuses a request |
 | D6 fixtures | With no variable the module reports the fixture viewer; `signed-out` reports signed out |
 | D7 browser | Opening a URL lands in the recorder |
-| D8 session | `session start --binary` refuses, before spawning, a file with no marker, with the `installed` marker, or with both |
+| D8 bridge | The scan test finds every start under the combined cfg; the package install check finds no `debug.sock` and finds both binaries; CI's release check compiles |
+| D8 session | `session start --binary` refuses, before spawning, a file without the debug marker |
+| D8 release tests | The scan test finds the `compile_error!` in each crate root; `verify.sh` rejects `--release` (a shell test) |
 | D9 lints | `#[expect]` at the wrapping sites; the scan test fails on a planted string |
 
 ## 6. Open questions
 
-**Q1. Mark the installed build, or treat every non-debug build as
-installed?** *Recommendation:* mark it (D1). Requirement 4 holds either
-way for the Nix package; only the marker also protects release-profile
-runs.
-
-**Q2. Which builds outside Nix count as installed?**
-`scripts/macos-app.sh` and `scripts/macos-package.sh` produce release
-apps that people install. *Recommendation:* both set the marker, except
-`macos-app.sh --dev`, which stays sealed. A plain
-`cargo build --release` is sealed, and the README's non-Nix instructions
-say how to set the marker.
-
-**Q3. How does an MCP client reach the installed app?** The package ships
-only `my-dashboard`, so today the MCP binary comes from a checkout, and D3
-stops that binary from reaching the installed app. *Recommendation:* the
-Nix package also installs `dashboard-agent-mcp`, built with the marker.
-
-**Q4. Should the installed app keep the debug bridge?** It lets any
-process of the same user drive a signed-in app. *Recommendation:* build
-the package without `debug-tools`. This changes the installed app, which
-requirement 4 rules out for this design, so it gets its own issue and
-decision.
+None. The questions of earlier drafts are decided: the profile is the
+identity (D1), the MCP binary is packaged (D8) and the installed app loses
+the debug bridge on purpose (D8, requirement 4).
 
 ## 7. Non-goals
 
-- **A live dev build against real GitHub** needs its own design. Until
-  then no build from a checkout can reach real data, so human testing of a
-  change happens on fixtures, and real data is seen only in the installed
-  app.
-- Sandboxing agent processes at OS level (files, sockets, network).
+- **A live dev build against real GitHub** needs its own design. A release
+  build made from the repo covers a person's need to run against real
+  data; agents never use one.
+- Sandboxing agent processes at OS level (files, sockets, network). Nothing
+  stops a shell from running a release build.
 - Cutting the network of the verification container or CI as a second line
   of defence. Builds still download dependencies.
 - Isolating the host session bus for dev runs: `ScreenReaderEnabled`, the
@@ -430,24 +438,27 @@ decision.
 One issue and one PR each, in this order. Each carries its tests (§5) and
 doc updates.
 
-1. **Identity, storage, keychain and GitHub** (D1–D4, the `UreqClient`
-   part of D5, the `signed-out` mode of D6): `build.rs`, `identity` and the
-   claim, test hooks moved, dev profile, per-process roots and their
-   cleanup, database name, path check on the resolved roots, the visible
-   label, the marker in `flake.nix` and the macOS scripts, the install
-   check, the CI job change. A sealed process with no fixture directory is
-   signed out. Goldens that show the label or the signed-out state are
-   re-captured. This ends the incident and closes the keychain and GitHub
-   paths; image fetches and `open_url` remain until the next two steps.
-2. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
+1. **Folders, keychain and GitHub for debug builds** (D1–D4, the
+   `UreqClient` part of D5, the `signed-out` mode of D6): the identity
+   helper and the hooks, dev profile, per-process roots and their cleanup,
+   database name, the path check on resolved roots, the keychain and
+   `UreqClient` panics, and the `compile_error!` against release tests. A
+   sealed process with no fixture directory is signed out; goldens that
+   show it are re-captured. This ends the incident. Image fetches and
+   `open_url` remain until steps 3 and 4.
+2. **Release builds and the bridge** (D8): the bridge gate, the flake
+   (no default features, the MCP binary, install checks), the debug
+   marker with the session check, the release `dashboard-debug` refusal,
+   the `verify.sh` guard.
+3. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
    client, fixtures by default, the receipts and docs/0071 recipes.
-3. **Outward effects and tooling** (D7, D8, D3's external inputs): the
-   opener, the marker and session check, CLI and MCP checks, the bridge's
-   process-id match.
-4. **Lints and rules** (D9): `clippy.toml`, the scan test, `AGENTS.md`
+4. **Outward effects and tooling** (D7, D3's external inputs, the
+   process-id match).
+5. **Lints and rules** (D9): `clippy.toml`, the scan test, `AGENTS.md`
    (replacing the interim rule), the README development section.
 
 Documents to bring up to date in those PRs, beyond the pointers added with
-this one: docs/0004 §4.1 listing, docs/0005 §8–§9, docs/0010 §3
-(discovery), docs/0071 §4 recipes, docs/0081 §12.1, README
+this one: docs/0004 §4.1 listing, docs/0005 §8–§9, docs/0010 §3 and D1
+(discovery, the bridge in release builds), docs/0068 D1, docs/0071 §4
+recipes and D10 (the profile for measurements), docs/0081 §12.1, README
 ("Development", the macOS signing paragraph).

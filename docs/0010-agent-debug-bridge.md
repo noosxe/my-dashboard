@@ -146,6 +146,9 @@ DevTools (zed#42458 is a discussion, nothing shipped).
 
 ### D1 — In-process debug server, feature-gated (the CDP model)
 
+> **Amended by docs/0088** D8 (not yet implemented): release builds do not
+> include or start the bridge, whatever the feature flag.
+
 New workspace crate `crates/debug`, package `dashboard-debug`, lib + bin
 (§D9). The lib is linked into `crates/app` behind a `debug-tools` cargo
 feature (default-on: `cargo run` always serves; release packaging decides

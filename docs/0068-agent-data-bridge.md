@@ -191,9 +191,9 @@ scope (decision 2026-10-06): the binary is a standard stdio MCP
 server; any conforming client connects it as a plain command, nothing
 app-side.
 
-> **Amended by docs/0088** D3 and D8 (not yet implemented): a binary
-> built from a checkout finds the dev app and cannot reach the installed
-> one.
+> **Amended by docs/0088** D3 and D8 (not yet implemented): a debug
+> binary built from a checkout finds the dev app and cannot reach the
+> installed one; the package ships the release MCP binary for that.
 
 **D9 — stateless request/response; concurrent connections allowed.** No
 server-side agent sessions to leak or clean up. Each connection

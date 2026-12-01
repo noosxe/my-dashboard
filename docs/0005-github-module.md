@@ -152,8 +152,8 @@ Q5–Q10 stand per the silence rule on merge.
   Secret Service is reachable on a Linux box: **designed error state**
   ("no keyring service available — start gnome-keyring or an compatible
   agent"), **no file fallback** (policy: tokens never in files).
-  *Amended by docs/0088 D4 (not yet implemented): only the installed
-  build uses the keychain.*
+  *Amended by docs/0088 D4 (not yet implemented): only release
+  builds use the keychain.*
 - **Q4 — HTTP client: `ureq` 2.x** (sync, rustls 0.23 — same major already
   in the lockfile). Called exclusively on `cx.background_executor`; no
   async runtime in the app. `serde`/`serde_json` for payloads (in tree).
