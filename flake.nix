@@ -187,6 +187,13 @@
             test -x $out/bin/my-dashboard
             test -x $out/bin/dashboard-agent-mcp
             $out/bin/dashboard-agent-mcp --version
+            # Positive control: the agent bridge's socket name must be a
+            # literal in the binary, otherwise the absence check below
+            # would pass without looking at anything.
+            if ! grep -qa 'agent\.sock' $out/bin/.my-dashboard-wrapped; then
+              echo "positive control failed: no agent.sock in the app binary, so the debug.sock check proves nothing" >&2
+              exit 1
+            fi
             if grep -qa 'debug\.sock' $out/bin/.my-dashboard-wrapped; then
               echo "installed app binary contains the debug bridge" >&2
               exit 1
