@@ -9,10 +9,10 @@ Working rules for AI agents in this repository. Follow precisely.
 - **Stay focused.** Keep work scoped to the current task. If something unrelated needs fixing or you see an improvement opportunity, file a GitHub issue — do not fold it into the current PR.
 - **Focused modules, not huge files.** New code goes into a module tree where each file has one clear concern (a few hundred lines is the target), with tests next to the code they cover. Don't keep growing the existing multi-thousand-line files (for example `pr_page.rs`, `service.rs`, `page.rs`). When a feature touches one of them, put the new code in a new submodule. Splitting an existing large file is its own focused PR, filed as an issue, never folded into a feature PR.
 - **Ask for help freely.** Do not guess where a decision is a human call: ask in chat. Blocking questions are cheap; wrong assumptions are not.
-- **Dev and test runs never touch the installed app (docs/0088).** Nothing you run may read or write its files or sockets, or use the keychain, a real login, GitHub or another third-party network service; everything runs on fixtures. Until docs/0088's guards ship, nothing enforces this, so:
+- **Dev and test runs never touch the installed app (docs/0088).** Nothing you run may read or write its files or sockets, or use the keychain, a real login, GitHub or another third-party network service; everything runs on fixtures. Until docs/0088's guards ship, nothing enforces this, so always:
   - set `DASHBOARD_STATE_DIR` to a folder under `.scratch/` for every host `cargo test` and `cargo run`;
-  - set `DASHBOARD_GITHUB_FIXTURE` to the absolute path of `crates/debug/verify/fixtures/github` for every app launch, debug sessions included (without it the app uses the real keychain and GitHub);
-  - never run a `dashboard-debug` verb that attaches to an app without `--session` (or `DASHBOARD_DEBUG_SESSION`) or the `DASHBOARD_STATE_DIR` of the app you started, and run `dashboard-agent-mcp` only with `--runtime-dir` pointing into such a folder;
+  - set `DASHBOARD_GITHUB_FIXTURE` to the absolute path of `crates/debug/verify/fixtures/github` for every app launch, debug sessions included, and never launch a release-profile build (it ignores the variable and uses the real keychain and GitHub);
+  - attach `dashboard-debug` only to a debug session (`--session` or `DASHBOARD_DEBUG_SESSION`), and run `dashboard-agent-mcp` only with `--runtime-dir` pointing into a session's state folder;
   - do not activate links or "Open on GitHub" controls on the host: they open the real browser.
 - **Everything you write is public.** The repo is public: source, commit messages, issues, PR bodies, comments and the wiki can all be read by anyone. Never write any of the following into them:
   - names of private repositories;
@@ -93,9 +93,9 @@ headless, disposable.
    inspection.
 
 Attaching to an app you started yourself (`cargo run` + default
-discovery) still works for quick reads, with the same
-`DASHBOARD_STATE_DIR` for both (see Ground rules); the a11y bus step then
-is `at-spi-bus-launcher --launch-immediately &` (dev shell). Committed
+discovery) is for a person's manual runs only (see Ground rules); the a11y
+bus step then is `at-spi-bus-launcher --launch-immediately &` (dev shell).
+Committed
 receipt scripts (`run crates/debug/verify/*.txt`) replay a whole
 verification in one command.
 

@@ -131,7 +131,7 @@ than a wrong position fights the compositor. Revisit with packaging
 
 > **Amended by docs/0088** (not yet implemented): only the installed
 > build resolves the OS folders described here; every other build uses a
-> temporary or `my-dashboard-dev` root (D1–D3).
+> per-process or `my-dashboard-dev` root (D1–D3).
 
 **Recommendation:** `DASHBOARD_STATE_DIR=<dir>` redirects **all** roots
 into `<dir>/{config,data,state,cache}` — same shape as Zed's
