@@ -103,6 +103,32 @@ part of the deal:
   stale shims shadow the new toolchain. §5 bakes this into the bump
   ritual.
 
+**One target volume, many checkouts.** Every checkout (clone or
+worktree) is mounted at `/work` and shares `gpui-diff-target`. Cargo
+decides freshness by path and modification time, so after a build from
+one checkout, another's older sources would count as already built and
+its commands would run the first one's binary (#985). The wrapper
+therefore passes a short hash of the checkout's host path as
+`VERIFY_CHECKOUT`, and `scripts/lib/verify-checkout.sh` runs in the
+container ahead of the command: when the hash differs from the one in
+`/tmp/target/.verify-checkout`, or that file is missing, it touches
+`crates/`, `Cargo.toml` and `Cargo.lock`, then records the hash. Cargo
+rebuilds the workspace crates and keeps the dependencies; a repeat run
+from the same checkout touches nothing. Anything the build reads from
+outside those paths has to be added to the touch.
+
+A target volume per checkout would avoid the rebuild, but the volume is
+too large (about 70 GB) to copy per checkout. Limits of sharing it:
+
+- **one verification container at a time.** Two running at once from
+  different checkouts still share one set of build outputs, and either
+  can run the other's binary;
+- a checkout that predates the marker neither checks nor updates it.
+  After running one, remove the marker so the next run touches:
+  `scripts/verify.sh rm /tmp/target/.verify-checkout`;
+- the touch changes modification times in the mounted tree, so a build
+  outside the container sees those files as changed too.
+
 Related lesson: `session start` must get
 `--binary /tmp/target/debug/my-dashboard` — the default discovery would
 find `./target/debug/my-dashboard` on the bind mount, a *macOS* binary.
@@ -187,6 +213,7 @@ numbers from the two modes.
 | `docker/Dockerfile` | The environment: digest-pinned base, apt set (D3), shim (D4), env (D6); `verify-gpu` stage (D10) |
 | `docker/entrypoint.sh` | Session bootstrap (D5); `WLR_RENDERER` overridable (D10) |
 | `scripts/verify.sh` | Host-side canonical entry (D7): build-if-stale, run with mounts; `--gpu` (D10) |
+| `scripts/lib/verify-checkout.sh` | In-container, ahead of the command: rebuild trigger after a checkout switch (D6) |
 
 ## 4. Canonical recipes
 
@@ -197,6 +224,9 @@ scripts/verify.sh cargo fmt --all --check
 scripts/verify.sh cargo clippy --workspace --all-targets -- -D warnings
 scripts/verify.sh cargo test --workspace
 ```
+
+Run one verification container at a time: all checkouts share the build
+outputs (D6).
 
 A docs/0065 receipt session (docs/0010 §3 is the full protocol) — one
 chain, one container, `set -e` so any failing verb aborts honestly:
