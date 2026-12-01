@@ -15,6 +15,10 @@
 #
 # The default mode stays on software rendering so goldens reproduce.
 #
+# All checkouts share one target volume: after a switch, the workspace
+# sources are touched so cargo rebuilds them (docs/0071 D6). Run one
+# verification container at a time.
+#
 # The receipt sequence (docs/0065, docs/0010 §3) runs through the same
 # door — see docs/0071 §4 for the canonical commands.
 set -euo pipefail
@@ -52,6 +56,11 @@ fi
 # no-op case fast); id to stderr so stdout stays clean for pipelines.
 docker build -q --target "$TARGET" -t "$IMAGE" "$(dirname "$0")/../docker" 1>&2
 
+# Identifies this checkout to the in-container freshness check (D6). A
+# hash, so the host path itself never reaches the container's output.
+if command -v sha256sum >/dev/null; then SHA256=(sha256sum); else SHA256=(shasum -a 256); fi
+CHECKOUT=$(pwd -P | "${SHA256[@]}" | cut -c1-16)
+
 TTY=
 [ -t 0 ] && TTY=-t
 
@@ -59,4 +68,5 @@ exec docker run --rm -i $TTY ${GPU_ARGS[@]+"${GPU_ARGS[@]}"} \
   -v "$PWD":/work -w /work \
   -v gpui-diff-cargo-cache:/usr/local/cargo \
   -v gpui-diff-target:/tmp/target \
-  "$IMAGE" "$@"
+  -e VERIFY_CHECKOUT="$CHECKOUT" \
+  "$IMAGE" bash /work/scripts/lib/verify-checkout.sh "$@"
