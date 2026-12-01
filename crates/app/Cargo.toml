@@ -28,6 +28,8 @@ dashboard-debug = { workspace = true, optional = true }
 
 [features]
 # Agent Debug Bridge (docs/0010 D1): on by default so `cargo run` always
-# serves; release packaging can drop it.
+# serves. The bridge also needs `debug_assertions` (docs/0088 D8), so a
+# release build never serves it even with this feature on; the Nix
+# package drops the feature too.
 default = ["debug-tools"]
 debug-tools = ["dep:dashboard-debug"]

@@ -131,6 +131,21 @@
           ];
           buildInputs = dynamicLibraries;
 
+          # Two binaries ship: the app and `dashboard-agent-mcp`, the MCP
+          # server that reaches the installed app's agent bridge
+          # (docs/0068 D1). `--package` replaces the workspace
+          # `default-members`, so both are named. No default features:
+          # that drops `debug-tools`, and the installed app serves no
+          # debug bridge (docs/0088 D8; release builds also gate it on
+          # `debug_assertions` in code).
+          cargoBuildFlags = [
+            "--package"
+            "dashboard-app"
+            "--package"
+            "dashboard-agent"
+          ];
+          buildNoDefaultFeatures = true;
+
           # nixpkgs' cargo setup hook (cargoUseSystemLibs) forces -sys
           # crates onto system libraries (LIBSQLITE3_SYS_USE_PKG_CONFIG,
           # AWS_LC_SYS_USE_SYSTEM, …). Opt out: the bundled SQLite
@@ -157,8 +172,26 @@
           postInstall = ''
             wrapProgram $out/bin/my-dashboard \
               --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath dynamicLibraries}
+            wrapProgram $out/bin/dashboard-agent-mcp \
+              --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath dynamicLibraries}
             install -Dm444 crates/app/assets/macos/AppIcon.svg \
               $out/share/icons/hicolor/scalable/apps/com.noosxe.my-dashboard.svg
+          '';
+
+          # Install checks (docs/0088 D8): both binaries exist, the MCP
+          # binary starts without a running app, and the app binary
+          # behind the wrapper carries no debug-bridge socket name.
+          doInstallCheck = true;
+          installCheckPhase = ''
+            runHook preInstallCheck
+            test -x $out/bin/my-dashboard
+            test -x $out/bin/dashboard-agent-mcp
+            $out/bin/dashboard-agent-mcp --version
+            if grep -qa 'debug\.sock' $out/bin/.my-dashboard-wrapped; then
+              echo "installed app binary contains the debug bridge" >&2
+              exit 1
+            fi
+            runHook postInstallCheck
           '';
 
           meta = with lib; {

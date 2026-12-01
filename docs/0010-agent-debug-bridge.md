@@ -30,7 +30,7 @@ Decisions (2026-09-02), recorded:
 ## 1. Non-goals
 
 - No `ptrace`/debugger-style attach to an *arbitrary already-running*
-  binary. "Attach" = connect to a socket served by an app built with the
+  binary. "Attach" = connect to a socket served by a debug build with the
   `debug-tools` feature (the Chrome DevTools model: the browser opts in at
   launch). We own the app; this is sufficient.
 - No OS-level input injection (`enigo`, `xdotool`, `libei`), no virtual
@@ -146,13 +146,16 @@ DevTools (zed#42458 is a discussion, nothing shipped).
 
 ### D1 — In-process debug server, feature-gated (the CDP model)
 
-> **Amended by docs/0088** D8 (not yet implemented): release builds do not
-> include or start the bridge, whatever the feature flag.
+> **Amended by docs/0088** D8: release builds do not start the bridge,
+> whatever the feature flag: the calls in `crates/app/src/main.rs` are
+> gated on `cfg(all(feature = "debug-tools", debug_assertions))`. The
+> Nix package also builds without default features, so it does not
+> compile the bridge at all.
 
 New workspace crate `crates/debug`, package `dashboard-debug`, lib + bin
 (§D9). The lib is linked into `crates/app` behind a `debug-tools` cargo
-feature (default-on: `cargo run` always serves; release packaging decides
-later whether to keep it). The bin is the CLI client.
+feature (default-on: a debug `cargo run` always serves; no release build
+serves it, and the package drops the feature). The bin is the CLI client.
 
 "Attach" = connect to the socket; the server starts with the app. No
 ptrace, no re-launch dance.
