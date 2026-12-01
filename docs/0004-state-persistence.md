@@ -129,6 +129,10 @@ than a wrong position fights the compositor. Revisit with packaging
 
 ### Q8 — Env override name and semantics
 
+> **Amended by docs/0088** (not yet implemented): only the installed
+> build resolves the OS folders described here; every other build uses a
+> temporary or `my-dashboard-dev` root (D1–D3).
+
 **Recommendation:** `DASHBOARD_STATE_DIR=<dir>` redirects **all** roots
 into `<dir>/{config,data,state,cache}` — same shape as Zed's
 `set_custom_data_dir` (`paths.rs:103-120`). Used by tests, smoke runs
@@ -228,6 +232,9 @@ real home. Empty/unset = normal OS locations.
 ## 4. Design
 
 ### 4.1 `dashboard-core/src/paths.rs`
+
+> **Amended by docs/0088** D2 (not yet implemented): root resolution
+> depends on the build identity.
 
 ```rust
 pub struct AppPaths { config: PathBuf, data: PathBuf, state: PathBuf, cache: PathBuf }
