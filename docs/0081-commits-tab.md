@@ -760,7 +760,7 @@ The tab UI shipped as designed, with these refinements:
 ### 12.1 Verification fixtures (container captures)
 
 > **Amended by docs/0088** D6 (not yet implemented): fixture mode is the
-> default in every build that is not the installed app.
+> default in every debug build.
 
 The docs/0071 container has no network credentials and no keyring, so
 no signed-in GitHub surface could be driven or captured there. Stage 2

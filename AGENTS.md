@@ -11,7 +11,8 @@ Working rules for AI agents in this repository. Follow precisely.
 - **Ask for help freely.** Do not guess where a decision is a human call: ask in chat. Blocking questions are cheap; wrong assumptions are not.
 - **Dev and test runs never touch the installed app (docs/0088).** Nothing you run may read or write its files or sockets, or use the keychain, a real login, GitHub or another third-party network service; everything runs on fixtures. Until docs/0088's guards ship, nothing enforces this, so always:
   - set `DASHBOARD_STATE_DIR` to a folder under `.scratch/` for every host `cargo test` and `cargo run`;
-  - set `DASHBOARD_GITHUB_FIXTURE` to the absolute path of `crates/debug/verify/fixtures/github` for every app launch, debug sessions included, and never launch a release-profile build (it ignores the variable and uses the real keychain and GitHub);
+  - set `DASHBOARD_GITHUB_FIXTURE` to the absolute path of `crates/debug/verify/fixtures/github` for every app launch, debug sessions included;
+  - never build, run or test a release build (`--release`, `--profile release`): it is the real app, with the real keychain, folders and GitHub, and it ignores the two variables above. CI's `cargo check --workspace --release` only compiles and is fine. Performance measurements use the dev profile with `CARGO_PROFILE_DEV_OPT_LEVEL=3`, which keeps debug assertions on;
   - attach `dashboard-debug` only to a debug session (`--session` or `DASHBOARD_DEBUG_SESSION`), and run `dashboard-agent-mcp` only with `--runtime-dir` pointing into a session's state folder;
   - do not activate links or "Open on GitHub" controls on the host: they open the real browser.
 - **Everything you write is public.** The repo is public: source, commit messages, issues, PR bodies, comments and the wiki can all be read by anyone. Never write any of the following into them:

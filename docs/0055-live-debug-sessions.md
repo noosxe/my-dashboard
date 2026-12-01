@@ -178,7 +178,8 @@ case, not an edge.
 ### D3 — Host session bus stays; the a11y flag is record-and-restore
 
 > **Amended by docs/0088** D4 and D8 (not yet implemented): sessions
-> no longer reach the keychain or real GitHub.
+> (debug builds) no longer reach the keychain or real GitHub, and refuse
+> a release binary.
 
 No private DBus session (§3: the keychain needs the host Secret
 Service). The one host-visible side effect of the bridge —
