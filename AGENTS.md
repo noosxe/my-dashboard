@@ -68,7 +68,7 @@ env, docs/0071) in the same PR.
 ## Debugging & verification — the debug bridge
 
 The app ships an in-process debug bridge (docs/0010; `debug-tools`
-feature, on by default). The `dashboard-debug` CLI attaches to the
+feature, on by default in debug builds; no release build serves it). The `dashboard-debug` CLI attaches to the
 running app and inspects and drives it — no screenshots, no OS-level
 input injection. It is the primary way to verify UI-facing changes.
 Sway sessions and the a11y stack need Linux; on this macOS-only setup

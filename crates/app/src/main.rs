@@ -110,19 +110,21 @@ fn main() {
             // The log ring (#47, docs/0010 D8) is created before
             // `logging::init` so capture starts with the very first line,
             // then handed to the debug server below.
-            #[cfg(feature = "debug-tools")]
+            #[cfg(all(feature = "debug-tools", debug_assertions))]
             let debug_ring = dashboard_debug::logs::RingLog::new();
-            #[cfg(feature = "debug-tools")]
+            #[cfg(all(feature = "debug-tools", debug_assertions))]
             let extra_writers = vec![debug_ring.writer()];
-            #[cfg(not(feature = "debug-tools"))]
+            #[cfg(not(all(feature = "debug-tools", debug_assertions)))]
             let extra_writers: Vec<Box<dyn dashboard_core::logging::LogWriter>> = Vec::new();
             std::mem::forget(dashboard_core::logging::init(paths, extra_writers));
 
             // Agent Debug Bridge (docs/0010, #45): Unix-socket debug
             // server — starts with the app; failures are logged and
             // non-fatal by design (the bridge must never take the app
-            // down with it). Off entirely when the feature is absent.
-            #[cfg(feature = "debug-tools")]
+            // down with it). Off entirely when the feature is absent and in
+            // every release build (docs/0088 D8): no release build serves
+            // `debug.sock`.
+            #[cfg(all(feature = "debug-tools", debug_assertions))]
             if let Some(socket) = dashboard_debug::start(cx, debug_ring) {
                 log::info!(
                     target: "dashboard_app",
@@ -311,6 +313,6 @@ fn main() {
 
     // Debug bridge teardown (docs/0010 D5): restores ScreenReaderEnabled
     // if the bridge auto-enabled it. Best-effort; skipped on crash.
-    #[cfg(feature = "debug-tools")]
+    #[cfg(all(feature = "debug-tools", debug_assertions))]
     dashboard_debug::shutdown();
 }
