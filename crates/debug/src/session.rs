@@ -200,7 +200,11 @@ pub fn reader_has_debug_marker(mut reader: impl std::io::Read) -> std::io::Resul
     let mut buf = vec![0u8; 1 << 20];
     let mut filled = 0;
     loop {
-        let n = reader.read(&mut buf[filled..])?;
+        let n = match reader.read(&mut buf[filled..]) {
+            Ok(n) => n,
+            Err(err) if err.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(err) => return Err(err),
+        };
         if n == 0 {
             return Ok(false);
         }
@@ -430,5 +434,24 @@ mod tests {
                 .contains("cannot read")
         );
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn interrupted_reads_are_retried() {
+        struct Flaky<'a>(bool, &'a [u8]);
+        impl std::io::Read for Flaky<'_> {
+            fn read(&mut self, out: &mut [u8]) -> std::io::Result<usize> {
+                if !self.0 {
+                    self.0 = true;
+                    return Err(std::io::ErrorKind::Interrupted.into());
+                }
+                let n = self.1.len().min(out.len());
+                out[..n].copy_from_slice(&self.1[..n]);
+                self.1 = &self.1[n..];
+                Ok(n)
+            }
+        }
+        let mut reader = Flaky(false, b"..my-dashboard-debug-build..");
+        assert!(reader_has_debug_marker(&mut reader).unwrap());
     }
 }
