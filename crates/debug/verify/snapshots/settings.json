@@ -12,254 +12,28 @@
       "focused": false
     },
     {
-      "accesskit_id": "481650520311213421",
-      "role": "Button",
-      "label": "Toggle GitHub submenu",
-      "bounds": {
-        "x": 482.0,
-        "y": 221.0,
-        "w": 20.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "581275255321529650",
-      "role": "Button",
-      "label": "Mode: System",
-      "bounds": {
-        "x": 1150.0,
-        "y": 221.0,
-        "w": 93.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2108810803643324527",
-      "role": "Button",
-      "label": "Back",
-      "bounds": {
-        "x": 312.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2209867835079331558",
-      "role": "TextInput",
-      "label": "Search...",
-      "bounds": {
-        "x": 315.0,
-        "y": 71.0,
-        "w": 184.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2899867086231059108",
-      "role": "TreeItem",
-      "label": "GitHub",
-      "bounds": {
-        "x": 284.0,
-        "y": 217.0,
-        "w": 226.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3229520539080433524",
-      "role": "TreeItem",
-      "label": "GitHub",
-      "bounds": {
-        "x": 29.0,
-        "y": 117.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3401610582491939323",
-      "role": "Button",
-      "label": "Toggle sidebar",
-      "bounds": {
-        "x": 280.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4150395053608904858",
-      "role": "TreeItem",
-      "label": "About",
-      "bounds": {
-        "x": 284.0,
-        "y": 181.0,
-        "w": 226.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5213037196393554084",
-      "role": "Button",
-      "label": "Forward",
-      "bounds": {
-        "x": 338.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5242195142294137531",
-      "role": "TreeItem",
-      "label": "Home",
-      "bounds": {
-        "x": 29.0,
-        "y": 89.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5742238570407476047",
-      "role": "Link",
-      "label": "Home",
-      "bounds": {
-        "x": 374.0,
-        "y": 23.0,
-        "w": 38.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5861259399387492613",
-      "role": "TreeItem",
-      "label": "Favicon",
-      "bounds": {
-        "x": 29.0,
-        "y": 145.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6462305681043987258",
-      "role": "Group",
+      "accesskit_id": "82007030505602057",
+      "role": "Label",
       "label": null,
       "bounds": {
-        "x": 0.0,
-        "y": 0.0,
-        "w": 1276.0,
-        "h": 773.0
-      },
-      "focusable": true,
-      "focused": true
-    },
-    {
-      "accesskit_id": "10945950159469875406",
-      "role": "Button",
-      "label": "Light palette: Default Light",
-      "bounds": {
-        "x": 1117.0,
-        "y": 280.0,
-        "w": 126.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12015402759395612123",
-      "role": "TreeItem",
-      "label": "Appearance",
-      "bounds": {
-        "x": 284.0,
-        "y": 109.0,
-        "w": 226.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12722702697303831455",
-      "role": "Button",
-      "label": "Toggle Notifications submenu",
-      "bounds": {
-        "x": 482.0,
-        "y": 149.0,
-        "w": 20.0,
+        "x": 538.0,
+        "y": 216.0,
+        "w": 423.0,
         "h": 20.0
       },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12818898106091981080",
-      "role": "TreeItem",
-      "label": "Settings",
-      "bounds": {
-        "x": 29.0,
-        "y": 201.0,
-        "w": 230.0,
-        "h": 28.0
-      },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "14791507337088170047",
-      "role": "Button",
-      "label": "Toggle About submenu",
-      "bounds": {
-        "x": 482.0,
-        "y": 185.0,
-        "w": 20.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14831572709305685087",
-      "role": "TreeItem",
-      "label": "Usage",
-      "bounds": {
-        "x": 29.0,
-        "y": 173.0,
-        "w": 230.0,
-        "h": 28.0
-      },
+      "accesskit_id": "543931286630920627",
+      "role": "TextRun",
+      "label": null,
+      "bounds": null,
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "14966926531539958883",
+      "accesskit_id": "1612457633687057281",
       "role": "ListItem",
       "label": "Settings",
       "bounds": {
@@ -272,7 +46,33 @@
       "focused": false
     },
     {
-      "accesskit_id": "15320400995491321174",
+      "accesskit_id": "1971259976447032466",
+      "role": "TreeItem",
+      "label": "Favicon",
+      "bounds": {
+        "x": 29.0,
+        "y": 145.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2732564516885202365",
+      "role": "Button",
+      "label": "Toggle GitHub submenu",
+      "bounds": {
+        "x": 482.0,
+        "y": 221.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3846017331057466934",
       "role": "Button",
       "label": "Notifications, 0 unread",
       "bounds": {
@@ -285,7 +85,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "17951102005292490210",
+      "accesskit_id": "4076518179341683535",
       "role": "Button",
       "label": "Dark palette: Default Dark",
       "bounds": {
@@ -298,7 +98,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "18163729638805393140",
+      "accesskit_id": "4602998836821200419",
+      "role": "TreeItem",
+      "label": "Usage",
+      "bounds": {
+        "x": 29.0,
+        "y": 173.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4713743703426529886",
       "role": "TreeItem",
       "label": "Notifications",
       "bounds": {
@@ -308,6 +121,253 @@
         "h": 28.0
       },
       "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5797414711768118558",
+      "role": "TextInput",
+      "label": "Search...",
+      "bounds": {
+        "x": 315.0,
+        "y": 71.0,
+        "w": 184.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6752915086599068449",
+      "role": "Button",
+      "label": "Toggle Notifications submenu",
+      "bounds": {
+        "x": 482.0,
+        "y": 149.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7124659103195741453",
+      "role": "Button",
+      "label": "Toggle sidebar",
+      "bounds": {
+        "x": 280.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7311644804107291252",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 538.0,
+        "y": 107.0,
+        "w": 705.0,
+        "h": 40.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7896625224561747469",
+      "role": "TreeItem",
+      "label": "GitHub",
+      "bounds": {
+        "x": 284.0,
+        "y": 217.0,
+        "w": 226.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8400793669601881843",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 538.0,
+        "y": 275.0,
+        "w": 423.0,
+        "h": 20.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9147153191939593219",
+      "role": "TreeItem",
+      "label": "About",
+      "bounds": {
+        "x": 284.0,
+        "y": 181.0,
+        "w": 226.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10504040589855407073",
+      "role": "Group",
+      "label": null,
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1276.0,
+        "h": 773.0
+      },
+      "focusable": true,
+      "focused": true
+    },
+    {
+      "accesskit_id": "10834513746264126060",
+      "role": "Link",
+      "label": "Home",
+      "bounds": {
+        "x": 374.0,
+        "y": 23.0,
+        "w": 38.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11203534269942023306",
+      "role": "Button",
+      "label": "Mode: System",
+      "bounds": {
+        "x": 1150.0,
+        "y": 221.0,
+        "w": 93.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11447690740305500471",
+      "role": "TreeItem",
+      "label": "GitHub",
+      "bounds": {
+        "x": 29.0,
+        "y": 117.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11920678711274535606",
+      "role": "Label",
+      "label": null,
+      "bounds": {
+        "x": 538.0,
+        "y": 334.0,
+        "w": 423.0,
+        "h": 20.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12098733704225133471",
+      "role": "TreeItem",
+      "label": "Appearance",
+      "bounds": {
+        "x": 284.0,
+        "y": 109.0,
+        "w": 226.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12782369444481205663",
+      "role": "Button",
+      "label": "Back",
+      "bounds": {
+        "x": 312.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13460365343519204478",
+      "role": "TreeItem",
+      "label": "Home",
+      "bounds": {
+        "x": 29.0,
+        "y": 89.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13573312146739392893",
+      "role": "TreeItem",
+      "label": "Settings",
+      "bounds": {
+        "x": 29.0,
+        "y": 201.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15886595837164326356",
+      "role": "Button",
+      "label": "Forward",
+      "bounds": {
+        "x": 338.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17542020843172834144",
+      "role": "Button",
+      "label": "Toggle About submenu",
+      "bounds": {
+        "x": 482.0,
+        "y": 185.0,
+        "w": 20.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18367404174452747145",
+      "role": "Button",
+      "label": "Light palette: Default Light",
+      "bounds": {
+        "x": 1117.0,
+        "y": 280.0,
+        "w": 126.0,
+        "h": 32.0
+      },
+      "focusable": true,
       "focused": false
     }
   ]

@@ -12,24 +12,24 @@
       "focused": false
     },
     {
-      "accesskit_id": "474938872123873713",
-      "role": "Group",
-      "label": "Usage view: Budget",
+      "accesskit_id": "1346929287555830644",
+      "role": "Tab",
+      "label": "30d",
       "bounds": {
-        "x": 288.0,
+        "x": 1107.0,
         "y": 65.0,
-        "w": 163.0,
+        "w": 49.0,
         "h": 32.0
       },
       "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "690723900909914457",
+      "accesskit_id": "1766714077197324721",
       "role": "Tab",
-      "label": "7d",
+      "label": "1h",
       "bounds": {
-        "x": 1064.0,
+        "x": 970.0,
         "y": 65.0,
         "w": 41.0,
         "h": 32.0
@@ -38,16 +38,29 @@
       "focused": false
     },
     {
-      "accesskit_id": "1110508690484299670",
-      "role": "Tab",
-      "label": "Current window",
+      "accesskit_id": "1801496562209196579",
+      "role": "Button",
+      "label": "Refresh",
       "bounds": {
-        "x": 844.0,
-        "y": 65.0,
-        "w": 124.0,
-        "h": 32.0
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
       },
       "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1819655318443758449",
+      "role": "Group",
+      "label": "GraphQL points. No response from GitHub in this range yet. as of HH:MM. 0 points recorded in the last 24 hours",
+      "bounds": {
+        "x": 771.0,
+        "y": 157.0,
+        "w": 472.0,
+        "h": 134.0
+      },
+      "focusable": false,
       "focused": false
     },
     {
@@ -64,19 +77,6 @@
       "focused": false
     },
     {
-      "accesskit_id": "2147682377771286429",
-      "role": "Group",
-      "label": "Range: 24h",
-      "bounds": {
-        "x": 840.0,
-        "y": 65.0,
-        "w": 371.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
       "accesskit_id": "2255071138674738432",
       "role": "ListItem",
       "label": "Usage",
@@ -90,7 +90,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "2420045157631446468",
+      "accesskit_id": "3809028410101391667",
       "role": "Tab",
       "label": "Requests",
       "bounds": {
@@ -129,45 +129,6 @@
       "focused": false
     },
     {
-      "accesskit_id": "4785692341396781619",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 288.0,
-        "y": 65.0,
-        "w": 163.0,
-        "h": 32.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6559782065718768944",
-      "role": "Tab",
-      "label": "90d",
-      "bounds": {
-        "x": 1158.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6979566855360263021",
-      "role": "Tab",
-      "label": "24h",
-      "bounds": {
-        "x": 1013.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
       "accesskit_id": "7124659103195741453",
       "role": "Button",
       "label": "Toggle sidebar",
@@ -181,20 +142,46 @@
       "focused": true
     },
     {
-      "accesskit_id": "7469203809224864846",
+      "accesskit_id": "7241300358340616271",
       "role": "TabList",
       "label": null,
       "bounds": {
-        "x": 840.0,
+        "x": 288.0,
         "y": 65.0,
-        "w": 371.0,
+        "w": 163.0,
         "h": 32.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "8708888112081795032",
+      "accesskit_id": "7635772242006179208",
+      "role": "Tab",
+      "label": "7d",
+      "bounds": {
+        "x": 1064.0,
+        "y": 65.0,
+        "w": 41.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8055557031647673285",
+      "role": "Tab",
+      "label": "Current window",
+      "bounds": {
+        "x": 844.0,
+        "y": 65.0,
+        "w": 124.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10097871364551740231",
       "role": "Tab",
       "label": "Budget",
       "bounds": {
@@ -207,27 +194,14 @@
       "focused": false
     },
     {
-      "accesskit_id": "8935545756535747437",
-      "role": "Label",
-      "label": "No GitHub responses yet. Open a GitHub page; spend, history and avoidable cost appear after the first response.",
+      "accesskit_id": "10319697172203310840",
+      "role": "Status",
+      "label": "0 requests · as of MMM D, HH:MM · no history yet",
       "bounds": {
         "x": 288.0,
-        "y": 315.0,
+        "y": 105.0,
         "w": 955.0,
-        "h": 55.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9926918999924343713",
-      "role": "Group",
-      "label": "REST requests. No response from GitHub in this range yet. as of HH:MM. 0 requests recorded in the last 24 hours",
-      "bounds": {
-        "x": 288.0,
-        "y": 157.0,
-        "w": 471.0,
-        "h": 134.0
+        "h": 23.0
       },
       "focusable": false,
       "focused": false
@@ -272,51 +246,51 @@
       "focused": false
     },
     {
+      "accesskit_id": "11853805923112910493",
+      "role": "Label",
+      "label": "No GitHub responses yet. Open a GitHub page; spend, history and avoidable cost appear after the first response.",
+      "bounds": {
+        "x": 288.0,
+        "y": 315.0,
+        "w": 955.0,
+        "h": 55.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11864936100606294189",
+      "role": "Group",
+      "label": "Usage view: Budget",
+      "bounds": {
+        "x": 288.0,
+        "y": 65.0,
+        "w": 163.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12160908141512069661",
+      "role": "Group",
+      "label": "REST requests. No response from GitHub in this range yet. as of HH:MM. 0 requests recorded in the last 24 hours",
+      "bounds": {
+        "x": 288.0,
+        "y": 157.0,
+        "w": 471.0,
+        "h": 134.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
       "accesskit_id": "12782369444481205663",
       "role": "Button",
       "label": "Back",
       "bounds": {
         "x": 312.0,
         "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12848625020169117508",
-      "role": "Tab",
-      "label": "30d",
-      "bounds": {
-        "x": 1107.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13268409809743502721",
-      "role": "Tab",
-      "label": "1h",
-      "bounds": {
-        "x": 970.0,
-        "y": 65.0,
-        "w": 41.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13452571570012892832",
-      "role": "Button",
-      "label": "Refresh",
-      "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
         "w": 24.0,
         "h": 24.0
       },
@@ -337,6 +311,32 @@
       "focused": false
     },
     {
+      "accesskit_id": "13504830406815033695",
+      "role": "Tab",
+      "label": "90d",
+      "bounds": {
+        "x": 1158.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13537679606253706905",
+      "role": "Group",
+      "label": "Range: 24h",
+      "bounds": {
+        "x": 840.0,
+        "y": 65.0,
+        "w": 371.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
       "accesskit_id": "13573312146739392893",
       "role": "TreeItem",
       "label": "Settings",
@@ -347,6 +347,19 @@
         "h": 28.0
       },
       "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13924615196456527772",
+      "role": "Tab",
+      "label": "24h",
+      "bounds": {
+        "x": 1013.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
       "focused": false
     },
     {
@@ -363,27 +376,14 @@
       "focused": false
     },
     {
-      "accesskit_id": "17376444017430441979",
-      "role": "Status",
-      "label": "0 requests · as of MMM D, HH:MM · no history yet",
+      "accesskit_id": "16085546388754848401",
+      "role": "TabList",
+      "label": null,
       "bounds": {
-        "x": 288.0,
-        "y": 105.0,
-        "w": 955.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18032410250565584116",
-      "role": "Group",
-      "label": "GraphQL points. No response from GitHub in this range yet. as of HH:MM. 0 points recorded in the last 24 hours",
-      "bounds": {
-        "x": 771.0,
-        "y": 157.0,
-        "w": 472.0,
-        "h": 134.0
+        "x": 840.0,
+        "y": 65.0,
+        "w": 371.0,
+        "h": 32.0
       },
       "focusable": false,
       "focused": false

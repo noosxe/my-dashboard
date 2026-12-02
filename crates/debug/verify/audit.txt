@@ -85,7 +85,7 @@ assert-baseline usage-budget
 # quota tab it replaced retired with #696). The view-switch segment's
 # id derives like the sidebar's: stable on this fresh-boot route. Over
 # the empty ledger both views show the page-level Empty (0082 D18).
-click 2420045157631446468 --wait-frame
+click 3809028410101391667 --wait-frame
 assert-label "No requests recorded yet"
 audit
 tab-stops
