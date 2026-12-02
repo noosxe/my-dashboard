@@ -288,22 +288,47 @@ impl Module for GithubModule {
 mod sealed_roots_tests {
     use dashboard_core::AppPaths;
 
+    const CHILD_ENV: &str = "DASH_GITHUB_ROOTS_CHILD";
+
+    /// Child half: print the cache root `AppPaths::init()` resolves.
+    #[test]
+    fn child_prints_the_cache_root() {
+        if std::env::var_os(CHILD_ENV).is_some() {
+            println!("CACHE={}", AppPaths::init().cache_dir().display());
+        }
+    }
+
     /// docs/0088 D2: a test that resolves `AppPaths::init()` with no
     /// override gets a per-process root under `test-roots`, never a real
-    /// folder.
+    /// folder. Run in a child process with the variable removed, because
+    /// the gates set it for this one.
     #[test]
     fn init_resolves_under_test_roots_without_an_override() {
-        let paths = AppPaths::init();
-        match std::env::var_os("DASHBOARD_STATE_DIR").filter(|v| !v.is_empty()) {
-            Some(dir) => assert!(paths.cache_dir().starts_with(dir)),
-            None => assert!(
-                paths
-                    .cache_dir()
-                    .components()
-                    .any(|c| c.as_os_str() == "test-roots"),
-                "{}",
-                paths.cache_dir().display()
-            ),
-        }
+        let out = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "sealed_roots_tests::child_prints_the_cache_root",
+                "--nocapture",
+            ])
+            .env(CHILD_ENV, "1")
+            .env_remove("DASHBOARD_STATE_DIR")
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let text = String::from_utf8_lossy(&out.stdout);
+        let cache = text
+            .lines()
+            .find_map(|l| l.strip_prefix("CACHE="))
+            .expect("cache root");
+        assert!(
+            std::path::Path::new(cache)
+                .components()
+                .any(|c| c.as_os_str() == "test-roots"),
+            "{cache}"
+        );
     }
 }

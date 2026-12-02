@@ -86,14 +86,15 @@ pub(super) fn under(root: &Path) -> Roots {
     }
 }
 
-/// The OS roots with the app folder named `app_dir`. The release arm
-/// uses [`APP_DIR_NAME`]; it is also what D3 compares against.
-pub fn os_roots(
+/// The OS roots with the app folder named `app_dir`, or what could not be
+/// resolved. The guard uses this form: a process without OS folders (a
+/// minimal container) simply has no real roots to protect.
+pub fn try_os_roots(
     platform: Platform,
     folders: &OsFolders,
     runtime_var: Option<&Path>,
     app_dir: &str,
-) -> Roots {
+) -> Result<Roots, &'static str> {
     match platform {
         Platform::MacOs => {
             // Native mapping (0004 Q2): Application Support holds both
@@ -101,21 +102,21 @@ pub fn os_roots(
             let app_support = folders
                 .data_local
                 .clone()
-                .expect("failed to resolve ~/Library/Application Support")
+                .ok_or("failed to resolve ~/Library/Application Support")?
                 .join(app_dir);
-            Roots {
+            Ok(Roots {
                 config: app_support.clone(),
                 data: app_support.clone(),
                 state: app_support.clone(),
                 cache: folders
                     .cache
                     .clone()
-                    .expect("failed to resolve ~/Library/Caches")
+                    .ok_or("failed to resolve ~/Library/Caches")?
                     .join(app_dir),
                 // No macOS runtime convention either — state-root fallback
                 // (docs/0010 D2; macOS support is deferred anyway).
                 runtime: app_support.join("runtime"),
-            }
+            })
         }
         Platform::Linux => {
             // `state_dir()` is Linux-only in `dirs`, hence the data-root
@@ -124,7 +125,7 @@ pub fn os_roots(
                 .state
                 .clone()
                 .or_else(|| folders.data_local.clone())
-                .expect("failed to resolve XDG state home")
+                .ok_or("failed to resolve XDG state home")?
                 .join(app_dir);
             // Volatile per-user slot (docs/0010 D2): XDG runtime dir when
             // the session provides one (SSH sessions sometimes don't),
@@ -132,27 +133,38 @@ pub fn os_roots(
             let runtime = runtime_var
                 .map(|v| v.join(app_dir))
                 .unwrap_or_else(|| state.join("runtime"));
-            Roots {
+            Ok(Roots {
                 config: folders
                     .config
                     .clone()
-                    .expect("failed to resolve XDG config home")
+                    .ok_or("failed to resolve XDG config home")?
                     .join(app_dir),
                 data: folders
                     .data_local
                     .clone()
-                    .expect("failed to resolve XDG data home")
+                    .ok_or("failed to resolve XDG data home")?
                     .join(app_dir),
                 state,
                 cache: folders
                     .cache
                     .clone()
-                    .expect("failed to resolve XDG cache home")
+                    .ok_or("failed to resolve XDG cache home")?
                     .join(app_dir),
                 runtime,
-            }
+            })
         }
     }
+}
+
+/// [`try_os_roots`] for the release arm, which panics when the OS cannot
+/// answer where the user's home is (as it always did).
+pub fn os_roots(
+    platform: Platform,
+    folders: &OsFolders,
+    runtime_var: Option<&Path>,
+    app_dir: &str,
+) -> Roots {
+    try_os_roots(platform, folders, runtime_var, app_dir).unwrap_or_else(|why| panic!("{why}"))
 }
 
 /// Resolve the roots for `inputs`.

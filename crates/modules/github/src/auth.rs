@@ -461,6 +461,7 @@ impl TokenStore for MockTokenStore {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::http::mock::MockHttp;
 
     /// docs/0088 D4: a sealed build never reaches the OS keychain; the
     /// panic fires before any keyring call.
@@ -469,7 +470,6 @@ mod tests {
     fn the_keychain_store_panics_in_a_sealed_build() {
         let _ = KeyringTokenStore.load();
     }
-    use crate::http::mock::MockHttp;
 
     fn result(status: u16, body: &str) -> Result<HttpResult, HttpError> {
         Ok(HttpResult {
