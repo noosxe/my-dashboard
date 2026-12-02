@@ -1439,6 +1439,7 @@ dependencies = [
  "dashboard-debug",
  "dashboard-module-favicon",
  "dashboard-module-github",
+ "futures",
  "gpui-component",
  "gpui-fast",
  "gpui-fast-platform",

@@ -12,6 +12,7 @@ use dashboard_module_favicon::FaviconModule;
 use dashboard_module_github::GithubModule;
 mod debug_marker;
 mod menu;
+mod refusing_http;
 // Identity & geometry — decisions from docs/0002 §2; single place to tune.
 const APP_ID: &str = "com.noosxe.my-dashboard";
 const WINDOW_TITLE: &str = "Dashboard";
@@ -98,14 +99,9 @@ fn main() {
         .with_quit_mode(QuitMode::LastWindowClosed)
         // Avatar rows fetch remote images through gpui's asset loader
         // (docs/0005 §6.3, doc 0012 D1); without a client gpui falls back
-        // to NullHttpClient and logs an error per image.
-        .with_http_client(std::sync::Arc::new(
-            reqwest_client::ReqwestClient::user_agent(concat!(
-                "my-dashboard/",
-                env!("CARGO_PKG_VERSION"),
-            ))
-            .expect("user agent is valid"),
-        ))
+        // to NullHttpClient and logs an error per image. A sealed (debug)
+        // build gets a client that refuses every request (docs/0088 D5).
+        .with_http_client(refusing_http::client())
         .run(move |cx| {
             // MUST be called before using any gpui-component features.
 
