@@ -26,11 +26,18 @@ pub trait UrlOpener: Send + Sync {
     fn open(&self, url: &str, cx: &mut App);
 }
 
-/// The release opener: the host's browser through gpui.
-pub struct HostOpener;
+/// The release opener: the host's browser through gpui. Private, so
+/// nothing outside this module can install it, and it refuses to run when
+/// built for a sealed identity: a debug build can never reach the host
+/// browser through it (docs/0088 D7).
+struct HostOpener(Identity);
 
 impl UrlOpener for HostOpener {
     fn open(&self, url: &str, cx: &mut App) {
+        assert!(
+            self.0 == Identity::Release,
+            "a sealed (debug) build never opens the host browser (docs/0088 D7)"
+        );
         cx.open_url(url);
     }
 }
@@ -71,7 +78,7 @@ impl Global for Installed {}
 fn installed_for(identity: Identity) -> Installed {
     match identity {
         Identity::Release => Installed {
-            opener: Arc::new(HostOpener),
+            opener: Arc::new(HostOpener(Identity::Release)),
             recorder: None,
         },
         Identity::Debug => recording(),
@@ -92,8 +99,10 @@ pub fn install(cx: &mut App) {
     cx.set_global(installed_for(identity::current()));
 }
 
-/// Install a specific opener (a test's own fake, say). It records
-/// nothing itself, so [`recorder`] answers `None`.
+/// Install a specific opener (a test's own fake, say). The host opener
+/// cannot be built outside this module, so a sealed build has no way to
+/// route to the browser. It records nothing itself, so [`recorder`]
+/// answers `None`.
 pub fn install_with(cx: &mut App, opener: Arc<dyn UrlOpener>) {
     cx.set_global(Installed {
         opener,
@@ -185,10 +194,36 @@ mod tests {
         // The release arm, run against gpui's test platform, which records
         // instead of opening anything.
         cx.update(|cx| {
-            install_with(cx, Arc::new(HostOpener));
+            install_with(cx, Arc::new(HostOpener(Identity::Release)));
             open_url(cx, "https://example.com/e");
         });
         assert_eq!(cx.opened_url().as_deref(), Some("https://example.com/e"));
+    }
+
+    #[gpui::test]
+    fn the_host_opener_refuses_a_sealed_identity(cx: &mut gpui::TestAppContext) {
+        let refused = cx.update(|cx| {
+            let opener = HostOpener(Identity::Debug);
+            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                opener.open("https://example.com/f", cx)
+            }))
+            .is_err()
+        });
+        assert!(refused);
+        assert_eq!(cx.opened_url(), None, "the platform was never asked");
+    }
+
+    #[gpui::test]
+    fn what_this_build_installs_never_reaches_the_platform(cx: &mut gpui::TestAppContext) {
+        cx.update(|cx| {
+            install(cx);
+            open_url(cx, "https://example.com/g");
+            assert!(
+                recorder(cx).is_some(),
+                "a debug build installs the recorder"
+            );
+        });
+        assert_eq!(cx.opened_url(), None);
     }
 
     #[test]
