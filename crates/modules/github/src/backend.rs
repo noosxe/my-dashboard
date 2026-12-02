@@ -1,11 +1,12 @@
 //! Which GitHub backend a process runs (docs/0088 D1, D5, D6).
 //!
 //! A release build is the real app: keychain token store, `UreqClient`.
-//! A sealed (debug) build never builds either. It serves a fixture
-//! directory when `DASHBOARD_GITHUB_FIXTURE` names one, and is signed out
-//! otherwise (an empty in-memory token store and a transport that refuses
-//! everything). The value `signed-out` asks for that mode explicitly, for
-//! the signed-out and connect surfaces.
+//! A sealed (debug) build never builds either. It serves the fixture
+//! directory `DASHBOARD_GITHUB_FIXTURE` names, or, with the variable unset
+//! or empty, the committed fixtures of the checkout it was built from
+//! (D6). The value `signed-out` asks for an empty in-memory token store
+//! and a transport that refuses everything, for the signed-out and connect
+//! surfaces.
 
 use std::ffi::OsString;
 use std::path::PathBuf;
@@ -40,9 +41,27 @@ pub(crate) fn select(identity: Identity, value: Option<OsString>) -> Backend {
     match value.filter(|v| !v.is_empty()) {
         Some(v) if v == SIGNED_OUT => Backend::SignedOut,
         Some(dir) => Backend::Fixture(PathBuf::from(dir)),
-        // Until fixtures become the default (docs/0088 step 4).
-        None => Backend::SignedOut,
+        None => Backend::Fixture(default_fixture_dir()),
     }
+}
+
+/// The committed fixtures of the checkout this binary was built from
+/// (`crates/debug/verify/fixtures/github`). A compile-time path that exists
+/// only in debug builds: a release build never selects it, and embeds no
+/// build path. A directory that is missing answers every request 404.
+#[cfg(debug_assertions)]
+fn default_fixture_dir() -> PathBuf {
+    // `crates/modules/github` -> `crates`.
+    let crates = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .nth(2)
+        .expect("the github crate sits two levels under crates/");
+    crates.join("debug/verify/fixtures/github")
+}
+
+#[cfg(not(debug_assertions))]
+fn default_fixture_dir() -> PathBuf {
+    unreachable!("a release build is always the real backend")
 }
 
 /// The backend of this process.
@@ -124,10 +143,28 @@ mod tests {
     }
 
     #[test]
-    fn sealed_without_a_directory_or_with_signed_out_is_signed_out() {
-        for v in [None, Some(""), Some("signed-out")] {
-            assert_eq!(pick(Identity::Debug, v), Backend::SignedOut);
+    fn sealed_without_a_directory_serves_the_committed_fixtures() {
+        for v in [None, Some("")] {
+            let Backend::Fixture(dir) = pick(Identity::Debug, v) else {
+                panic!("no variable must mean fixtures");
+            };
+            assert!(
+                dir.ends_with("crates/debug/verify/fixtures/github"),
+                "{dir:?}"
+            );
+            assert!(
+                dir.join("graphql").is_dir(),
+                "{dir:?} is not the fixture tree"
+            );
         }
+    }
+
+    #[test]
+    fn signed_out_is_explicit() {
+        assert_eq!(
+            pick(Identity::Debug, Some("signed-out")),
+            Backend::SignedOut
+        );
     }
 
     #[test]
