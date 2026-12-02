@@ -185,7 +185,11 @@ case, not an edge.
 > the D3 root check. `session start --binary` reads the file first and
 > refuses one without the debug-build marker (a release binary, a build
 > with debug assertions off, the Nix wrapper script): nothing is spawned.
-> A release `dashboard-debug` exits with a message.
+> A release `dashboard-debug` exits with a message. Docs/0088 D3 also
+> checks the session directory (`$XDG_RUNTIME_DIR/dashboard-debug`), the
+> `state_dir` a session record names and the socket and token a verb
+> connects to: any of them inside the real app's folders panics. Links the
+> app would open in the host browser are recorded, not opened (D7).
 
 No private DBus session (§3: the keychain needs the host Secret
 Service). The one host-visible side effect of the bridge —

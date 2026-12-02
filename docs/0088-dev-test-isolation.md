@@ -422,7 +422,8 @@ it.
 `CARGO_PROFILE_DEV_OPT_LEVEL=3`, which keeps `debug_assertions` on.
 
 **The bridge finds its own app on the accessibility bus by process id**,
-not by executable name alone.
+not by executable name alone: it asks the bus daemon for each embedded
+application's pid and takes the one equal to its own.
 
 ### D9 — Lints keep new code inside the guards
 
@@ -547,7 +548,12 @@ amended docs for the part it ships.
    client, fixtures by default, the receipts and docs/0071 recipes.
    *Shipped.*
 5. **Outward effects and tooling** (D7, D3's external inputs, the
-   process-id match).
+   process-id match). *Shipped.* `dashboard_core::url_opener` holds the
+   `UrlOpener` global and every link goes through it. The recorder logs
+   `url_opener: recorded, not opened: <url>`; it is not exposed through
+   the bridge, receipts read the log. `paths::External` runs the D3 check
+   on each external input. The favicon export reports a failed run instead
+   of panicking, because its directory is typed in the UI.
 6. **Lints, rules and cleanup** (D9): `clippy.toml`, the scan test,
    `AGENTS.md` (replacing the interim rule), the README development
    section, and any "not yet implemented" pointer still left.
