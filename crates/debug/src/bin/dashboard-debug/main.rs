@@ -529,6 +529,16 @@ pub(crate) fn run_command(conn: &mut Conn, command: &Command) -> i32 {
             }
             Err(code) => code,
         },
+        Command::AssertNoLog { level, needle } => match assert_no_log(conn, level, needle) {
+            Ok(line) => {
+                println!("{line}");
+                0
+            }
+            Err(msg) => {
+                eprintln!("{msg}");
+                1
+            }
+        },
         Command::AssertRequest { op, pairs } => match assert_request(conn, op, pairs) {
             Ok(line) => {
                 println!("{line}");
@@ -1044,6 +1054,49 @@ fn logs(conn: &mut Conn, follow: bool) -> i32 {
         }
         std::thread::sleep(std::time::Duration::from_millis(500));
     }
+}
+
+/// Every line the ring still holds, oldest first, and whether the ring
+/// has already dropped older ones (the first cursor is above 1).
+fn fetch_logs(conn: &mut Conn) -> Result<(Vec<Value>, bool), i32> {
+    let mut since = 0u64;
+    let mut all: Vec<Value> = Vec::new();
+    loop {
+        let response = conn.call("app.logs", json!({"since": since}))?;
+        let Some(result) = response.get("result") else {
+            return Err(report(&response));
+        };
+        let batch = result["lines"].as_array().cloned().unwrap_or_default();
+        if batch.is_empty() {
+            break;
+        }
+        since = result["next_cursor"].as_u64().unwrap_or(since);
+        all.extend(batch);
+    }
+    let wrapped = all.first().is_some_and(|l| l["cursor"].as_u64() > Some(1));
+    Ok((all, wrapped))
+}
+
+/// `assert-no-log`: fails naming the first matching line. A ring that has
+/// dropped its oldest lines cannot prove absence, so that fails too.
+pub(crate) fn assert_no_log(conn: &mut Conn, level: &str, needle: &str) -> Result<String, String> {
+    let (lines, wrapped) =
+        fetch_logs(conn).map_err(|code| format!("app.logs failed (exit {code})"))?;
+    if let Some(line) = dashboard_debug::logs::find_logged(&lines, level, needle) {
+        return Err(format!(
+            "a {level} line matching {needle:?} was logged: {} {}",
+            line["target"], line["message"]
+        ));
+    }
+    if wrapped {
+        return Err(format!(
+            "the log ring dropped its oldest lines, so no {level} line matching {needle:?} cannot be proven; run the check earlier in the receipt"
+        ));
+    }
+    Ok(format!(
+        " no {level} line matching {needle:?} in {} log lines",
+        lines.len()
+    ))
 }
 
 /// `app.writes` from cursor 0: every recorded fixture write.

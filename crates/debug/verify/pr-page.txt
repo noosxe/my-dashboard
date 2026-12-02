@@ -437,3 +437,7 @@ assert-no-label "Merge pull request"
 assert-baseline github-pr-queued
 click 12782369444481205663 --wait-frame
 wait-label "PR #121: Docs: tidy the queue page"
+
+# No image request reached a real host (docs/0088 D5): the refusing client
+# logs those as errors.
+assert-no-log error "http: refused"

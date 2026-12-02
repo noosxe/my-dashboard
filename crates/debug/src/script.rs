@@ -86,6 +86,9 @@ pub enum StepOp {
         op: String,
         pairs: Vec<(String, String)>,
     },
+    /// `assert-no-log <level> [substring]` — nothing logged at that level
+    /// contains the text (docs/0010 D8).
+    AssertNoLog { level: String, needle: String },
     /// `assert-focus <accesskit_id>` — the focused node is this one.
     AssertFocus(String),
     /// `assert-diff-label <a> <b> <substr>` — a *changed* line of the
@@ -349,6 +352,10 @@ fn parse_line(text: &str, line_no: usize) -> Result<StepOp, String> {
                 .map_err(|m| err(&m.replace("assert-write", "assert-request")))?;
             Ok(StepOp::AssertRequest { op, pairs })
         }
+        "assert-no-log" => {
+            let (level, needle) = crate::cli::parse_assert_no_log(rest).map_err(|m| err(&m))?;
+            Ok(StepOp::AssertNoLog { level, needle })
+        }
         "assert-focus" => {
             let [node] = rest else {
                 return Err(err("assert-focus needs exactly one <accesskit_id>"));
@@ -575,6 +582,23 @@ mod tests {
             StepOp::Sleep(31)
         );
         for bad in ["sleep", "sleep 0", "sleep 121", "sleep 1.5", "sleep 1 2"] {
+            assert!(parse_script(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn assert_no_log_takes_a_level_and_optional_text() {
+        assert_eq!(
+            parse_script("assert-no-log error \"http: refused\"")
+                .unwrap()
+                .steps[0]
+                .op,
+            StepOp::AssertNoLog {
+                level: "error".into(),
+                needle: "http: refused".into()
+            }
+        );
+        for bad in ["assert-no-log", "assert-no-log loud"] {
             assert!(parse_script(bad).is_err(), "{bad}");
         }
     }

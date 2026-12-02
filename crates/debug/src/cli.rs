@@ -146,6 +146,9 @@ pub enum Command {
         op: String,
         pairs: Vec<(String, String)>,
     },
+    /// `assert-no-log <level> [substring]` — no log line at that level
+    /// contains the text; exit 1 naming the first that does.
+    AssertNoLog { level: String, needle: String },
     /// `shell`
     Shell,
     /// `session start|status|stop|env` — the lifecycle verbs (docs/0055
@@ -237,6 +240,7 @@ pub const USAGE: &str = "usage: dashboard-debug [--session <name>] <verb> [args]
                                    one REST GET through the fixture transport
   requests                         fixture reads answered so far, one JSON line each
   assert-request <op> [key=value…] a recorded read matches op + vars, e.g. status=304
+  assert-no-log <level> [text]     no log line at <level> (error|warn|info|debug|trace) contains <text>
   shell                            REPL over these verbs
 
   session start [--name n] [--binary path] [--size WxH] [--timeout s]
@@ -479,6 +483,10 @@ pub fn parse_args(args: &[String]) -> Result<Command, String> {
                 .map_err(|m| m.replace("assert-write", "assert-request"))?;
             Ok(Command::AssertRequest { op, pairs })
         }
+        "assert-no-log" => {
+            let (level, needle) = parse_assert_no_log(rest)?;
+            Ok(Command::AssertNoLog { level, needle })
+        }
         "session" => parse_session(rest),
         "shell" if rest.is_empty() => Ok(Command::Shell),
         _ => Err(USAGE.to_string()),
@@ -494,6 +502,23 @@ pub fn parse_assert_write(rest: &[String]) -> Result<(String, Vec<(String, Strin
         .map(|p| crate::writes::parse_pair(p))
         .collect::<Result<Vec<_>, _>>()?;
     Ok((op.clone(), pairs))
+}
+
+/// `assert-no-log <level> [substring]`: the level (one of the five log
+/// levels, any case, kept lowercase) and the text to look for.
+pub fn parse_assert_no_log(rest: &[String]) -> Result<(String, String), String> {
+    let (level, needle) = match rest {
+        [level] => (level, ""),
+        [level, needle] => (level, needle.as_str()),
+        _ => return Err("assert-no-log needs <level> [substring]".into()),
+    };
+    let level = level.to_ascii_lowercase();
+    if !["error", "warn", "info", "debug", "trace"].contains(&level.as_str()) {
+        return Err(format!(
+            "assert-no-log: {level:?} is not a log level (error|warn|info|debug|trace)"
+        ));
+    }
+    Ok((level, needle.to_string()))
 }
 
 /// `critique --panel` arguments (#539 §2): exactly one frame source — a
@@ -1307,6 +1332,32 @@ mod tests {
             parse_args(&args(&["session", "env", "qa"])).unwrap(),
             Command::Session(SessionCmd::Env { name: "qa".into() })
         );
+    }
+
+    #[test]
+    fn assert_no_log_parses_a_level_and_optional_text() {
+        assert_eq!(
+            parse_args(&args(&["assert-no-log", "ERROR", "http: refused"])).unwrap(),
+            Command::AssertNoLog {
+                level: "error".into(),
+                needle: "http: refused".into()
+            }
+        );
+        assert_eq!(
+            parse_args(&args(&["assert-no-log", "warn"])).unwrap(),
+            Command::AssertNoLog {
+                level: "warn".into(),
+                needle: String::new()
+            }
+        );
+        for bad in [
+            &["assert-no-log"][..],
+            &["assert-no-log", "loud"],
+            &["assert-no-log", "error", "a", "b"],
+        ] {
+            let err = parse_args(&args(bad)).unwrap_err();
+            assert!(err.contains("assert-no-log"), "{err}");
+        }
     }
 
     #[test]

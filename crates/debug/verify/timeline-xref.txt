@@ -150,3 +150,7 @@ click-label "Open issues" --role Tab
 click-label "Issue #202: Mentioned from everywhere — fixture-user/beacon · reviewer-a"
 wait-label "+30 more on github.com"
 assert-label "octo-dev mentioned this issue in Mention 99 #399, open issue. Opens the issue."
+
+# No image request reached a real host (docs/0088 D5): the refusing client
+# logs those as errors.
+assert-no-log error "http: refused"

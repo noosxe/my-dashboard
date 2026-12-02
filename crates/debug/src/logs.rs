@@ -90,6 +90,22 @@ impl RingLog {
     }
 }
 
+/// The first of `lines` (the `app.logs` wire objects) logged at `level`
+/// (any case) whose message contains `needle`; an empty needle matches
+/// every line of that level. Backs `assert-no-log` (docs/0010 D8).
+pub fn find_logged<'a>(
+    lines: &'a [serde_json::Value],
+    level: &str,
+    needle: &str,
+) -> Option<&'a serde_json::Value> {
+    lines.iter().find(|line| {
+        line["level"]
+            .as_str()
+            .is_some_and(|l| l.eq_ignore_ascii_case(level))
+            && line["message"].as_str().is_some_and(|m| m.contains(needle))
+    })
+}
+
 /// `LogWriter` adapter — interior mutability via the shared `Arc`, so the
 /// `Box<dyn LogWriter>` handed to flexi_logger and the reader half see
 /// the same state.
@@ -133,6 +149,21 @@ mod tests {
             .args(arguments)
             .build();
         writer.write(&mut now, &record).unwrap();
+    }
+
+    #[test]
+    fn find_logged_matches_level_and_text() {
+        let lines = vec![
+            serde_json::json!({"cursor": 1, "level": "DEBUG", "message": "http: refused request to a.invalid"}),
+            serde_json::json!({"cursor": 2, "level": "ERROR", "message": "http: refused request to example.com"}),
+        ];
+        assert_eq!(
+            find_logged(&lines, "error", "http: refused").map(|l| l["cursor"].clone()),
+            Some(serde_json::json!(2))
+        );
+        assert!(find_logged(&lines, "ERROR", "a.invalid").is_none());
+        assert!(find_logged(&lines, "warn", "").is_none());
+        assert!(find_logged(&lines, "debug", "").is_some());
     }
 
     #[test]

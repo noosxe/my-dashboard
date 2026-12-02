@@ -139,3 +139,7 @@ assert-no-label "Commits on main"
 assert-label "github: ref selector in the commits header (#800) — fixture-user, committed 20m, CI: pending, b5c0ffe"
 assert-label "Beginning of history · 6 commits"
 audit
+
+# No image request reached a real host (docs/0088 D5): the refusing client
+# logs those as errors.
+assert-no-log error "http: refused"
