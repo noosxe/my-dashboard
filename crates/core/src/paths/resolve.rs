@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use crate::identity::Identity;
 
 pub(super) const APP_DIR_NAME: &str = "my-dashboard";
+pub(super) const DEV_APP_DIR_NAME: &str = "my-dashboard-dev";
 
 /// The platform conventions in force (0004 Q2).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -66,6 +67,8 @@ pub struct Inputs<'a> {
     pub runtime_var: Option<PathBuf>,
     /// `DASHBOARD_STATE_DIR`, when set and non-empty.
     pub override_dir: Option<PathBuf>,
+    /// `AppPaths::use_dev_profile()` was called (sealed builds only).
+    pub dev_profile: bool,
     /// The per-process test root a sealed process uses when it has no
     /// override. Only the sealed arm reads it, and only a sealed process
     /// creates one.
@@ -155,7 +158,9 @@ pub fn os_roots(
 /// Resolve the roots for `inputs`.
 ///
 /// The override wins in either identity. Without one, a release build
-/// uses the OS folders and a sealed build its own root (docs/0088 D2).
+/// uses the OS folders (and ignores the dev profile). A sealed build
+/// uses the `my-dashboard-dev` OS folders under the dev profile and its
+/// own test root otherwise (docs/0088 D2).
 pub fn resolve(inputs: &Inputs<'_>) -> Roots {
     if let Some(root) = &inputs.override_dir {
         return under(root);
@@ -166,6 +171,12 @@ pub fn resolve(inputs: &Inputs<'_>) -> Roots {
             inputs.folders,
             inputs.runtime_var.as_deref(),
             APP_DIR_NAME,
+        ),
+        Identity::Debug if inputs.dev_profile => os_roots(
+            inputs.platform,
+            inputs.folders,
+            inputs.runtime_var.as_deref(),
+            DEV_APP_DIR_NAME,
         ),
         Identity::Debug => under(
             inputs
@@ -211,6 +222,7 @@ mod tests {
             folders,
             runtime_var: runtime.map(PathBuf::from),
             override_dir: over.map(PathBuf::from),
+            dev_profile: false,
             sealed_root: Some("/sealed".into()),
         }
     }
@@ -276,6 +288,36 @@ mod tests {
             None,
         ));
         assert_eq!(r, under(Path::new("/sealed")));
+    }
+
+    #[test]
+    fn dev_profile_names_all_five_roots_my_dashboard_dev() {
+        let f = linux_folders();
+        let mut i = inputs(
+            Identity::Debug,
+            Platform::Linux,
+            &f,
+            Some("/run/user/1"),
+            None,
+        );
+        i.dev_profile = true;
+        let r = resolve(&i);
+        assert_eq!(r.config, Path::new("/h/.config/my-dashboard-dev"));
+        assert_eq!(r.data, Path::new("/h/.local/share/my-dashboard-dev"));
+        assert_eq!(r.state, Path::new("/h/.local/state/my-dashboard-dev"));
+        assert_eq!(r.cache, Path::new("/h/.cache/my-dashboard-dev"));
+        assert_eq!(r.runtime, Path::new("/run/user/1/my-dashboard-dev"));
+        i.runtime_var = None;
+        assert_eq!(
+            resolve(&i).runtime,
+            Path::new("/h/.local/state/my-dashboard-dev/runtime")
+        );
+        // The override still beats the profile, and release ignores it.
+        i.override_dir = Some("/o".into());
+        assert_eq!(resolve(&i), under(Path::new("/o")));
+        i.override_dir = None;
+        i.identity = Identity::Release;
+        assert_eq!(resolve(&i).config, Path::new("/h/.config/my-dashboard"));
     }
 
     #[test]

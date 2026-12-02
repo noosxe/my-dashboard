@@ -79,6 +79,7 @@ impl gpui::AssetSource for AppAssets {
 }
 
 fn main() {
+    AppPaths::use_dev_profile();
     gpui_platform::application()
         .with_assets(AppAssets)
         // Close = quit on every platform (docs/0002 D4): gpui's default
