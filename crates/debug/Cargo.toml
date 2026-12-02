@@ -30,6 +30,9 @@ flexi_logger.workspace = true
 # (docs/0055 D5) — the CLI half only; the app never links this.
 libc = "0.2"
 
+# Fast substring search for the debug-marker scan of `session start` (docs/0088 D8).
+memchr = "2"
+
 # AT-SPI client for tree.dump enrichment + node click/focus (D4/D7).
 # Proxies only — the bus connection is plain zbus, mirroring how
 # accesskit_unix connects. Versions unify with the lockfile via the

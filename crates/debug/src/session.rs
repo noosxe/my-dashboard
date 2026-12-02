@@ -195,6 +195,7 @@ fn debug_marker() -> Vec<u8> {
 /// chunks: a debug app binary is hundreds of megabytes.
 pub fn reader_has_debug_marker(mut reader: impl std::io::Read) -> std::io::Result<bool> {
     let needle = debug_marker();
+    let finder = memchr::memmem::Finder::new(&needle);
     let keep = needle.len() - 1;
     let mut buf = vec![0u8; 1 << 20];
     let mut filled = 0;
@@ -204,7 +205,7 @@ pub fn reader_has_debug_marker(mut reader: impl std::io::Read) -> std::io::Resul
             return Ok(false);
         }
         let end = filled + n;
-        if buf[..end].windows(needle.len()).any(|w| w == needle) {
+        if finder.find(&buf[..end]).is_some() {
             return Ok(true);
         }
         // Keep the tail so a marker split across two reads is found.
