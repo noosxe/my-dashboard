@@ -23,6 +23,9 @@ refused bash -c "cargo run -r"
 refused cargo build --profile release
 refused cargo build --profile=release
 refused cargo build --profile custom
+refused bash -c 'cargo build --profile "release"'
+refused bash -c "cargo build --profile 'custom'"
+refused bash -c "cargo build --profile='custom'"
 refused cargo build --config profile.dev.debug-assertions=false
 refused cargo build --config=profile.dev.debug-assertions=false
 refused env RUSTFLAGS="-C debug-assertions=off" cargo build
@@ -33,6 +36,9 @@ allowed cargo fmt --all --check
 allowed cargo clippy --workspace --all-targets -- -D warnings
 allowed cargo test --workspace
 allowed cargo build --profile dev
+allowed bash -c 'cargo build --profile "dev"'
+allowed cargo test -p dashboard-debug debug_assertions_off_exits_with_a_message
+allowed grep debug_assertions crates
 allowed cargo build --profile=test
 allowed cargo check --workspace
 allowed bash

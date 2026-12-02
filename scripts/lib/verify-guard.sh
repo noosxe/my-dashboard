@@ -14,7 +14,7 @@ verify_refusal() {
     return 0
   fi
   case "$joined" in
-    *debug-assertions* | *DEBUG_ASSERTIONS* | *debug_assertions*)
+    *debug-assertions* | *DEBUG_ASSERTIONS*)
       echo "debug assertions must stay on: a build without them is a release build"
       return 0
       ;;
@@ -24,7 +24,7 @@ verify_refusal() {
     return 0
   fi
   local profile
-  profile=$(printf '%s' "$joined" | grep -Eo -- '--profile[ =]+[^ ;&|)"'"'"']+' | head -n1 | sed -E 's/--profile[ =]+//' || true)
+  profile=$(printf '%s' "$joined" | grep -Eo -- '--profile[ =]+["'"'"']?[^ ;&|)"'"'"']+' | head -n1 | sed -E 's/--profile[ =]+["'"'"']?//' || true)
   if [ -n "$profile" ] && [ "$profile" != dev ] && [ "$profile" != test ]; then
     echo "--profile $profile is not dev or test"
     return 0
