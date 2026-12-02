@@ -178,9 +178,10 @@ case, not an edge.
 ### D3 — Host session bus stays; the a11y flag is record-and-restore
 
 > **Amended by docs/0088** D4 and D8: sessions (debug builds) no longer
-> reach the keychain or real GitHub: without a fixture directory the app
-> is signed out, and the keyring and the real HTTP client panic if
-> built. A session also sets `DASHBOARD_STATE_DIR`, which stays subject to
+> reach the keychain or real GitHub: the app serves the
+> committed GitHub fixtures unless `DASHBOARD_GITHUB_FIXTURE=signed-out`
+> asks for the signed-out mode (D6), and the keyring and the real HTTP
+> client panic if built. A session also sets `DASHBOARD_STATE_DIR`, which stays subject to
 > the D3 root check. `session start --binary` reads the file first and
 > refuses one without the debug-build marker (a release binary, a build
 > with debug assertions off, the Nix wrapper script): nothing is spawned.

@@ -1,9 +1,11 @@
-//! Verification fixtures (docs/0081 §12, docs/0071): in debug builds,
-//! `DASHBOARD_GITHUB_FIXTURE=<dir>` swaps the module's transport and
-//! token store for an offline GitHub that answers from committed JSON,
-//! so the containerized env (no network credentials, no keyring) can
-//! drive and capture signed-in surfaces. Release builds never read the
-//! variable.
+//! Verification fixtures (docs/0081 §12, docs/0071, docs/0088 D6): in
+//! debug builds the module's transport and token store are an offline
+//! GitHub that answers from committed JSON, so the containerized env (no
+//! network credentials, no keyring) can drive and capture signed-in
+//! surfaces. With `DASHBOARD_GITHUB_FIXTURE` unset or empty it serves the
+//! committed tree of the checkout; `DASHBOARD_GITHUB_FIXTURE=<dir>` serves
+//! another directory, and `signed-out` replaces all of this with a
+//! refusing transport. Release builds never read the variable.
 //!
 //! Layout under `<dir>`:
 //! - `graphql/<Operation>.json` — the body for `query <Operation>`. A
