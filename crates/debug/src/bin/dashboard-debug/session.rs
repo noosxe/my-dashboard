@@ -14,8 +14,8 @@ use std::time::{Duration, Instant};
 
 use dashboard_debug::cli::SessionCmd;
 use dashboard_debug::session::{
-    SessionDirs, SessionRecord, find_in_path, read_record, sessions_root, sway_config, valid_name,
-    write_record,
+    SessionDirs, SessionRecord, find_in_path, read_record_here, sessions_root, sway_config,
+    valid_name, write_record,
 };
 use serde_json::json;
 
@@ -60,7 +60,7 @@ pub fn bind(name: &str) -> Result<(), i32> {
         return Err(2);
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    let record = match read_record(&dirs.session_json()) {
+    let record = match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => record,
         Ok(None) => {
             eprintln!(
@@ -117,7 +117,10 @@ impl StartGuard {
     fn fail(mut self, step: &str) -> i32 {
         eprintln!("start failed at: {step}");
         run_stop(
-            &mut LiveActor { report: false },
+            &mut LiveActor {
+                report: false,
+                session_dir: self.dirs.dir.clone(),
+            },
             &mut self.record,
             &stop_steps(true),
         );
@@ -348,7 +351,7 @@ fn status(name: Option<&str>) -> i32 {
                 return 2;
             }
             let dirs = SessionDirs::at(&root, name);
-            match read_record(&dirs.session_json()) {
+            match read_record_here(&dirs.session_json()) {
                 Ok(Some(record)) => {
                     println!(
                         "{}",
@@ -392,7 +395,7 @@ fn status(name: Option<&str>) -> i32 {
                         continue;
                     }
                     let dirs = SessionDirs::at(&root, &dir_name);
-                    match read_record(&dirs.session_json()) {
+                    match read_record_here(&dirs.session_json()) {
                         Ok(Some(record)) => {
                             listed += 1;
                             println!(
@@ -428,7 +431,7 @@ fn stop(name: &str, keep: bool) -> i32 {
         return 2;
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    let mut record = match read_record(&dirs.session_json()) {
+    let mut record = match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => record,
         Ok(None) => {
             eprintln!(
@@ -443,7 +446,10 @@ fn stop(name: &str, keep: bool) -> i32 {
         }
     };
     run_stop(
-        &mut LiveActor { report: true },
+        &mut LiveActor {
+            report: true,
+            session_dir: dirs.dir.clone(),
+        },
         &mut record,
         &stop_steps(keep),
     );
@@ -519,6 +525,8 @@ fn run_stop<A: StopActor>(actor: &mut A, record: &mut SessionRecord, steps: &[St
 /// The D5/D3/D11 teardown as an actor: only PIDs whose `/proc` cmdline
 /// still matches what we spawned are signalled.
 struct LiveActor {
+    /// The session directory `purge` may remove, and nothing else.
+    session_dir: PathBuf,
     report: bool,
 }
 
@@ -557,10 +565,16 @@ impl StopActor for LiveActor {
     }
 
     fn purge(&mut self, record: &SessionRecord) {
-        let dir = Path::new(&record.state_dir)
-            .parent()
-            .map(Path::to_path_buf)
-            .unwrap_or_else(|| PathBuf::from(&record.state_dir));
+        let Some(dir) =
+            dashboard_debug::session::purge_target(&self.session_dir, &record.state_dir)
+        else {
+            eprintln!(
+                "warning: not removing anything: the record's state_dir {} is not directly in {}",
+                record.state_dir,
+                self.session_dir.display()
+            );
+            return;
+        };
         if let Err(err) = std::fs::remove_dir_all(&dir) {
             eprintln!("warning: could not remove {}: {err}", dir.display());
         }
@@ -613,7 +627,7 @@ fn env(name: &str) -> i32 {
         return 2;
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    match read_record(&dirs.session_json()) {
+    match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => {
             let display = record.wayland_display.as_deref().unwrap_or("-");
             println!(
