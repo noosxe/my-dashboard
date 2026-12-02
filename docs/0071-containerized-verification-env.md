@@ -195,6 +195,15 @@ dominated by software rasterization. To compare builds on hardware, run
   (tagged `my-dashboard-verify-gpu`). The default stage and the default
   invocation are unchanged.
 
+**Which build.** Measurements use the dev profile with
+`CARGO_PROFILE_DEV_OPT_LEVEL=3` (`scripts/verify.sh sh -c 'export
+CARGO_PROFILE_DEV_OPT_LEVEL=3; cargo build -p dashboard-app …'`), never
+`--release`: a release build is the real app, and `verify.sh` refuses it
+(docs/0088 D8). The optimization level leaves `debug_assertions` on, so the
+build keeps the debug marker, the fixtures (the committed tree is the
+default) and the refusing HTTP client. Compare builds made the same way
+only.
+
 **When to use it:** performance measurements only (CPU per frame, frame
 counts, main-thread against total CPU). **Never** for goldens, `audit`
 or any receipt that must be reproducible: pixels and timing depend on
@@ -242,6 +251,15 @@ scripts/verify.sh cargo test --workspace
 
 Run one verification container at a time: all checkouts share the build
 outputs (D6).
+
+A debug build never reaches the network (docs/0088 D5): gpui's HTTP client
+refuses every request and logs its host, at debug level for the reserved
+`.invalid` names the fixtures use and as an error line starting
+`http: refused request to` for any other host. The image-bearing receipts
+end with `assert-no-log error "http: refused"`, which fails, naming the
+line, when a fixture or a code path asked for a real host. Add the same line
+to a new receipt that shows avatars. (Debug lines are in the ring only under
+`RUST_LOG=warn,dashboard_app=debug`; the default keeps errors.)
 
 A docs/0065 receipt session (docs/0010 §3 is the full protocol) — one
 chain, one container, `set -e` so any failing verb aborts honestly:

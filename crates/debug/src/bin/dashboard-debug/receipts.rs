@@ -859,6 +859,10 @@ fn run_step(conn: &mut Conn, session: Option<&str>, op: &StepOp) -> StepOutcome 
             Ok(line) => StepOutcome::Ok(format!(" fixture {line}")),
             Err(msg) => StepOutcome::Failed(msg),
         },
+        StepOp::AssertNoLog { level, needle } => match crate::assert_no_log(conn, level, needle) {
+            Ok(line) => StepOutcome::Ok(line),
+            Err(msg) => StepOutcome::Failed(msg),
+        },
         StepOp::AssertRequest { op, pairs } => match crate::assert_request(conn, op, pairs) {
             Ok(line) => StepOutcome::Ok(line),
             Err(msg) => StepOutcome::Failed(msg),

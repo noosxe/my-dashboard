@@ -507,6 +507,13 @@ CLI verbs (also receipt-script steps):
   least one: `assert-request "GET /repos/o/r/pulls/101" status=200 count=1`
   says the only 200 was the first read (the freshness probe's seed), so
   everything after it came back 304.
+- `assert-no-log <level> [substring]` — fails, naming the first line, when
+  the log ring holds a line at that level (`error`, `warn`, `info`,
+  `debug`, `trace`) whose message contains the text; with no text, any
+  line of that level. It also fails when the ring (4096 lines) has
+  dropped its oldest lines, since absence is then unproven. Receipts
+  assert `assert-no-log error "http: refused"`, so no image request
+  reached a real host (docs/0088 D5).
 - `sleep <secs>` (receipt scripts only; 1–120) — real time passes. The
   age floors (docs/0084 D2) are measured on the app's own clock, which no
   verb moves, so a receipt about a floor waits it out; keep it as short

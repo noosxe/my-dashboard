@@ -85,3 +85,7 @@ key enter
 wait-label "Bar chart of requests by duration band"
 audit
 tab-stops
+
+# No image request reached a real host (docs/0088 D5): the refusing client
+# logs those as errors.
+assert-no-log error "http: refused"
