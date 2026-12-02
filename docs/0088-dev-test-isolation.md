@@ -390,12 +390,17 @@ semantics: `--release`, a `--profile` other than `dev` and `test`,
   link the shared crates do not carry the string.
 - A release `dashboard-debug` exits with a message: it has no bridge to
   talk to.
-- `scripts/verify.sh` refuses its arguments when they contain `--release`,
-  a `--profile` other than `dev` and `test`, `debug-assertions`,
-  `DEBUG_ASSERTIONS`, or `-r` after a cargo subcommand. The script does not
-  forward the host environment, so a bypass has to appear in the
-  arguments. A release build inside the container cannot reach host
-  files, but the rule applies there for simplicity.
+- `scripts/verify.sh` scans its arguments and refuses `--release`, `-r`
+  (also in combined short flags) after a cargo word, `cargo bench` and
+  `cargo install`, a `--profile` other than `dev` and `test`, and
+  `debug-assertions` or `DEBUG_ASSERTIONS`. The scan stops at cargo's bare
+  `--`, and cannot see a variable expanded inside `sh -c`. The argument
+  scan is the real defence: the script does not forward the host
+  environment, so an environment bypass cannot reach the container. It also
+  refuses `CARGO_PROFILE_*_DEBUG_ASSERTIONS` in its own environment as a
+  tripwire, which matters only if forwarding is ever added. A release build
+  inside the container cannot reach host files, but the rule applies there
+  for simplicity.
 - `cargo test --release` does not compile: each crate root carries
   `#[cfg(all(test, not(debug_assertions)))] compile_error!(…)`, naming
   this doc. Checked on the pinned toolchain with a probe crate: it blocks

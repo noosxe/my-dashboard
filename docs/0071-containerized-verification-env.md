@@ -141,11 +141,19 @@ anymore; the wrapper is small enough to read, and changes to it are
 reviewed like any code.
 
 **Release-semantics commands are refused** (docs/0088 D8): before starting
-anything, the wrapper refuses `--release`, `-r` after `cargo`, a
-`--profile` other than `dev` and `test`, `debug-assertions` anywhere in the
-arguments (including `--config`), and `CARGO_PROFILE_*_DEBUG_ASSERTIONS` in
-the host environment. The logic is `scripts/lib/verify-guard.sh`, tested by
-`scripts/test-verify-guard.sh` (no container; CI runs it).
+anything, the wrapper scans its arguments, `bash -c '…'` strings included,
+and refuses `--release`, `-r` (also inside combined short flags such as
+`-vr`) after `cargo`, `cargo bench` and `cargo install` (both build with a
+release profile), any `--profile` other than `dev` and `test` (every
+occurrence), and `debug-assertions` anywhere. Words after cargo's bare `--`
+belong to the program it runs and are not scanned for `-r` and
+`--release`. The argument scan is the real defence: the wrapper forwards no
+host environment into the container. It also refuses
+`CARGO_PROFILE_*_DEBUG_ASSERTIONS` in its own environment, a cheap tripwire
+that matters only if forwarding is ever added. The scan cannot see a
+variable expanded later (`sh -c 'cargo build $FLAG'`). The logic is
+`scripts/lib/verify-guard.sh`, tested by `scripts/test-verify-guard.sh` (no
+container; CI runs it).
 
 ### D8 — Trust boundary
 
