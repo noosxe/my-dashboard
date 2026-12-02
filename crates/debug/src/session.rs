@@ -37,6 +37,32 @@ pub fn sessions_root_from(xdg: Option<&std::ffi::OsStr>) -> PathBuf {
     base.join("dashboard-debug").join("sessions")
 }
 
+/// [`read_record`], then refuse a record whose `state_dir` reaches the real
+/// app's folders (docs/0088 D3), before any verb acts on it: `stop` would
+/// otherwise remove what the record names. Panics in a sealed build.
+pub fn read_record_vetted(
+    path: &Path,
+    external: &dashboard_core::paths::External,
+) -> std::io::Result<Option<SessionRecord>> {
+    let record = read_record(path)?;
+    if let Some(record) = &record {
+        assert_state_dir_clear(external, &record.state_dir);
+    }
+    Ok(record)
+}
+
+/// [`read_record_vetted`] for this process.
+pub fn read_record_here(path: &Path) -> std::io::Result<Option<SessionRecord>> {
+    read_record_vetted(path, &dashboard_core::paths::External::from_env())
+}
+
+/// What `stop` may remove: the session's own directory, and only when the
+/// record's `state_dir` sits directly in it (`<session>/state`). A record
+/// that points anywhere else removes nothing.
+pub fn purge_target(session_dir: &Path, state_dir: &str) -> Option<PathBuf> {
+    (Path::new(state_dir).parent() == Some(session_dir)).then(|| session_dir.to_path_buf())
+}
+
 /// The socket and token a bridge client is about to use under
 /// `runtime_dir`, in that order. Panics in a sealed build when either lies
 /// in the real app's folders, so a client can never reach the installed
@@ -266,6 +292,54 @@ pub fn binary_refusal(path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn purge_removes_only_the_sessions_own_directory() {
+        let dir = Path::new("/sessions/t");
+        assert_eq!(
+            purge_target(dir, "/sessions/t/state"),
+            Some(dir.to_path_buf())
+        );
+        // A record that names a real app folder, a sibling session or a
+        // parent removes nothing.
+        for bad in [
+            "/h/state/my-dashboard",
+            "/sessions/other/state",
+            "/sessions/t",
+            "/sessions/t/state/deeper",
+            "/sessions/t/../x/state",
+            "",
+        ] {
+            assert_eq!(purge_target(dir, bad), None, "{bad:?}");
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "the session record's state_dir")]
+    fn a_record_that_names_the_real_app_is_refused_on_read() {
+        let dir = std::env::temp_dir().join(format!("dash-rec-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("session.json");
+        let record = SessionRecord {
+            name: "t".into(),
+            created_at: 0,
+            binary: "/bin/app".into(),
+            size: (1, 1),
+            app_pid: None,
+            sway_pid: None,
+            a11y_launcher_pids: vec![],
+            wayland_display: None,
+            state_dir: "/h/state/my-dashboard".into(),
+            screen_reader_at_start: None,
+            frame_at_ready: None,
+        };
+        write_record(&path, &record).unwrap();
+        let result = std::panic::catch_unwind(|| read_record_vetted(&path, &external()));
+        let _ = std::fs::remove_dir_all(&dir);
+        if let Err(panic) = result {
+            std::panic::resume_unwind(panic);
+        }
+    }
+
     fn external() -> dashboard_core::paths::External {
         use dashboard_core::paths::{External, OsFolders, Platform};
         External {

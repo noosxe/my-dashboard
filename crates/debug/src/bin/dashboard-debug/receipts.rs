@@ -13,7 +13,7 @@ use dashboard_debug::cli::{Command, DEFAULT_WAIT_FRAME_TIMEOUT_MS};
 use dashboard_debug::doctor::{self, Check, Status};
 use dashboard_debug::script::{self, Script, StepOp};
 use dashboard_debug::session::{
-    SessionDirs, SessionRecord, find_in_path, read_record, sessions_root, valid_name,
+    SessionDirs, SessionRecord, find_in_path, read_record_here, sessions_root, valid_name,
 };
 
 use crate::{
@@ -45,7 +45,7 @@ pub fn screenshot(session: Option<&str>, stem: &str) -> i32 {
         return 2;
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    let record = match read_record(&dirs.session_json()) {
+    let record = match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => record,
         Ok(None) => {
             eprintln!("no session {name:?} at {}", dirs.dir.display());
@@ -142,7 +142,7 @@ pub fn doctor(session: Option<&str>) -> i32 {
                 return 2;
             }
             let dirs = SessionDirs::at(sessions_root(), name);
-            match read_record(&dirs.session_json()) {
+            match read_record_here(&dirs.session_json()) {
                 Ok(Some(parsed)) => {
                     checks.push(Check::new(
                         "session file",
@@ -1010,7 +1010,7 @@ fn screenshot_via_record(session: Option<&str>, stem: &str) -> i32 {
         return 1;
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    match read_record(&dirs.session_json()) {
+    match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => run_grim(&record, &dirs.dir, stem),
         _ => 1,
     }
@@ -1031,7 +1031,7 @@ fn session_record(session: Option<&str>) -> Option<(SessionRecord, std::path::Pa
         return None;
     }
     let dirs = SessionDirs::at(sessions_root(), name);
-    match read_record(&dirs.session_json()) {
+    match read_record_here(&dirs.session_json()) {
         Ok(Some(record)) => Some((record, dirs.dir)),
         // #531: silence here is what made a dead/purged session look like
         // a hung verb — name the miss and the remedy.
