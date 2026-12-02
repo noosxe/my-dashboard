@@ -162,8 +162,9 @@ mod tests {
             let recorder = install_recorder(cx);
             open_url(cx, "https://example.com/c");
             assert_eq!(recorder.last().as_deref(), Some("https://example.com/c"));
-            install_recorder(cx);
-            assert!(recorder.urls().len() == 1, "a new recorder starts empty");
+            let fresh = install_recorder(cx);
+            assert_eq!(recorder.urls().len(), 1, "the old recorder keeps its URL");
+            assert!(fresh.urls().is_empty(), "a new recorder starts empty");
         });
     }
 

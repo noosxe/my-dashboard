@@ -71,6 +71,14 @@ pub struct PanelInvocation {
     pub brief_path: Option<PathBuf>,
 }
 
+/// Refuse a lineup file or an output directory inside the real app's
+/// folders (docs/0088 D3): the panel reads the first and writes the
+/// second. Panics in a sealed build.
+pub fn vet_paths(external: &dashboard_core::paths::External, invocation: &PanelInvocation) {
+    external.assert_clear("the panel's judges file", &invocation.judges_path);
+    external.assert_clear("the panel's output directory", &invocation.out_dir);
+}
+
 /// Default judge-lineup location.
 pub fn default_judges_path() -> PathBuf {
     let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
@@ -323,6 +331,7 @@ fn drive_judge(
 /// Run the panel. Returns a process exit code; verdicts land as
 /// `<out_dir>/<judge>.txt` (+ `.err` on failure) with a `run.json` manifest.
 pub fn run(invocation: &PanelInvocation) -> i32 {
+    vet_paths(&dashboard_core::paths::External::from_env(), invocation);
     let image = invocation.image.as_path();
     if !image.is_file() {
         eprintln!("critique --panel: no such image: {}", image.display());
@@ -463,6 +472,58 @@ pub fn run(invocation: &PanelInvocation) -> i32 {
 
 #[cfg(test)]
 mod tests {
+    use dashboard_core::identity::Identity;
+    use dashboard_core::paths::{External, OsFolders, Platform};
+
+    fn external() -> External {
+        External {
+            identity: Identity::Debug,
+            platform: Platform::Linux,
+            folders: OsFolders {
+                config: Some("/h/config".into()),
+                data_local: Some("/h/data".into()),
+                state: Some("/h/state".into()),
+                cache: Some("/h/cache".into()),
+            },
+            runtime_var: None,
+        }
+    }
+
+    fn invocation(judges: &str, out: &str) -> PanelInvocation {
+        PanelInvocation {
+            image: "/w/frame.png".into(),
+            label: "x".into(),
+            out_dir: out.into(),
+            judges_path: judges.into(),
+            brief_path: None,
+        }
+    }
+
+    #[test]
+    fn the_default_lineup_and_a_working_directory_output_pass() {
+        vet_paths(
+            &external(),
+            &invocation("/h/config/dashboard/panel-judges.json", "/w/.pi/panel/x"),
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "the panel's judges file")]
+    fn a_lineup_file_in_a_real_folder_is_refused() {
+        vet_paths(
+            &external(),
+            &invocation("/h/config/my-dashboard/j.json", "/w/out"),
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "the panel's output directory")]
+    fn an_output_directory_in_a_real_folder_is_refused() {
+        vet_paths(
+            &external(),
+            &invocation("/w/j.json", "/h/cache/my-dashboard/panel"),
+        );
+    }
     use super::*;
 
     #[test]

@@ -13,6 +13,7 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 
 use dashboard_core::identity::Identity;
+use dashboard_core::paths::External;
 
 use crate::auth::{StoredCredential, TokenStore};
 use crate::http::{Http, HttpError, HttpResult, Verb};
@@ -79,12 +80,27 @@ pub(crate) fn missing_fixture_dir(backend: &Backend) -> Option<String> {
     }
 }
 
-/// The backend of this process.
+/// Refuse a fixture directory inside the real app's folders (docs/0088
+/// D3): the transport only reads it, but a path into the installed app's
+/// cache would serve its files as fixtures.
+pub(crate) fn vet(external: &External, backend: &Backend) -> Result<(), String> {
+    match backend {
+        Backend::Fixture(dir) => external.check(FIXTURE_ENV, dir),
+        Backend::Real | Backend::SignedOut => Ok(()),
+    }
+}
+
+/// The backend of this process. Panics on a fixture directory that
+/// reaches a real folder.
 pub(crate) fn current() -> Backend {
-    select(
+    let backend = select(
         dashboard_core::identity::current(),
         std::env::var_os(FIXTURE_ENV),
-    )
+    );
+    if let Err(message) = vet(&External::from_env(), &backend) {
+        panic!("{message}");
+    }
+    backend
 }
 
 /// A token store that holds nothing between runs and never touches the
@@ -140,6 +156,38 @@ mod tests {
 
     fn pick(identity: Identity, value: Option<&str>) -> Backend {
         select(identity, value.map(OsString::from))
+    }
+
+    fn external() -> External {
+        use dashboard_core::paths::{OsFolders, Platform};
+        External {
+            identity: Identity::Debug,
+            platform: Platform::Linux,
+            folders: OsFolders {
+                config: Some("/h/config".into()),
+                data_local: Some("/h/data".into()),
+                state: Some("/h/state".into()),
+                cache: Some("/h/cache".into()),
+            },
+            runtime_var: None,
+        }
+    }
+
+    #[test]
+    fn a_fixture_directory_in_a_real_folder_is_refused() {
+        let ext = external();
+        for bad in [
+            "/h/cache/my-dashboard",
+            "/h/cache/my-dashboard/github",
+            "/h/cache",
+        ] {
+            let backend = pick(Identity::Debug, Some(bad));
+            let err = vet(&ext, &backend).unwrap_err();
+            assert!(err.starts_with("DASHBOARD_GITHUB_FIXTURE "), "{err}");
+        }
+        for ok in [Some("/w/fixtures"), Some("signed-out"), None] {
+            assert_eq!(vet(&ext, &pick(Identity::Debug, ok)), Ok(()));
+        }
     }
 
     #[test]

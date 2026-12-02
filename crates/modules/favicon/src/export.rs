@@ -192,8 +192,26 @@ pub fn export(
     dir: &Path,
     db: &std::sync::Arc<resvg::usvg::fontdb::Database>,
 ) -> ExportOutcome {
+    export_checked(&dashboard_core::paths::External::from_env(), spec, dir, db)
+}
+
+/// [`export`] with the real-folder check's inputs given, so a test can
+/// name made-up folders.
+fn export_checked(
+    external: &dashboard_core::paths::External,
+    spec: &DesignSpec,
+    dir: &Path,
+    db: &std::sync::Arc<resvg::usvg::fontdb::Database>,
+) -> ExportOutcome {
     let mut outcome = ExportOutcome::default();
     let plan = plan(spec);
+    // A sealed build never writes into the real app's folders (docs/0088
+    // D3). The directory is typed or picked in the UI, so the refusal is a
+    // failed export the page reports, not a panic on the background task.
+    if let Err(message) = external.check("the export directory", dir) {
+        outcome.failed.push((dir.display().to_string(), message));
+        return outcome;
+    }
     if let Err(err) = std::fs::create_dir_all(dir) {
         outcome
             .failed
@@ -415,6 +433,39 @@ mod tests {
         let manifest = std::fs::read_to_string(dir.join("site.webmanifest")).unwrap();
         assert!(manifest.contains("Test App"));
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn export_refuses_a_real_app_folder_and_writes_nothing() {
+        use dashboard_core::identity::Identity;
+        use dashboard_core::paths::{External, OsFolders, Platform};
+        let base = tmp_dir("refuse");
+        let external = External {
+            identity: Identity::Debug,
+            platform: Platform::Linux,
+            folders: OsFolders {
+                config: Some(base.join("config")),
+                data_local: Some(base.join("data")),
+                state: Some(base.join("state")),
+                cache: Some(base.join("cache")),
+            },
+            runtime_var: None,
+        };
+        let real = base.join("cache/my-dashboard/exports");
+        let outcome = export_checked(
+            &external,
+            &DesignSpec::default(),
+            &real,
+            &render::system_font_db(),
+        );
+        assert!(outcome.written.is_empty());
+        assert_eq!(outcome.failed.len(), 1);
+        assert!(
+            outcome.failed[0].1.contains("the real app's folder"),
+            "{outcome:?}"
+        );
+        assert!(!real.exists(), "nothing was created there");
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     /// A failing component is reported, not fatal (D7): a read-only

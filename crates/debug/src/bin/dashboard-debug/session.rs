@@ -74,6 +74,10 @@ pub fn bind(name: &str) -> Result<(), i32> {
             return Err(1);
         }
     };
+    dashboard_debug::session::assert_state_dir_clear(
+        &dashboard_core::paths::External::from_env(),
+        &record.state_dir,
+    );
     set_state_dir_env(&record.state_dir);
     let socket = dashboard_core::AppPaths::init()
         .runtime_dir()
@@ -314,11 +318,12 @@ fn frame_text(frame: Option<u64>) -> String {
 /// the D5 readiness bar, in one attempt.
 fn try_bridge_ready() -> Option<(Conn, Option<u64>)> {
     let runtime_dir = dashboard_core::AppPaths::init().runtime_dir().to_path_buf();
-    let Ok(token) = std::fs::read_to_string(runtime_dir.join("debug.token")) else {
+    let (socket, token_path) = dashboard_debug::session::bridge_endpoint_here(&runtime_dir);
+    let Ok(token) = std::fs::read_to_string(token_path) else {
         return None;
     };
     let token = token.trim().to_string();
-    let Ok(stream) = std::os::unix::net::UnixStream::connect(runtime_dir.join("debug.sock")) else {
+    let Ok(stream) = std::os::unix::net::UnixStream::connect(socket) else {
         return None;
     };
     let mut conn = Conn::new(stream).ok()?;
@@ -574,10 +579,11 @@ fn quit_app_via_bridge(record: &SessionRecord, report: bool) -> bool {
         return false;
     }
     let runtime = Path::new(&record.state_dir).join("runtime");
-    let Ok(token) = std::fs::read_to_string(runtime.join("debug.token")) else {
+    let (socket, token_path) = dashboard_debug::session::bridge_endpoint_here(&runtime);
+    let Ok(token) = std::fs::read_to_string(token_path) else {
         return false;
     };
-    let Ok(stream) = std::os::unix::net::UnixStream::connect(runtime.join("debug.sock")) else {
+    let Ok(stream) = std::os::unix::net::UnixStream::connect(socket) else {
         return false;
     };
     // Bound every read: a hung app must not stretch the stop budget.
