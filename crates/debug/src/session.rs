@@ -319,6 +319,7 @@ pub fn binary_refusal(path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     #[test]
     fn a_fixture_variable_in_the_real_app_is_refused_before_spawning() {
         let e = external();
@@ -444,7 +445,6 @@ mod tests {
     fn a_state_dir_at_the_installed_app_is_refused() {
         assert_state_dir_clear(&external(), "/h/cache/my-dashboard");
     }
-    use super::*;
 
     #[test]
     fn session_name_shape() {
