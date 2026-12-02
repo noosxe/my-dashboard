@@ -37,18 +37,29 @@ pub(crate) fn log_line() -> Option<String> {
 mod tests {
     use super::*;
 
+    /// The marker, built at run time from its reverse, so this file holds
+    /// no whole copy of it: a whole literal in a test would sit in the test
+    /// binary whether or not `MARKER` survives the linker.
+    fn needle() -> Vec<u8> {
+        let mut bytes = b"dliub-gubed-draobhsad-ym".to_vec();
+        bytes.reverse();
+        bytes
+    }
+
     #[test]
     fn log_line_names_the_marker() {
-        assert!(log_line().unwrap().contains("my-dashboard-debug-build"));
+        let line = log_line().unwrap();
+        let needle = String::from_utf8(needle()).unwrap();
+        assert!(line.contains(&needle));
     }
 
     #[test]
     fn test_binary_carries_the_marker() {
-        // Reference it so the test binary keeps it, then look for it in
-        // the file the way `session start` does.
+        // `log_line` is the only reader of `MARKER`; the test binary holds
+        // the string only if that read keeps it.
         let _ = log_line();
         let exe = std::fs::read(std::env::current_exe().unwrap()).unwrap();
-        let needle = b"my-dashboard-debug-build";
+        let needle = needle();
         assert!(exe.windows(needle.len()).any(|w| w == needle));
     }
 }
