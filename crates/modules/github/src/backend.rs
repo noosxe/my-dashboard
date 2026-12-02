@@ -64,6 +64,21 @@ fn default_fixture_dir() -> PathBuf {
     unreachable!("a release build is always the real backend")
 }
 
+/// An error message when `backend` serves a fixture directory that does
+/// not exist, which every request would then answer 404 (a binary whose
+/// worktree was deleted, or a debug build made elsewhere, such as a Nix
+/// one). `None` otherwise.
+pub(crate) fn missing_fixture_dir(backend: &Backend) -> Option<String> {
+    match backend {
+        Backend::Fixture(dir) if !dir.is_dir() => Some(format!(
+            "github: the fixture directory {} does not exist; every request answers 404 \
+             (set {FIXTURE_ENV} to a fixture directory)",
+            dir.display()
+        )),
+        _ => None,
+    }
+}
+
 /// The backend of this process.
 pub(crate) fn current() -> Backend {
     select(
@@ -157,6 +172,20 @@ mod tests {
                 "{dir:?} is not the fixture tree"
             );
         }
+    }
+
+    #[test]
+    fn a_missing_fixture_directory_is_reported() {
+        let absent = Backend::Fixture("/nonexistent/fixtures".into());
+        let msg = missing_fixture_dir(&absent).expect("missing directory");
+        assert!(
+            msg.contains("/nonexistent/fixtures") && msg.contains(FIXTURE_ENV),
+            "{msg}"
+        );
+        assert_eq!(missing_fixture_dir(&Backend::SignedOut), None);
+        assert_eq!(missing_fixture_dir(&Backend::Real), None);
+        // The committed tree exists in this checkout.
+        assert_eq!(missing_fixture_dir(&select(Identity::Debug, None)), None);
     }
 
     #[test]

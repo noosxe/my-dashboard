@@ -442,6 +442,23 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 
+    /// A fixture directory that does not exist (a worktree deleted under a
+    /// running binary, docs/0088 D6) answers every request 404.
+    #[test]
+    fn a_missing_directory_answers_404() {
+        let dir = std::env::temp_dir().join(format!("gh-fixture-absent-{}", std::process::id()));
+        assert!(!dir.exists());
+        let http = FixtureHttp::new(dir);
+        let get = http
+            .request(Verb::Get, "https://api.github.com/user", None, None)
+            .unwrap();
+        assert_eq!(get.status, 404);
+        let gql = http
+            .post_graphql("query Viewer { x }", &serde_json::Value::Null)
+            .unwrap();
+        assert_eq!(gql.status, 404);
+    }
+
     #[test]
     fn sequences_advance_then_repeat_and_misses_404() {
         let dir = std::env::temp_dir().join(format!("gh-fixture-{}", std::process::id()));

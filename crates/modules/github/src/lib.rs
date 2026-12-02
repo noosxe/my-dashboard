@@ -159,6 +159,9 @@ impl Module for GithubModule {
         // docs/0081 §12: a debug-build fixture dir swaps the keychain and
         // the network for committed JSON (the docs/0071 captures).
         let backend = backend::current();
+        if let Some(message) = backend::missing_fixture_dir(&backend) {
+            log::error!("{message}");
+        }
         // docs/0081 §12.1 (#536): the seeded usage ledger — debug
         // builds only, fixture mode only, before any window exists so
         // the usage page's first open reads it.
