@@ -129,9 +129,11 @@ than a wrong position fights the compositor. Revisit with packaging
 
 ### Q8 — Env override name and semantics
 
-> **Amended by docs/0088** (not yet implemented): only release builds
-> resolve the OS folders described here; debug builds and tests use a
-> per-process or `my-dashboard-dev` root (D1–D3).
+> **Amended by docs/0088** D1–D3: only release builds resolve the OS
+> folders described here. A debug build or test uses `DASHBOARD_STATE_DIR`
+> when set, the `my-dashboard-dev` OS folders when its `main` called
+> `AppPaths::use_dev_profile()`, and otherwise a per-process root under
+> `<target>/test-roots/`, removed at exit.
 
 **Recommendation:** `DASHBOARD_STATE_DIR=<dir>` redirects **all** roots
 into `<dir>/{config,data,state,cache}` — same shape as Zed's
@@ -233,8 +235,16 @@ real home. Empty/unset = normal OS locations.
 
 ### 4.1 `dashboard-core/src/paths.rs`
 
-> **Amended by docs/0088** D2 (not yet implemented): root resolution
-> depends on the build profile.
+> **Amended by docs/0088** D1–D3: root resolution depends on the build
+> profile. It is a pure function of an `Identity`, a platform, the OS
+> folders (`OsFolders`, the values `dirs` returns), the runtime variable
+> and the override (`paths/resolve.rs`). `AppPaths::use_dev_profile()` is
+> the first statement of the app, `dashboard-debug` and
+> `dashboard-agent-mcp` mains and panics if the roots were already read.
+> Every resolved root is checked against the real roots
+> (`paths/guard.rs`): equal, inside or containing one panics. The sealed
+> database is named after its schema chain, `usage-<hash>.db`; release
+> keeps `usage.db`. The listing below shows the release arm.
 
 ```rust
 pub struct AppPaths { config: PathBuf, data: PathBuf, state: PathBuf, cache: PathBuf }

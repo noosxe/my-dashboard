@@ -152,8 +152,10 @@ Q5–Q10 stand per the silence rule on merge.
   Secret Service is reachable on a Linux box: **designed error state**
   ("no keyring service available — start gnome-keyring or an compatible
   agent"), **no file fallback** (policy: tokens never in files).
-  *Amended by docs/0088 D4 (not yet implemented): only release
-  builds use the keychain.*
+  *Amended by docs/0088 D4: only release builds use the keychain. A
+  debug build or test never creates a keyring entry: `auth::entry()`
+  panics there before it touches the OS service, and the module runs on
+  an in-memory token store (see §8–§9).*
 - **Q4 — HTTP client: `ureq` 2.x** (sync, rustls 0.23 — same major already
   in the lockfile). Called exclusively on `cx.background_executor`; no
   async runtime in the app. `serde`/`serde_json` for payloads (in tree).
@@ -358,7 +360,13 @@ Unknown fields ignored (serde default) — forward compatible. GitHub payloads a
   payload parsing (fixtures captured from real responses, token-free),
   org grouping incl. personal-account-first ordering.
 - **Keychain:** unit tests use keyring's mock credential store; real
-  Secret Service covered by human checks.
+  Secret Service covered by human checks. A debug build cannot reach
+  either: `KeyringTokenStore` panics before any keyring call, which a
+  test pins (docs/0088 D4). A sealed process with no fixture directory is
+  signed out: an empty in-memory token store and a transport that refuses
+  every request (`DASHBOARD_GITHUB_FIXTURE=signed-out` asks for it
+  explicitly, docs/0088 D6). The human checks above that need the real
+  keychain or network run in a release build, by a person.
 - **Human checks (Hyprland):** connect end-to-end; `secret-tool
   lookup service com.noosxe.my-dashboard` shows the token; card counts vs
   github.com; repo browsing; PR list matches the repo's open tab; PR click
@@ -369,7 +377,9 @@ Unknown fields ignored (serde default) — forward compatible. GitHub payloads a
 ## 9. Security notes
 
 - Token: keychain only (Q3/Q5); HTTPS to `api.github.com`/`github.com`
-  only (rustls verification on; no custom certs).
+  only (rustls verification on; no custom certs). Neither is reachable
+  from a debug build: `UreqClient::new` panics there and the module never
+  builds it (docs/0088 D5).
 - Cache payloads contain no secrets (public metadata + ETags).
 - Device flow has no secret to leak; the user_code is single-use,
   15-minute, entropy owned by GitHub.

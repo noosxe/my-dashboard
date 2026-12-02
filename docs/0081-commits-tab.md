@@ -759,8 +759,12 @@ The tab UI shipped as designed, with these refinements:
 
 ### 12.1 Verification fixtures (container captures)
 
-> **Amended by docs/0088** D6 (not yet implemented): fixture mode is the
-> default in every debug build.
+> **Amended by docs/0088** D6: every debug build is offline. The
+> `signed-out` value of `DASHBOARD_GITHUB_FIXTURE`, and an unset or empty
+> variable until fixtures become the default (docs/0088 step 4), give an
+> empty in-memory token store and a transport that refuses everything,
+> so the signed-out and connect surfaces render deterministically. A
+> named directory is served as below.
 
 The docs/0071 container has no network credentials and no keyring, so
 no signed-in GitHub surface could be driven or captured there. Stage 2
