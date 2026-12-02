@@ -1088,6 +1088,12 @@ pub(crate) fn assert_no_log(conn: &mut Conn, level: &str, needle: &str) -> Resul
             line["target"], line["message"]
         ));
     }
+    if !dashboard_debug::logs::captures_app(&lines) {
+        return Err(format!(
+            "the log ring lacks the \"{}\" line (dashboard_app, info): RUST_LOG filters the app's own records out, so no {level} line matching {needle:?} cannot be proven",
+            dashboard_debug::logs::STARTED_MARKER
+        ));
+    }
     if wrapped {
         return Err(format!(
             "the log ring dropped its oldest lines, so no {level} line matching {needle:?} cannot be proven; run the check earlier in the receipt"
