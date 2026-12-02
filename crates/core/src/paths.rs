@@ -54,11 +54,15 @@ impl AppPaths {
             ROOTS_READ.store(true, Ordering::SeqCst);
             let dev_profile = DEV_PROFILE.load(Ordering::SeqCst);
             let non_empty = |v: std::ffi::OsString| (!v.is_empty()).then(|| PathBuf::from(v));
-            let folders = OsFolders::from_dirs();
             let override_dir = std::env::var_os(STATE_DIR_ENV).and_then(non_empty);
-            let identity = identity::current();
-            let runtime_var = std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty);
-            let platform = Platform::current();
+            // The same inputs the external-path checks use (docs/0088 D3),
+            // so the two cannot drift.
+            let External {
+                identity,
+                platform,
+                folders,
+                runtime_var,
+            } = External::from_env();
             let check = |what: &str, path: &Path| {
                 guard::assert_clear(
                     identity,
