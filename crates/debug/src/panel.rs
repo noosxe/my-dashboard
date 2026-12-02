@@ -472,6 +472,7 @@ pub fn run(invocation: &PanelInvocation) -> i32 {
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     use dashboard_core::identity::Identity;
     use dashboard_core::paths::{External, OsFolders, Platform};
 
@@ -524,7 +525,6 @@ mod tests {
             &invocation("/w/j.json", "/h/cache/my-dashboard/panel"),
         );
     }
-    use super::*;
 
     #[test]
     fn lineup_parses_overrides_and_optional_mmproj() {

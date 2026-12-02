@@ -253,6 +253,9 @@ of the same resolution, including both possible runtime roots) and
     directory (default `.pi/panel` under the working directory);
   - the favicon export directory.
 
+  The panel's `--brief` file and the image it judges are read-only and
+  hold no app state, so they are not on this list.
+
 Paths are compared by components after resolving symlinks in the part
 that exists, so `my-dashboard-dev` does not match `my-dashboard`. On
 macOS the comparison ignores case.
@@ -553,7 +556,10 @@ amended docs for the part it ships.
    `url_opener: recorded, not opened: <url>`; it is not exposed through
    the bridge, receipts read the log. `paths::External` runs the D3 check
    on each external input. The favicon export reports a failed run instead
-   of panicking, because its directory is typed in the UI.
+   of panicking, because its directory is typed in the UI. The session
+   verbs vet a record's `state_dir` when they read it, `session stop`
+   removes only the session's own directory, and `session start` refuses a
+   fixture directory in the real app's folders before it spawns anything.
 6. **Lints, rules and cleanup** (D9): `clippy.toml`, the scan test,
    `AGENTS.md` (replacing the interim rule), the README development
    section, and any "not yet implemented" pointer still left.

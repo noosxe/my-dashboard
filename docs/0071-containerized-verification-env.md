@@ -259,13 +259,13 @@ refuses every request and logs its host, at debug level for the reserved
 end with `assert-no-log error "http: refused"`, which fails, naming the
 line, when a fixture or a code path asked for a real host. Add the same line
 to a new receipt that shows avatars. (Debug lines are in the ring only under
-`RUST_LOG=warn,dashboard_app=debug`; the default keeps errors.)
+`RUST_LOG=warn,dashboard_app=debug`; the default spec keeps info and above
+for the app, core and GitHub crates, and warnings from the rest.)
 
 A debug build also never opens the host browser (docs/0088 D7): links are
 recorded and logged as `url_opener: recorded, not opened: <url>`. A receipt
-that clicks a link starts the app with
-`RUST_LOG=warn,dashboard_app=info,dashboard_core::url_opener=info` and reads
-the line back from `logs`.
+that clicks a link reads the line back from `logs`; the default log spec
+already admits it.
 
 A docs/0065 receipt session (docs/0010 §3 is the full protocol) — one
 chain, one container, `set -e` so any failing verb aborts honestly:

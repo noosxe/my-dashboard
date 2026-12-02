@@ -211,11 +211,11 @@ into `--out` (default `.pi/panel/<label>`). Surface mode captures the
 settled frame first (session-bound, Linux-only); image mode judges any
 frame on disk, wherever the judges live. The lineup lives in
 `$HOME/.config/dashboard/panel-judges.json` — template:
-`crates/debug/verify/panel-judges.example.json` — (the judges file and the
-`--out` directory may not lie inside the real app's folders: a debug build
-panics, docs/0088 D3) with per-judge request
+`crates/debug/verify/panel-judges.example.json` — with per-judge request
 `overrides` (e.g. MiniCPM's `{"enable_thinking": false}`: the model
-card's fast mode is the documented default; thinking is opt-in).
+card's fast mode is the documented default; thinking is opt-in). The judges
+file and the `--out` directory may not lie inside the real app's folders: a
+debug build panics (docs/0088 D3).
 Sampling is card-faithful where the card transfers to our llama.cpp
 runtime, empirical where it does not (recorded per judge in the
 example lineup): Qwen3-VL keeps the card's concentration (`top_p 0.8,

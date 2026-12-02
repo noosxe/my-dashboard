@@ -565,6 +565,7 @@ async fn node_info(
 
 #[cfg(test)]
 mod tests {
+    use super::*;
     #[test]
     fn the_app_is_picked_by_process_id_never_by_name() {
         // Two apps that publish the same name: the installed one first.
@@ -578,8 +579,6 @@ mod tests {
         assert_eq!(pick_own_app(&apps, 300), None, "no other app is ever taken");
         assert_eq!(pick_own_app(&[], 1), None);
     }
-
-    use super::*;
 
     #[test]
     fn node_paths_parse_into_adapter_and_id() {
