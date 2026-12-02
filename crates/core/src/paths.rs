@@ -21,6 +21,7 @@ use std::sync::OnceLock;
 use crate::identity;
 
 mod resolve;
+mod test_root;
 
 pub use resolve::{Inputs, OsFolders, Platform, Roots, os_roots, resolve};
 
@@ -43,12 +44,18 @@ impl AppPaths {
         PATHS.get_or_init(|| {
             let non_empty = |v: std::ffi::OsString| (!v.is_empty()).then(|| PathBuf::from(v));
             let folders = OsFolders::from_dirs();
+            let override_dir = std::env::var_os(STATE_DIR_ENV).and_then(non_empty);
+            let identity = identity::current();
+            // Only a sealed process without an override needs a test root.
+            let sealed_root = (identity == identity::Identity::Debug && override_dir.is_none())
+                .then(|| test_root::get().to_path_buf());
             let roots = resolve(&Inputs {
-                identity: identity::current(),
+                identity,
                 platform: Platform::current(),
                 folders: &folders,
                 runtime_var: std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty),
-                override_dir: std::env::var_os(STATE_DIR_ENV).and_then(non_empty),
+                override_dir,
+                sealed_root,
             });
             Self::from_roots(roots)
         })
