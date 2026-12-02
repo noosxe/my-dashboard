@@ -22,10 +22,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use crate::identity;
 
 pub mod guard;
+#[cfg(test)]
+mod init_tests;
 mod resolve;
 mod test_root;
 
-pub use resolve::{Inputs, OsFolders, Platform, Roots, os_roots, resolve};
+pub use resolve::{Inputs, OsFolders, Platform, Roots, os_roots, resolve, try_os_roots};
 
 const STATE_DIR_ENV: &str = "DASHBOARD_STATE_DIR";
 

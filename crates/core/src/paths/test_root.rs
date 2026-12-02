@@ -70,7 +70,9 @@ fn make_private_dir(dir: &Path) -> std::io::Result<()> {
 }
 
 /// Remove entries of `parent` last modified more than `max_age` before
-/// `now`.
+/// `now`. The root's own mtime is its age: a process that runs longer
+/// than `max_age` without touching its root's top level looks stale to a
+/// sibling's sweep and loses its root. Test runs are far shorter.
 pub(super) fn sweep(parent: &Path, now: SystemTime, max_age: Duration) {
     let Ok(entries) = std::fs::read_dir(parent) else {
         return;

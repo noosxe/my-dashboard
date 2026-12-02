@@ -10,7 +10,7 @@
 use std::ffi::OsString;
 use std::path::{Component, Path, PathBuf};
 
-use super::resolve::{APP_DIR_NAME, OsFolders, Platform, Roots, os_roots};
+use super::resolve::{APP_DIR_NAME, OsFolders, Platform, Roots, try_os_roots};
 use crate::identity::Identity;
 
 /// How a path relates to a real root.
@@ -23,6 +23,8 @@ pub enum Relation {
 
 /// The real app's roots: the release arm of the resolution, with the
 /// runtime root both from `XDG_RUNTIME_DIR` and from the state fallback.
+/// Roots the OS cannot resolve (no home, a minimal container) are skipped:
+/// there is nothing real to protect there.
 pub fn real_roots(
     platform: Platform,
     folders: &OsFolders,
@@ -30,13 +32,16 @@ pub fn real_roots(
 ) -> Vec<PathBuf> {
     let mut all = Vec::new();
     for var in [runtime_var, None] {
-        let Roots {
+        let Ok(Roots {
             config,
             data,
             state,
             cache,
             runtime,
-        } = os_roots(platform, folders, var, APP_DIR_NAME);
+        }) = try_os_roots(platform, folders, var, APP_DIR_NAME)
+        else {
+            continue;
+        };
         all.extend([config, data, state, cache, runtime]);
     }
     all.sort();
@@ -46,6 +51,11 @@ pub fn real_roots(
 
 /// Components of `path` after resolving symlinks in the part that
 /// exists (the rest is taken as written), lower-cased on macOS.
+///
+/// The raw path is walked component by component and every existing
+/// prefix is canonicalised before the next component is applied, so a
+/// `..` after a symlink goes to the link target's parent, as the OS does,
+/// not to the link's lexical parent.
 fn normalize(path: &Path, platform: Platform) -> Vec<OsString> {
     let absolute = if path.is_absolute() {
         path.to_path_buf()
@@ -54,37 +64,30 @@ fn normalize(path: &Path, platform: Platform) -> Vec<OsString> {
             .map(|cwd| cwd.join(path))
             .unwrap_or_else(|_| path.to_path_buf())
     };
-    // Drop `.` and resolve `..` lexically before touching the file system.
-    let mut clean = PathBuf::new();
+    let mut current = PathBuf::new();
+    let mut exists = true;
     for component in absolute.components() {
         match component {
             Component::CurDir => {}
             Component::ParentDir => {
-                clean.pop();
+                current.pop();
             }
-            other => clean.push(other.as_os_str()),
+            Component::Normal(name) => {
+                current.push(name);
+                if exists {
+                    match current.canonicalize() {
+                        Ok(real) => current = real,
+                        Err(_) => exists = false,
+                    }
+                }
+            }
+            other => current.push(other.as_os_str()),
         }
     }
-    // Longest existing ancestor, canonicalised; the tail stays as written.
-    let mut existing = clean.clone();
-    let mut tail = Vec::new();
-    let resolved = loop {
-        match existing.canonicalize() {
-            Ok(real) => break real,
-            Err(_) => match existing.file_name().map(|n| n.to_os_string()) {
-                Some(name) => {
-                    tail.push(name);
-                    existing.pop();
-                }
-                None => break existing,
-            },
-        }
-    };
-    let mut parts: Vec<OsString> = resolved
+    let mut parts: Vec<OsString> = current
         .components()
         .map(|c| c.as_os_str().to_os_string())
         .collect();
-    parts.extend(tail.into_iter().rev());
     if platform == Platform::MacOs {
         for part in &mut parts {
             *part = part.to_string_lossy().to_lowercase().into();
@@ -267,6 +270,60 @@ mod tests {
     fn dot_dot_cannot_hide_a_real_root() {
         let base = Path::new("/h");
         assert!(run(base, None, Path::new("/w/../h/cache/my-dashboard")).is_err());
+    }
+
+    #[test]
+    fn a_symlink_followed_by_dot_dot_goes_to_the_targets_parent() {
+        let scratch = scratch_dir("dotdot");
+        // `link` points into the real root; `link/..` is the real root's
+        // parent (the OS), not the scratch directory (lexically).
+        let real = scratch.join("cache/my-dashboard/inner");
+        std::fs::create_dir_all(&real).unwrap();
+        let link = scratch.join("link");
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        // `link/..` is `<scratch>/cache/my-dashboard`: the real root itself.
+        assert!(run(&scratch, None, &link.join("..")).is_err());
+        // `link/../x` lies inside it.
+        assert!(run(&scratch, None, &link.join("../x")).is_err());
+        // The lexical reading, `<scratch>/x`, is fine.
+        assert_eq!(run(&scratch, None, &scratch.join("x")), Ok(()));
+        std::fs::remove_dir_all(&scratch).unwrap();
+    }
+
+    #[test]
+    fn folders_that_cannot_be_resolved_leave_no_real_roots() {
+        assert!(real_roots(Platform::Linux, &OsFolders::default(), None).is_empty());
+        assert!(real_roots(Platform::MacOs, &OsFolders::default(), None).is_empty());
+        // So nothing is refused, and nothing panics.
+        let r = check(
+            Identity::Debug,
+            Platform::Linux,
+            &OsFolders::default(),
+            None,
+            "X",
+            Path::new("/anywhere"),
+        );
+        assert_eq!(r, Ok(()));
+        // All or nothing, as the release arm itself: a partial set names
+        // no complete root.
+        let partial = OsFolders {
+            cache: Some("/h/cache".into()),
+            ..OsFolders::default()
+        };
+        assert!(real_roots(Platform::Linux, &partial, None).is_empty());
+    }
+
+    fn scratch_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "dash-guard-{tag}-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
     }
 
     #[test]
