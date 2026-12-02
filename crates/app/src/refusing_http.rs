@@ -142,4 +142,35 @@ mod tests {
         ));
         assert!(err.contains("offline"), "{err}");
     }
+
+    /// Every receipt's `assert-no-log error "<needle>"` for this client
+    /// must be a prefix of what the client logs, so rewording
+    /// `REFUSED_PREFIX` fails here instead of leaving receipts passing
+    /// without looking for anything.
+    #[test]
+    fn receipt_needles_match_the_refusal_line() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../debug/verify");
+        let mut seen = 0;
+        for entry in std::fs::read_dir(&dir).expect("the receipts directory") {
+            let path = entry.unwrap().path();
+            if path.extension().is_none_or(|e| e != "txt") {
+                continue;
+            }
+            for line in std::fs::read_to_string(&path).unwrap().lines() {
+                let Some(rest) = line.strip_prefix("assert-no-log error ") else {
+                    continue;
+                };
+                let needle = rest.trim().trim_matches('"');
+                if needle.starts_with("http:") {
+                    assert!(
+                        REFUSED_PREFIX.starts_with(needle) && !needle.is_empty(),
+                        "{}: {needle:?} is not a prefix of {REFUSED_PREFIX:?}",
+                        path.display()
+                    );
+                    seen += 1;
+                }
+            }
+        }
+        assert!(seen >= 1, "no receipt asserts the refusal line");
+    }
 }
