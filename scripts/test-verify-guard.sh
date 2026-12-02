@@ -26,6 +26,17 @@ refused cargo build --profile custom
 refused bash -c 'cargo build --profile "release"'
 refused bash -c "cargo build --profile 'custom'"
 refused bash -c "cargo build --profile='custom'"
+refused cargo bench
+refused cargo +nightly bench -p x
+refused cargo install --path .
+refused bash -c "cd x && cargo install foo"
+refused cargo build --profile dev --profile release
+refused cargo build --profile=dev --profile=custom
+refused bash -c "$(printf 'cargo build --profile\trelease')"
+refused bash -c "$(printf 'cargo build --profile\nrelease')"
+refused cargo build -vr
+refused cargo build -rv
+refused bash -c "echo hi; cargo build --release"
 refused cargo build --config profile.dev.debug-assertions=false
 refused cargo build --config=profile.dev.debug-assertions=false
 refused env RUSTFLAGS="-C debug-assertions=off" cargo build
@@ -40,6 +51,12 @@ allowed bash -c 'cargo build --profile "dev"'
 allowed cargo test -p dashboard-debug debug_assertions_off_exits_with_a_message
 allowed grep debug_assertions crates
 allowed cargo build --profile=test
+allowed cargo run -p dashboard-debug -- tree -r
+allowed cargo test -- --test-threads=1 -r
+allowed cargo test -- --release
+allowed bash -c "cargo run -- -r; cargo build"
+allowed cargo test bench
+allowed cargo build -p dashboard-debug -v
 allowed cargo check --workspace
 allowed bash
 allowed bash -c "ls -r"
