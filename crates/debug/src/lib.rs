@@ -35,6 +35,8 @@ pub mod selection;
 mod server;
 pub mod session;
 pub mod snapshot;
+#[cfg(test)]
+mod wiring_tests;
 pub mod writes;
 
 /// Start the debug bridge: create the runtime dir, socket and token file,
