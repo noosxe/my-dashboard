@@ -2953,9 +2953,10 @@ impl GithubPage {
                                         .on_click({
                                             let full_name = repo.full_name.clone();
                                             move |_, _, cx| {
-                                                cx.open_url(&format!(
-                                                    "https://github.com/{full_name}"
-                                                ))
+                                                dashboard_core::url_opener::open_url(
+                                                    cx,
+                                                    &format!("https://github.com/{full_name}"),
+                                                )
                                             }
                                         })
                                         .child(page_title(repo.full_name.clone()))
@@ -3551,7 +3552,7 @@ impl GithubPage {
                         .items_center()
                         .cursor_pointer()
                         .hover(|s| s.underline())
-                        .on_click(move |_, _, cx| cx.open_url(&url))
+                        .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url))
                         .child("Older history on GitHub")
                         .child(Icon::new(IconName::ExternalLink).size_3()),
                 )
@@ -4587,7 +4588,7 @@ fn connect_panel(auth: &AuthStatus, cx: &mut Context<GithubPage>) -> AnyElement 
                                 .label("Open github.com/login/device")
                                 .small()
                                 .on_click(move |_, _, cx| {
-                                    cx.open_url(&uri);
+                                    dashboard_core::url_opener::open_url(cx, &uri);
                                 }),
                         ),
                 )

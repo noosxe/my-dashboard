@@ -128,7 +128,7 @@ pub fn install(
         let _ = window.update(cx, |_, window, _| window.toggle_fullscreen());
     });
     cx.on_action(|_: &OpenRepository, cx| {
-        cx.open_url("https://github.com/noosxe/my-dashboard");
+        dashboard_core::url_opener::open_url(cx, "https://github.com/noosxe/my-dashboard");
     });
 
     if cfg!(target_os = "macos") {

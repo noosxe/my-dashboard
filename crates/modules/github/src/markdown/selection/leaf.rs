@@ -74,7 +74,7 @@ impl LeafElement {
                         .try_global::<LinkPress>()
                         .is_some_and(|press| is_click(*press, window.mouse_position()));
                     if let (true, Some(url)) = (clicked, urls.get(ix)) {
-                        cx.open_url(url);
+                        dashboard_core::url_opener::open_url(cx, url);
                     }
                 })
                 .into_any_element()

@@ -297,17 +297,21 @@ fn a_link_opens_on_a_plain_click_only(cx: &mut TestAppContext) {
     let (bodies, cx) = open(&[BODY], cx);
     let body = &bodies[0];
     // "gamma " puts the link at bytes 6..11.
+    let opened = |cx: &mut gpui::VisualTestContext| {
+        cx.update(|_, cx| dashboard_core::url_opener::recorder(cx).and_then(|r| r.last()))
+    };
     drag(at(body, LINKED, 6), at(body, LINKED, 10), cx);
-    assert_eq!(cx.opened_url(), None, "a drag inside the link selects");
+    assert_eq!(opened(cx), None, "a drag inside the link selects");
     assert_eq!(selected(cx), "delt");
 
     press(at(body, LINKED, 8), 1, true, cx);
-    assert_eq!(cx.opened_url(), None, "shift-click extends");
+    assert_eq!(opened(cx), None, "shift-click extends");
 
     // Elsewhere first: a press on the selection's own spot starts over.
     press(at(body, ALPHA, 0), 1, false, cx);
     press(at(body, LINKED, 8), 1, false, cx);
-    assert_eq!(cx.opened_url().as_deref(), Some("https://example.com/d"));
+    assert_eq!(opened(cx).as_deref(), Some("https://example.com/d"));
+    assert_eq!(cx.opened_url(), None, "the host browser is never asked");
 }
 
 #[gpui::test]

@@ -121,6 +121,9 @@ fn main() {
             #[cfg(not(all(feature = "debug-tools", debug_assertions)))]
             let extra_writers: Vec<Box<dyn dashboard_core::logging::LogWriter>> = Vec::new();
             std::mem::forget(dashboard_core::logging::init(paths, extra_writers));
+            // Links open in the host browser in a release build; a sealed
+            // build records them instead (docs/0088 D7).
+            dashboard_core::url_opener::install(cx);
             // Reads the debug marker (docs/0088 D8), which keeps it in the
             // binary for `dashboard-debug session start --binary`.
             if let Some(line) = debug_marker::log_line() {

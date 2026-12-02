@@ -6737,7 +6737,7 @@ pub fn start_connect(state: Entity<GithubState>, cx: &mut App) {
                 });
                 cx.notify();
             });
-            cx.open_url(&start.verification_uri);
+            dashboard_core::url_opener::open_url(cx, &start.verification_uri);
         });
 
         // Step 3 — poll until token, expiry, denial or deadline.

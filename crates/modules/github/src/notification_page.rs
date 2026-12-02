@@ -635,7 +635,7 @@ impl NotificationDetailPage {
                     .accessibility_label("Open on GitHub")
                     .on_click({
                         let url = self.web_url();
-                        move |_, _, cx| cx.open_url(&url)
+                        move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)
                     }),
             )
             .into_any_element()
