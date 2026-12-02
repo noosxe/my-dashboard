@@ -272,3 +272,27 @@ impl Module for GithubModule {
         )
     }
 }
+
+#[cfg(test)]
+mod sealed_roots_tests {
+    use dashboard_core::AppPaths;
+
+    /// docs/0088 D2: a test that resolves `AppPaths::init()` with no
+    /// override gets a per-process root under `test-roots`, never a real
+    /// folder.
+    #[test]
+    fn init_resolves_under_test_roots_without_an_override() {
+        let paths = AppPaths::init();
+        match std::env::var_os("DASHBOARD_STATE_DIR").filter(|v| !v.is_empty()) {
+            Some(dir) => assert!(paths.cache_dir().starts_with(dir)),
+            None => assert!(
+                paths
+                    .cache_dir()
+                    .components()
+                    .any(|c| c.as_os_str() == "test-roots"),
+                "{}",
+                paths.cache_dir().display()
+            ),
+        }
+    }
+}

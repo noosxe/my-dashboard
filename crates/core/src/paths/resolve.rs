@@ -66,6 +66,10 @@ pub struct Inputs<'a> {
     pub runtime_var: Option<PathBuf>,
     /// `DASHBOARD_STATE_DIR`, when set and non-empty.
     pub override_dir: Option<PathBuf>,
+    /// The per-process test root a sealed process uses when it has no
+    /// override. Only the sealed arm reads it, and only a sealed process
+    /// creates one.
+    pub sealed_root: Option<PathBuf>,
 }
 
 /// Roots under one directory: `{root}/{config,data,state,cache,runtime}`.
@@ -151,19 +155,23 @@ pub fn os_roots(
 /// Resolve the roots for `inputs`.
 ///
 /// The override wins in either identity. Without one, a release build
-/// uses the OS folders. A sealed build's own roots (test root, dev
-/// profile) arrive with the later steps of docs/0088 D2; until then it
-/// resolves like release.
+/// uses the OS folders and a sealed build its own root (docs/0088 D2).
 pub fn resolve(inputs: &Inputs<'_>) -> Roots {
     if let Some(root) = &inputs.override_dir {
         return under(root);
     }
     match inputs.identity {
-        Identity::Release | Identity::Debug => os_roots(
+        Identity::Release => os_roots(
             inputs.platform,
             inputs.folders,
             inputs.runtime_var.as_deref(),
             APP_DIR_NAME,
+        ),
+        Identity::Debug => under(
+            inputs
+                .sealed_root
+                .as_deref()
+                .expect("a sealed process resolves roots from an override or a test root"),
         ),
     }
 }
@@ -203,6 +211,7 @@ mod tests {
             folders,
             runtime_var: runtime.map(PathBuf::from),
             override_dir: over.map(PathBuf::from),
+            sealed_root: Some("/sealed".into()),
         }
     }
 
@@ -254,6 +263,19 @@ mod tests {
         assert_eq!(r.state, support);
         assert_eq!(r.cache, Path::new("/Users/u/Library/Caches/my-dashboard"));
         assert_eq!(r.runtime, support.join("runtime"));
+    }
+
+    #[test]
+    fn sealed_without_override_uses_its_own_root() {
+        let f = linux_folders();
+        let r = resolve(&inputs(
+            Identity::Debug,
+            Platform::Linux,
+            &f,
+            Some("/run/user/1"),
+            None,
+        ));
+        assert_eq!(r, under(Path::new("/sealed")));
     }
 
     #[test]

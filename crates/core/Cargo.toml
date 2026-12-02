@@ -18,6 +18,8 @@ serde.workspace = true
 serde_json.workspace = true
 jiff.workspace = true
 rusqlite.workspace = true
+# atexit cleanup of the per-process test root (docs/0088 D2).
+libc = "0.2"
 
 [dev-dependencies]
 # #[gpui::test] for the Navigator re-entry event (docs/0014 §5 D7).
