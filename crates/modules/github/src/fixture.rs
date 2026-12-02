@@ -73,7 +73,7 @@ pub(crate) const FIXTURE_ENV: &str = "DASHBOARD_GITHUB_FIXTURE";
 /// The fixture directory, when this is a debug build and the variable
 /// names one.
 pub(crate) fn fixture_dir() -> Option<PathBuf> {
-    if !cfg!(debug_assertions) {
+    if !dashboard_core::identity::is_debug() {
         return None;
     }
     std::env::var_os(FIXTURE_ENV)

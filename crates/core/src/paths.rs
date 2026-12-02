@@ -18,7 +18,12 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
-const APP_DIR_NAME: &str = "my-dashboard";
+use crate::identity;
+
+mod resolve;
+
+pub use resolve::{Inputs, OsFolders, Platform, Roots, os_roots, resolve};
+
 const STATE_DIR_ENV: &str = "DASHBOARD_STATE_DIR";
 
 pub struct AppPaths {
@@ -36,74 +41,33 @@ impl AppPaths {
     pub fn init() -> &'static AppPaths {
         static PATHS: OnceLock<AppPaths> = OnceLock::new();
         PATHS.get_or_init(|| {
-            let override_dir = std::env::var_os(STATE_DIR_ENV).filter(|v| !v.is_empty());
-            Self::resolve(override_dir.map(PathBuf::from))
+            let non_empty = |v: std::ffi::OsString| (!v.is_empty()).then(|| PathBuf::from(v));
+            let folders = OsFolders::from_dirs();
+            let roots = resolve(&Inputs {
+                identity: identity::current(),
+                platform: Platform::current(),
+                folders: &folders,
+                runtime_var: std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty),
+                override_dir: std::env::var_os(STATE_DIR_ENV).and_then(non_empty),
+            });
+            Self::from_roots(roots)
         })
     }
 
-    /// Pure core (unit-testable without touching process env).
-    fn resolve(custom_root: Option<PathBuf>) -> AppPaths {
-        if let Some(root) = custom_root {
-            return AppPaths {
-                config: root.join("config"),
-                data: root.join("data"),
-                state: root.join("state"),
-                cache: root.join("cache"),
-                runtime: root.join("runtime"),
-            };
+    fn from_roots(roots: Roots) -> AppPaths {
+        AppPaths {
+            config: roots.config,
+            data: roots.data,
+            state: roots.state,
+            cache: roots.cache,
+            runtime: roots.runtime,
         }
+    }
 
-        #[cfg(target_os = "macos")]
-        {
-            // Native mapping (0004 Q2): Application Support holds both
-            // config and data; state has no macOS convention → data root.
-            let app_support = dirs::data_local_dir()
-                .expect("failed to resolve ~/Library/Application Support")
-                .join(APP_DIR_NAME);
-            let cache = dirs::cache_dir()
-                .expect("failed to resolve ~/Library/Caches")
-                .join(APP_DIR_NAME);
-            AppPaths {
-                config: app_support.clone(),
-                data: app_support.clone(),
-                state: app_support.clone(),
-                cache,
-                // No macOS runtime convention either — state-root fallback
-                // (docs/0010 D2; macOS support is deferred anyway).
-                runtime: app_support.join("runtime"),
-            }
-        }
-
-        #[cfg(not(target_os = "macos"))]
-        {
-            // XDG platforms (Linux; sane stand-ins anywhere else if ever
-            // compiled). `state_dir()` is Linux-only in `dirs`, hence the
-            // data-root fallback for the non-macOS/non-XDG remainder.
-            let state_root = dirs::state_dir()
-                .or_else(dirs::data_local_dir)
-                .expect("failed to resolve XDG state home");
-            let state = state_root.join(APP_DIR_NAME);
-            // Volatile per-user slot (docs/0010 D2): XDG runtime dir when the
-            // session provides one (SSH sessions sometimes don't), state
-            // root otherwise.
-            let runtime = std::env::var_os("XDG_RUNTIME_DIR")
-                .filter(|v| !v.is_empty())
-                .map(|v| PathBuf::from(v).join(APP_DIR_NAME))
-                .unwrap_or_else(|| state.join("runtime"));
-            AppPaths {
-                config: dirs::config_dir()
-                    .expect("failed to resolve XDG config home")
-                    .join(APP_DIR_NAME),
-                data: dirs::data_local_dir()
-                    .expect("failed to resolve XDG data home")
-                    .join(APP_DIR_NAME),
-                state,
-                cache: dirs::cache_dir()
-                    .expect("failed to resolve XDG cache home")
-                    .join(APP_DIR_NAME),
-                runtime,
-            }
-        }
+    /// Roots under one directory (`{root}/{config,data,state,cache,runtime}`).
+    #[cfg(test)]
+    fn under(root: PathBuf) -> AppPaths {
+        Self::from_roots(resolve::under(&root))
     }
 
     pub fn config_dir(&self) -> &Path {
@@ -199,7 +163,7 @@ mod tests {
 
     #[test]
     fn env_override_redirects_all_roots() {
-        let paths = AppPaths::resolve(Some(PathBuf::from("/tmp/dash-test-root")));
+        let paths = AppPaths::under(PathBuf::from("/tmp/dash-test-root"));
         assert_eq!(paths.config_dir(), Path::new("/tmp/dash-test-root/config"));
         assert_eq!(paths.data_dir(), Path::new("/tmp/dash-test-root/data"));
         assert_eq!(paths.state_dir(), Path::new("/tmp/dash-test-root/state"));
@@ -214,13 +178,13 @@ mod tests {
     fn logs_dir_lives_under_data_root() {
         // docs/0008 D4: app-level diagnostics, deliberately under data (not
         // state or cache — logs are neither user state nor re-derivable).
-        let paths = AppPaths::resolve(Some(PathBuf::from("/tmp/dash-test-root")));
+        let paths = AppPaths::under(PathBuf::from("/tmp/dash-test-root"));
         assert_eq!(paths.logs_dir(), Path::new("/tmp/dash-test-root/data/logs"));
     }
 
     #[test]
     fn shell_state_file_lives_in_state_root() {
-        let paths = AppPaths::resolve(Some(PathBuf::from("/tmp/dash-test-root")));
+        let paths = AppPaths::under(PathBuf::from("/tmp/dash-test-root"));
         assert_eq!(
             paths.shell_state_file(),
             Path::new("/tmp/dash-test-root/state/shell.json")
@@ -229,7 +193,7 @@ mod tests {
 
     #[test]
     fn settings_file_lives_in_state_root() {
-        let paths = AppPaths::resolve(Some(PathBuf::from("/tmp/dash-test-root")));
+        let paths = AppPaths::under(PathBuf::from("/tmp/dash-test-root"));
         assert_eq!(
             paths.settings_file(),
             Path::new("/tmp/dash-test-root/state/settings.json")
@@ -242,7 +206,7 @@ mod tests {
             "dash-paths-test-module-state-{}",
             std::process::id()
         ));
-        let paths = AppPaths::resolve(Some(root.clone()));
+        let paths = AppPaths::under(root.clone());
         let dir = paths.module_state_dir("../notes evil/..");
         assert!(dir.starts_with(root.join("state/modules")));
         assert_eq!(
@@ -259,7 +223,7 @@ mod tests {
             "dash-paths-test-module-data-{}",
             std::process::id()
         ));
-        let paths = AppPaths::resolve(Some(root.clone()));
+        let paths = AppPaths::under(root.clone());
         let dir = paths.module_data_dir("../notes evil/..");
         assert!(dir.starts_with(root.join("data/modules")));
         assert_eq!(

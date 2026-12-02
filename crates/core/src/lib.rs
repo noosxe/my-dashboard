@@ -5,6 +5,7 @@ pub mod data_color;
 pub mod fixture_control;
 pub mod freshness;
 pub mod home;
+pub mod identity;
 pub mod logging;
 pub mod module;
 pub mod nav;

@@ -319,6 +319,9 @@ fn flight(rng: &mut Rng, p: &Profile, t: u64, rest: &mut Window, gql: &mut Windo
 
 /// The day count `SEED_ENV` asks for, when the fixture mode is on.
 pub(crate) fn seed_days(fixture: bool) -> Option<u32> {
+    if !dashboard_core::identity::is_debug() {
+        return None;
+    }
     let raw = std::env::var(SEED_ENV).ok().filter(|v| !v.is_empty())?;
     if !fixture {
         log::warn!("usage seed: {SEED_ENV} needs the GitHub fixture mode — ignored");
