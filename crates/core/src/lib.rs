@@ -1,5 +1,12 @@
 //! my-dashboard core: module framework, navigation, home grid, app shell.
 
+// Tests run only with debug assertions on (docs/0088 D8): a build that
+// switches them off has release semantics and would reach the real app.
+#[cfg(all(test, not(debug_assertions)))]
+compile_error!(
+    "tests must run in a debug build with debug assertions on; a release build is the real app (docs/0088 D8)"
+);
+
 pub mod app_db;
 mod app_db_name;
 pub mod data_color;

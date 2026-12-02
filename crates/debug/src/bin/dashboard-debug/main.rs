@@ -7,6 +7,13 @@
 //! session lifecycle I/O in [`session`]; this file is only wiring:
 //! connect, auth, request/response, render.
 
+// Tests run only with debug assertions on (docs/0088 D8): a build that
+// switches them off has release semantics and would reach the real app.
+#[cfg(all(test, not(debug_assertions)))]
+compile_error!(
+    "tests must run in a debug build with debug assertions on; a release build is the real app (docs/0088 D8)"
+);
+
 mod receipts;
 mod selection;
 mod session;

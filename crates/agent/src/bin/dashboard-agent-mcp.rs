@@ -15,6 +15,13 @@
 //! JSON-RPC messages (the stdio transport forbids anything else); all
 //! diagnostics go to stderr.
 
+// Tests run only with debug assertions on (docs/0088 D8): a build that
+// switches them off has release semantics and would reach the real app.
+#[cfg(all(test, not(debug_assertions)))]
+compile_error!(
+    "tests must run in a debug build with debug assertions on; a release build is the real app (docs/0088 D8)"
+);
+
 use std::io::BufRead;
 use std::path::PathBuf;
 use std::process::ExitCode;
