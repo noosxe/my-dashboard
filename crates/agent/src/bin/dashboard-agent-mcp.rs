@@ -72,12 +72,32 @@ fn main() -> ExitCode {
         }
     }
 
-    let runtime_dir =
-        runtime_dir.unwrap_or_else(|| dashboard_core::AppPaths::init().runtime_dir().to_path_buf());
+    let runtime_dir = runtime_dir_or_default(
+        runtime_dir,
+        &dashboard_core::paths::External::from_env(),
+        || dashboard_core::AppPaths::init().runtime_dir().to_path_buf(),
+    );
 
     match call {
         Some((op, params)) => run_call(&runtime_dir, &op, &params),
         None => run_stdio(&runtime_dir),
+    }
+}
+
+/// The runtime dir to connect to. A `--runtime-dir` that reaches the real
+/// app's folders panics in a sealed build (docs/0088 D3): this binary
+/// would read the installed app's token and connect to it.
+fn runtime_dir_or_default(
+    given: Option<PathBuf>,
+    external: &dashboard_core::paths::External,
+    default: impl FnOnce() -> PathBuf,
+) -> PathBuf {
+    match given {
+        Some(dir) => {
+            external.assert_clear("--runtime-dir", &dir);
+            dir
+        }
+        None => default(),
     }
 }
 
@@ -140,5 +160,58 @@ fn print_envelope(outcome: &Result<serde_json::Value, RpcError>) -> ExitCode {
         ExitCode::SUCCESS
     } else {
         ExitCode::FAILURE
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use dashboard_core::identity::Identity;
+    use dashboard_core::paths::{External, OsFolders, Platform};
+
+    fn external(identity: Identity) -> External {
+        External {
+            identity,
+            platform: Platform::Linux,
+            folders: OsFolders {
+                config: Some("/h/config".into()),
+                data_local: Some("/h/data".into()),
+                state: Some("/h/state".into()),
+                cache: Some("/h/cache".into()),
+            },
+            runtime_var: Some("/run/user/1".into()),
+        }
+    }
+
+    #[test]
+    #[should_panic(expected = "--runtime-dir /run/user/1/my-dashboard is the real app's folder")]
+    fn a_runtime_dir_at_the_real_app_is_refused() {
+        runtime_dir_or_default(
+            Some("/run/user/1/my-dashboard".into()),
+            &external(Identity::Debug),
+            || unreachable!(),
+        );
+    }
+
+    #[test]
+    fn other_runtime_dirs_and_release_pass() {
+        let sealed = external(Identity::Debug);
+        let dir = runtime_dir_or_default(
+            Some("/w/session/runtime".into()),
+            &sealed,
+            || unreachable!(),
+        );
+        assert_eq!(dir, PathBuf::from("/w/session/runtime"));
+        let release = external(Identity::Release);
+        let dir = runtime_dir_or_default(
+            Some("/run/user/1/my-dashboard".into()),
+            &release,
+            || unreachable!(),
+        );
+        assert_eq!(dir, PathBuf::from("/run/user/1/my-dashboard"));
+        assert_eq!(
+            runtime_dir_or_default(None, &sealed, || "/d".into()),
+            PathBuf::from("/d")
+        );
     }
 }

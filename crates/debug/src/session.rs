@@ -23,7 +23,9 @@ pub fn valid_name(name: &str) -> bool {
 /// The managed root all sessions live under (D1):
 /// `$XDG_RUNTIME_DIR/dashboard-debug/sessions`, `/tmp` fallback.
 pub fn sessions_root() -> PathBuf {
-    sessions_root_from(std::env::var_os("XDG_RUNTIME_DIR").as_deref())
+    let root = sessions_root_from(std::env::var_os("XDG_RUNTIME_DIR").as_deref());
+    dashboard_core::paths::external::assert_clear("the debug-session directory", &root);
+    root
 }
 
 /// [`sessions_root`] with an explicit `XDG_RUNTIME_DIR` value, so the
@@ -33,6 +35,33 @@ pub fn sessions_root_from(xdg: Option<&std::ffi::OsStr>) -> PathBuf {
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("/tmp"));
     base.join("dashboard-debug").join("sessions")
+}
+
+/// The socket and token a bridge client is about to use under
+/// `runtime_dir`, in that order. Panics in a sealed build when either lies
+/// in the real app's folders, so a client can never reach the installed
+/// app (docs/0088 D3).
+pub fn bridge_endpoint(
+    runtime_dir: &Path,
+    external: &dashboard_core::paths::External,
+) -> (PathBuf, PathBuf) {
+    let socket = runtime_dir.join("debug.sock");
+    let token = runtime_dir.join("debug.token");
+    external.assert_clear("the bridge socket", &socket);
+    external.assert_clear("the bridge token", &token);
+    (socket, token)
+}
+
+/// [`bridge_endpoint`] for this process.
+pub fn bridge_endpoint_here(runtime_dir: &Path) -> (PathBuf, PathBuf) {
+    bridge_endpoint(runtime_dir, &dashboard_core::paths::External::from_env())
+}
+
+/// A session record's `state_dir`, which is read from a file and becomes
+/// `DASHBOARD_STATE_DIR`. Panics in a sealed build when it reaches the
+/// real app's folders.
+pub fn assert_state_dir_clear(external: &dashboard_core::paths::External, state_dir: &str) {
+    external.assert_clear("the session record's state_dir", Path::new(state_dir));
 }
 
 /// The on-disk record of one session (D1): everything later verbs must
@@ -237,6 +266,39 @@ pub fn binary_refusal(path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    fn external() -> dashboard_core::paths::External {
+        use dashboard_core::paths::{External, OsFolders, Platform};
+        External {
+            identity: dashboard_core::identity::Identity::Debug,
+            platform: Platform::Linux,
+            folders: OsFolders {
+                config: Some("/h/config".into()),
+                data_local: Some("/h/data".into()),
+                state: Some("/h/state".into()),
+                cache: Some("/h/cache".into()),
+            },
+            runtime_var: Some("/run/user/1".into()),
+        }
+    }
+
+    #[test]
+    fn a_bridge_endpoint_in_a_session_passes() {
+        let (socket, token) = bridge_endpoint(Path::new("/w/s/state/runtime"), &external());
+        assert_eq!(socket, Path::new("/w/s/state/runtime/debug.sock"));
+        assert_eq!(token, Path::new("/w/s/state/runtime/debug.token"));
+    }
+
+    #[test]
+    #[should_panic(expected = "the bridge socket")]
+    fn the_installed_apps_socket_is_refused() {
+        bridge_endpoint(Path::new("/run/user/1/my-dashboard"), &external());
+    }
+
+    #[test]
+    #[should_panic(expected = "the session record's state_dir")]
+    fn a_state_dir_at_the_installed_app_is_refused() {
+        assert_state_dir_clear(&external(), "/h/cache/my-dashboard");
+    }
     use super::*;
 
     #[test]

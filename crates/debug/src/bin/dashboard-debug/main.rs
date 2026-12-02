@@ -204,11 +204,10 @@ fn run() -> i32 {
 /// stderr, doctor's check table).
 pub(crate) fn connect_quiet() -> Result<Conn, i32> {
     let runtime_dir = dashboard_core::AppPaths::init().runtime_dir().to_path_buf();
-    let token_path = runtime_dir.join("debug.token");
+    let (socket_path, token_path) = dashboard_debug::session::bridge_endpoint_here(&runtime_dir);
     let Ok(token) = std::fs::read_to_string(&token_path).map(|t| t.trim().to_string()) else {
         return Err(1);
     };
-    let socket_path = runtime_dir.join("debug.sock");
     let Ok(stream) = UnixStream::connect(&socket_path) else {
         return Err(1);
     };
