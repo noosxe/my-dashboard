@@ -49,6 +49,21 @@ pub fn sessions_root_from(xdg: Option<&std::ffi::OsStr>) -> PathBuf {
     base.join("dashboard-debug").join("sessions")
 }
 
+/// Why `DASHBOARD_GITHUB_FIXTURE` cannot be passed on to a session's app:
+/// a directory inside the real app's folders. The app panics on it at
+/// startup, which a person would only see as a readiness timeout, so
+/// `session start` asks first (docs/0088 D3). `None` for unset, empty,
+/// `signed-out` and any other path.
+pub fn fixture_env_refusal(
+    external: &dashboard_core::paths::External,
+    value: Option<&std::ffi::OsStr>,
+) -> Option<String> {
+    let value = value.filter(|v| !v.is_empty() && *v != "signed-out")?;
+    external
+        .check("DASHBOARD_GITHUB_FIXTURE", Path::new(value))
+        .err()
+}
+
 /// [`read_record`], then refuse a record whose `state_dir` reaches the real
 /// app's folders (docs/0088 D3), before any verb acts on it: `stop` would
 /// otherwise remove what the record names. Panics in a sealed build.
@@ -304,6 +319,22 @@ pub fn binary_refusal(path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_fixture_variable_in_the_real_app_is_refused_before_spawning() {
+        let e = external();
+        let os = std::ffi::OsStr::new;
+        let msg = fixture_env_refusal(&e, Some(os("/h/cache/my-dashboard/github"))).unwrap();
+        assert!(msg.starts_with("DASHBOARD_GITHUB_FIXTURE "), "{msg}");
+        for ok in [
+            None,
+            Some(os("")),
+            Some(os("signed-out")),
+            Some(os("/w/fixtures")),
+        ] {
+            assert_eq!(fixture_env_refusal(&e, ok), None, "{ok:?}");
+        }
+    }
+
     #[test]
     fn the_sessions_root_passes_under_the_runtime_dir_and_the_fallback() {
         let e = external();

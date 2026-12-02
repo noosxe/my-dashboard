@@ -134,6 +134,14 @@ fn start(name: &str, binary: Option<&str>, size: (u32, u32), timeout_secs: u64) 
         eprintln!("invalid session name {name:?} — must match ^[a-z0-9][a-z0-9-]{{0,31}}$");
         return 2;
     }
+    // The app would panic on it at startup; say so here (docs/0088 D3).
+    if let Some(reason) = dashboard_debug::session::fixture_env_refusal(
+        &dashboard_core::paths::External::from_env(),
+        std::env::var_os("DASHBOARD_GITHUB_FIXTURE").as_deref(),
+    ) {
+        eprintln!("{reason}");
+        return 2;
+    }
     let Some(xdg_runtime) = std::env::var_os("XDG_RUNTIME_DIR") else {
         eprintln!("XDG_RUNTIME_DIR is not set — headless sway creates its socket there");
         return 1;
