@@ -5,6 +5,7 @@
 #
 # Prerequisites (the deterministic raise):
 #   mkdir /tmp/0059-locked && chmod 000 /tmp/0059-locked
+#   DASHBOARD_GITHUB_FIXTURE=signed-out \
 #   DASHBOARD_STATE_DIR=/tmp/0059-locked/dashboard \
 #     dashboard-debug session start --name notif --size 1280x800
 #   (the unwritable state dir trips the degrade toast exactly once —

@@ -476,7 +476,7 @@ exposes three control commands, so a receipt can make a change happen "on
 GitHub's side" at a time it chooses and prove what the app then fetched.
 Both live in `dashboard_core::fixture_control` (a process-wide log and a
 handler hook the transport registers) and are answered inline on the
-socket thread. Debug builds with `DASHBOARD_GITHUB_FIXTURE` only; with no
+socket thread. Debug builds in fixture mode only (the default, docs/0088 D6); with no
 fixture transport `app.fixture` answers `-32602` ("no fixture transport").
 
 | Method | Params | Result |
@@ -523,8 +523,8 @@ strict reading of "absent". `assert-diff-label` compares saved snapshots,
 which keep only the normalized label, so it takes the token form.
 
 Nothing records outside fixture mode: only the fixture transport calls
-`write_log::record`, and it is built only in debug builds with
-`DASHBOARD_GITHUB_FIXTURE` set.
+`write_log::record`, and it is built only in debug builds, in fixture
+mode (`DASHBOARD_GITHUB_FIXTURE` unset or a directory, not `signed-out`).
 
 ### D13 — `window.selected_text`: asserting a selection (docs/0087)
 

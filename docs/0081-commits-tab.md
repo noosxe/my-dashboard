@@ -759,18 +759,21 @@ The tab UI shipped as designed, with these refinements:
 
 ### 12.1 Verification fixtures (container captures)
 
-> **Amended by docs/0088** D6: every debug build is offline. The
-> `signed-out` value of `DASHBOARD_GITHUB_FIXTURE`, and an unset or empty
-> variable until fixtures become the default (docs/0088 step 4), give an
-> empty in-memory token store and a transport that refuses everything,
-> so the signed-out and connect surfaces render deterministically. A
-> named directory is served as below.
+> **Amended by docs/0088** D6: fixture mode is no longer opt-in. Every
+> debug build is offline. With `DASHBOARD_GITHUB_FIXTURE` unset or empty
+> it serves the committed fixtures of its checkout
+> (`crates/debug/verify/fixtures/github`, a compile-time path that exists
+> only in debug builds). A named directory is served as below. The value
+> `signed-out` gives an empty in-memory token store and a transport that
+> refuses everything, so the signed-out and connect surfaces render
+> deterministically (the audit and golden receipts start their session
+> with it).
 
 The docs/0071 container has no network credentials and no keyring, so
 no signed-in GitHub surface could be driven or captured there. Stage 2
 adds a debug-build-only fixture mode:
 
-- **`DASHBOARD_GITHUB_FIXTURE=<dir>`** swaps the module's transport and
+- **`DASHBOARD_GITHUB_FIXTURE=<dir>`** (default: the committed tree) swaps the module's transport and
   token store (`fixture.rs`): a fake non-expiring token that never
   touches the keychain, and an offline `Http` that answers
   `query <Operation>` from `<dir>/graphql/<Operation>.json` and

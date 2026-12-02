@@ -31,9 +31,13 @@
 # window-relative pixels — and wall-clock labels ("as of HH:MM") are
 # normalized at capture. Refresh only in a reviewed PR: drift after
 # that is red — fix the UI or refresh the baseline, never mid-receipt.
+# The goldens show the signed-out boot, so the session starts with
+# DASHBOARD_GITHUB_FIXTURE=signed-out: an unset variable now serves the
+# committed fixtures, signed in (docs/0088 D6).
 # Prerequisites: the containerized env (docs/0071), session named
 # `audit` at 1280x800:
-#   scripts/verify.sh sh -c 'cargo run -q -p dashboard-debug -- \
+#   scripts/verify.sh sh -c 'DASHBOARD_GITHUB_FIXTURE=signed-out \
+#     cargo run -q -p dashboard-debug -- \
 #     session start --name audit --size 1280x800 \
 #     --binary /tmp/target/debug/my-dashboard'
 # Run (in-container): dashboard-debug run crates/debug/verify/audit.txt

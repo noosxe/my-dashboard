@@ -9,7 +9,9 @@
 # that is red: fix the UI or refresh the baseline in a reviewed PR —
 # never mid-receipt.
 #
-# Prerequisites: dashboard-debug session start --name golden --size 1280x800
+# Prerequisites: DASHBOARD_GITHUB_FIXTURE=signed-out (an unset variable now
+# serves the signed-in fixtures, docs/0088 D6) dashboard-debug session start
+# --name golden --size 1280x800
 # Run: dashboard-debug run crates/debug/verify/golden.txt
 
 --session golden

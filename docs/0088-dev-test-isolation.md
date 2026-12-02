@@ -544,6 +544,7 @@ amended docs for the part it ships.
    `scripts/lib/verify-guard.sh`, tested by `scripts/test-verify-guard.sh`.
 4. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
    client, fixtures by default, the receipts and docs/0071 recipes.
+   *Shipped.*
 5. **Outward effects and tooling** (D7, D3's external inputs, the
    process-id match).
 6. **Lints, rules and cleanup** (D9): `clippy.toml`, the scan test,

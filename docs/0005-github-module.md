@@ -362,10 +362,10 @@ Unknown fields ignored (serde default) — forward compatible. GitHub payloads a
 - **Keychain:** unit tests use keyring's mock credential store; real
   Secret Service covered by human checks. A debug build cannot reach
   either: `KeyringTokenStore` panics before any keyring call, which a
-  test pins (docs/0088 D4). A sealed process with no fixture directory is
-  signed out: an empty in-memory token store and a transport that refuses
-  every request (`DASHBOARD_GITHUB_FIXTURE=signed-out` asks for it
-  explicitly, docs/0088 D6). The human checks above that need the real
+  test pins (docs/0088 D4). A sealed process with no fixture variable
+  serves the committed fixtures, signed in with a fake token.
+  `DASHBOARD_GITHUB_FIXTURE=signed-out` gives an empty in-memory token
+  store and a transport that refuses every request (docs/0088 D6). The human checks above that need the real
   keychain or network run in a release build, by a person.
 - **Human checks (Hyprland):** connect end-to-end; `secret-tool
   lookup service com.noosxe.my-dashboard` shows the token; card counts vs

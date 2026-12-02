@@ -5,6 +5,7 @@
 # which is exactly the testability seam the design bought.
 #
 # Prerequisites:
+#   DASHBOARD_GITHUB_FIXTURE=signed-out \
 #   DASHBOARD_STATE_DIR=/tmp/favicon-verify/dashboard \
 #     dashboard-debug session start --name favicon --size 1440x900
 #   mkdir -p /tmp/favicon-out   (fresh: no collisions on first run)
