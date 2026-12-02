@@ -91,6 +91,10 @@ pub struct UreqClient {
 
 impl UreqClient {
     pub fn new(token: SharedToken) -> Self {
+        assert!(
+            !dashboard_core::identity::is_debug(),
+            "UreqClient::new in a sealed (debug) build: no real network (docs/0088 D5)"
+        );
         Self {
             agent: ureq::AgentBuilder::new()
                 .timeout_connect(Duration::from_secs(10))
@@ -328,6 +332,13 @@ pub(crate) mod mock {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// docs/0088 D5: a sealed build never builds the real transport.
+    #[test]
+    #[should_panic(expected = "UreqClient::new in a sealed")]
+    fn the_real_client_cannot_be_built_in_a_sealed_build() {
+        let _ = UreqClient::new(Arc::new(RwLock::new(None)));
+    }
 
     #[test]
     fn ratelimit_needs_all_three_headers() {

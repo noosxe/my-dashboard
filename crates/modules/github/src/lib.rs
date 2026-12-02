@@ -12,6 +12,7 @@
 pub mod agent_ops;
 pub mod api;
 pub mod auth;
+mod backend;
 pub mod card;
 mod commit_row;
 mod commits;
@@ -148,12 +149,12 @@ impl Module for GithubModule {
         // Keychain-backed token slot + shared client + cache root (0005 Q3/Q6).
         // docs/0081 §12: a debug-build fixture dir swaps the keychain and
         // the network for committed JSON (the docs/0071 captures).
-        let fixture = fixture::fixture_dir();
+        let backend = backend::current();
         // docs/0081 §12.1 (#536): the seeded usage ledger — debug
         // builds only, fixture mode only, before any window exists so
         // the usage page's first open reads it.
         #[cfg(debug_assertions)]
-        if let Some(days) = usage_seed::seed_days(fixture.is_some()) {
+        if let Some(days) = usage_seed::seed_days(matches!(backend, backend::Backend::Fixture(_))) {
             usage_seed::seed(
                 &dashboard_core::usage_records::sink(cx),
                 &dashboard_core::usage_records::source(cx),
@@ -161,10 +162,10 @@ impl Module for GithubModule {
                 days,
             );
         }
-        let store: Arc<dyn TokenStore> = if fixture.is_some() {
-            Arc::new(fixture::FixtureTokenStore)
-        } else {
-            Arc::new(KeyringTokenStore)
+        let store: Arc<dyn TokenStore> = match &backend {
+            backend::Backend::Fixture(_) => Arc::new(fixture::FixtureTokenStore),
+            backend::Backend::SignedOut => Arc::new(backend::MemoryTokenStore::default()),
+            backend::Backend::Real => Arc::new(KeyringTokenStore),
         };
         let shared_token: SharedToken = Arc::new(std::sync::RwLock::new(None));
         // Refresh-token slot (docs/0011 §4.3) — same handling rules as
@@ -175,9 +176,10 @@ impl Module for GithubModule {
         // transports and the auth flows borrow `state.client`, so no
         // call site changes.
         let usage = usage::new_ledger();
-        let transport: Arc<dyn Http> = match fixture {
-            Some(dir) => Arc::new(fixture::FixtureHttp::new(dir)),
-            None => Arc::new(UreqClient::new(shared_token.clone())),
+        let transport: Arc<dyn Http> = match backend {
+            backend::Backend::Fixture(dir) => Arc::new(fixture::FixtureHttp::new(dir)),
+            backend::Backend::SignedOut => Arc::new(backend::RefusingHttp),
+            backend::Backend::Real => Arc::new(UreqClient::new(shared_token.clone())),
         };
         let client: Arc<dyn Http> = usage::CountingHttp::wrap(transport, usage.clone());
         let cache = GithubCache::new(paths);
