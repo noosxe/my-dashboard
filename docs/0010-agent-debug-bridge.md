@@ -260,8 +260,10 @@ us.
    Orca — the known trade-off of auto-enable. A pleasant side effect:
    the dashboard itself becomes screen-reader-accessible while active.
 3. connects to the a11y bus, finds our app among the desktop's embedded
-   applications (matched on the executable name accesskit publishes
-   under), and reads its root children — the touch that proves
+   applications (matched on **process id**: the bus daemon reports each
+   application's pid and the bridge takes the one equal to its own, since
+   the name accesskit publishes, the executable's file name, can be shared
+   with the installed app; docs/0088 D8), and reads its root children — the touch that proves
    registration happened (bounded retries, 5 × 200 ms).
 
 The flip is **restored to false on graceful app exit** (`app.run`
@@ -515,7 +517,14 @@ CLI verbs (also receipt-script steps):
   (`dashboard_app`, info) that proves a `RUST_LOG` captures the app's own
   records: absence is then unproven. Receipts
   assert `assert-no-log error "http: refused"`, so no image request
-  reached a real host (docs/0088 D5).
+  reached a real host (docs/0088 D5). A link that would open in the host
+  browser is recorded instead (docs/0088 D7): the app logs
+  `url_opener: recorded, not opened: <url>` at info level (target
+  `dashboard_core::url_opener`). It is in the ring only when `RUST_LOG`
+  admits it, for example `RUST_LOG=warn,dashboard_app=info,dashboard_core::url_opener=info`;
+  a receipt then reads it back from `logs` or asserts its absence with
+  `assert-no-log info "url_opener: recorded"`. The socket and token the CLI connects to are
+  checked against the real app's folders before use (docs/0088 D3).
 - `sleep <secs>` (receipt scripts only; 1–120) — real time passes. The
   age floors (docs/0084 D2) are measured on the app's own clock, which no
   verb moves, so a receipt about a floor waits it out; keep it as short

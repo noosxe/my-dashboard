@@ -127,7 +127,10 @@ consent screen the user approves.
 - `Badge`, `Avatar`, `Spinner`, `Skeleton`, `Button` — row furniture and
   [DG] states.
 - `cx.open_url(&str)` exists (gpui `app.rs:1493`) — opens the verification
-  URL and PR/notification links.
+  URL and PR/notification links. *(Amended by docs/0088 D7: links go
+  through `dashboard_core::url_opener::open_url`, which opens the host
+  browser in a release build and records the URL in a debug build; the
+  `cx.open_url` mentions in this and other docs mean that helper.)*
 - **No GitHub icon** in the bundled icon set at this rev — the app bundles
   its own GitHub-mark SVG via its asset source. *(Post-merge: core grew
   `ModuleIcon::Custom` asset-path icons, so the mark now renders in the

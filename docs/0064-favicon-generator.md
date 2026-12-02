@@ -152,6 +152,10 @@ export dir, written through core's `DebouncedSave` (drafts pattern).
 **Not** the app-DB rail — 0063 §9 ruled JSON stores stay put, and this
 is user preference, not log data.
 
+> **Amended by docs/0088** D3: a debug build refuses an export directory
+> inside the real app's folders. The export reports a failed run (the
+> directory is typed or picked in the UI) and creates nothing there.
+
 ### D9 — Analytics: one record per export
 
 `module "favicon"`, `op "export"`, `surface "page"`, `trigger "manual"`,
