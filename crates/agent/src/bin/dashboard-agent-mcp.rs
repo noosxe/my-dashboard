@@ -31,6 +31,7 @@ usage:
   dashboard-agent-mcp --help | --version";
 
 fn main() -> ExitCode {
+    dashboard_core::AppPaths::use_dev_profile();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut runtime_dir: Option<PathBuf> = None;
     let mut call: Option<(String, String)> = None;

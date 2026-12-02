@@ -68,14 +68,19 @@ const PRUNE_INTERVAL: Duration = Duration::from_secs(60 * 60);
 /// `busy_timeout` for both connections (D5): a brief wait outlasts any
 /// sane commit; contention beyond it is not worth stalling reads for.
 const BUSY_TIMEOUT: Duration = Duration::from_secs(2);
-/// The database file name under [`AppPaths::data_dir`] (D2).
-const DB_FILE: &str = "usage.db";
 /// The chain head (D4 + docs/0063 D2): one centrally-ordered,
 /// additive-only migration chain per database file — no concern bumps
 /// `user_version` alone. v1 = `usage_records` (docs/0057), v2 =
 /// `notification_log` (docs/0063), v3 = `github_documents`
 /// (docs/0072 D8).
 const SCHEMA_VERSION: i64 = 3;
+
+/// The database file name under [`AppPaths::data_dir`] (D2; docs/0088
+/// D2): `usage.db` in a release build, named after the schema chain in a
+/// sealed one.
+pub(crate) fn db_file_name_for(identity: crate::identity::Identity) -> String {
+    crate::app_db_name::db_file_name(identity, &[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3])
+}
 
 /// Schema v1 (docs/0057 D4): column order mirrors [`UsageRecord`];
 /// Option fields are nullable columns, bools are 0/1. `trigger_kind` is
@@ -326,7 +331,11 @@ impl SQLiteStore {
     /// is unusable. `main` owns the returned handle so the quit hook
     /// can call [`flush_blocking`](Self::flush_blocking).
     pub fn open_or_fallback(paths: &AppPaths) -> Arc<Self> {
-        Self::open_at(paths.data_dir().join(DB_FILE))
+        Self::open_at(
+            paths
+                .data_dir()
+                .join(db_file_name_for(crate::identity::current())),
+        )
     }
 
     /// Open (creating as needed) at an explicit path — the test seam

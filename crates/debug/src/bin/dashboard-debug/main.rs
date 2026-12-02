@@ -23,6 +23,7 @@ use dashboard_debug::snapshot;
 use serde_json::{Value, json};
 
 fn main() {
+    dashboard_core::AppPaths::use_dev_profile();
     restore_sigpipe_default();
     std::process::exit(run());
 }

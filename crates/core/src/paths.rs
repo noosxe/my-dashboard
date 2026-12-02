@@ -17,6 +17,7 @@
 
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::identity;
 
@@ -26,6 +27,9 @@ mod test_root;
 pub use resolve::{Inputs, OsFolders, Platform, Roots, os_roots, resolve};
 
 const STATE_DIR_ENV: &str = "DASHBOARD_STATE_DIR";
+
+static DEV_PROFILE: AtomicBool = AtomicBool::new(false);
+static ROOTS_READ: AtomicBool = AtomicBool::new(false);
 
 pub struct AppPaths {
     config: PathBuf,
@@ -42,23 +46,44 @@ impl AppPaths {
     pub fn init() -> &'static AppPaths {
         static PATHS: OnceLock<AppPaths> = OnceLock::new();
         PATHS.get_or_init(|| {
+            ROOTS_READ.store(true, Ordering::SeqCst);
+            let dev_profile = DEV_PROFILE.load(Ordering::SeqCst);
             let non_empty = |v: std::ffi::OsString| (!v.is_empty()).then(|| PathBuf::from(v));
             let folders = OsFolders::from_dirs();
             let override_dir = std::env::var_os(STATE_DIR_ENV).and_then(non_empty);
             let identity = identity::current();
-            // Only a sealed process without an override needs a test root.
-            let sealed_root = (identity == identity::Identity::Debug && override_dir.is_none())
-                .then(|| test_root::get().to_path_buf());
+            // Only a sealed process with neither an override nor the dev
+            // profile needs a test root.
+            let sealed_root =
+                (identity == identity::Identity::Debug && override_dir.is_none() && !dev_profile)
+                    .then(|| test_root::get().to_path_buf());
             let roots = resolve(&Inputs {
                 identity,
                 platform: Platform::current(),
                 folders: &folders,
                 runtime_var: std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty),
                 override_dir,
+                dev_profile,
                 sealed_root,
             });
             Self::from_roots(roots)
         })
+    }
+
+    /// Choose the dev profile for this process (docs/0088 D2): the
+    /// `my-dashboard-dev` OS folders instead of a per-process test root.
+    /// It is the first statement of the app, `dashboard-debug` and
+    /// `dashboard-agent-mcp` mains. A release build ignores it and always
+    /// resolves the real folders; `DASHBOARD_STATE_DIR` still wins.
+    ///
+    /// Panics when the roots were already read: the process would be
+    /// using a test root while believing it has the dev profile.
+    pub fn use_dev_profile() {
+        assert!(
+            !ROOTS_READ.load(Ordering::SeqCst),
+            "AppPaths::use_dev_profile() must run before AppPaths::init() (docs/0088 D2)"
+        );
+        DEV_PROFILE.store(true, Ordering::SeqCst);
     }
 
     fn from_roots(roots: Roots) -> AppPaths {
@@ -167,6 +192,13 @@ fn sanitize_id(id: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[should_panic(expected = "use_dev_profile() must run before")]
+    fn use_dev_profile_after_the_roots_were_read_panics() {
+        AppPaths::init();
+        AppPaths::use_dev_profile();
+    }
 
     #[test]
     fn env_override_redirects_all_roots() {

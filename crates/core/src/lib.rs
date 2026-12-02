@@ -1,6 +1,7 @@
 //! my-dashboard core: module framework, navigation, home grid, app shell.
 
 pub mod app_db;
+mod app_db_name;
 pub mod data_color;
 pub mod fixture_control;
 pub mod freshness;
