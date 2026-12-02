@@ -168,10 +168,10 @@ fn connect_and_discover() -> Result<A11ySession, RpcError> {
             .await
             .map_err(unavailable)?;
 
-        let expected = expected_app_name();
+        let own_pid = std::process::id();
         let mut last_err = String::from("app not found on a11y bus yet");
         for _ in 0..DISCOVER_ATTEMPTS {
-            match find_app_root(&atspi_bus, &expected).await {
+            match find_app_root(&atspi_bus, own_pid).await {
                 Ok(app_bus_name) => {
                     return Ok(A11ySession {
                         session_bus,
@@ -187,25 +187,26 @@ fn connect_and_discover() -> Result<A11ySession, RpcError> {
             }
         }
         Err(unavailable(format!(
-            "our app ({expected:?}) never appeared on the a11y bus: {last_err}"
+            "our app (process {own_pid}) never appeared on the a11y bus: {last_err}"
         )))
     })
 }
 
-/// The name accesskit_unix publishes us under: the executable's file name.
-fn expected_app_name() -> String {
-    std::env::current_exe()
-        .ok()
-        .and_then(|path| {
-            path.file_name()
-                .map(|name| name.to_string_lossy().into_owned())
-        })
-        .unwrap_or_else(|| "unknown".into())
+/// Which of the desktop's embedded applications is this process: the one
+/// whose bus connection belongs to `own_pid` (docs/0088 D8). The name an
+/// app publishes is its executable's file name, which an installed release
+/// app and a dev build can share, so the name decides nothing. `apps`
+/// pairs each application's bus name with the process id the bus reports
+/// for it.
+pub(crate) fn pick_own_app(apps: &[(String, Option<u32>)], own_pid: u32) -> Option<&str> {
+    apps.iter()
+        .find(|(_, pid)| *pid == Some(own_pid))
+        .map(|(name, _)| name.as_str())
 }
 
-/// Find our app among the desktop's embedded applications by executable
-/// name; a successful read of its children doubles as the activation touch.
-async fn find_app_root(atspi_bus: &Connection, expected: &str) -> Result<String, String> {
+/// Find our app among the desktop's embedded applications by process id;
+/// a successful read of its children doubles as the activation touch.
+async fn find_app_root(atspi_bus: &Connection, own_pid: u32) -> Result<String, String> {
     let desktop = accessible_at(atspi_bus, DESKTOP_DESTINATION, ROOT_PATH)
         .await
         .map_err(|err| format!("desktop object: {err}"))?;
@@ -213,35 +214,44 @@ async fn find_app_root(atspi_bus: &Connection, expected: &str) -> Result<String,
         .get_children()
         .await
         .map_err(|err| format!("desktop children: {err}"))?;
+    let bus = zbus::fdo::DBusProxy::new(atspi_bus)
+        .await
+        .map_err(|err| format!("bus daemon proxy: {err}"))?;
+    let mut apps: Vec<(String, Option<u32>, String)> = Vec::new();
     for child in &children {
         let Some(name) = child.name().map(|name| name.to_string()) else {
             continue;
         };
-        let proxy = accessible_at(atspi_bus, &name, child.path_as_str())
-            .await
-            .map_err(|err| format!("app root {name}: {err}"))?;
-        let matched = proxy
-            .name()
-            .await
-            .map(|app_name| app_name == expected)
-            .unwrap_or(false);
-        if matched {
-            // Touch: proves the adapter registered its tree (this is the
-            // read that made activation real).
-            proxy
-                .get_children()
-                .await
-                .map_err(|err| format!("app root children: {err}"))?;
-            return Ok(name);
-        }
+        let pid = match zbus::names::BusName::try_from(name.as_str()) {
+            Ok(bus_name) => bus.get_connection_unix_process_id(bus_name).await.ok(),
+            Err(_) => None,
+        };
+        apps.push((name, pid, child.path_as_str().to_owned()));
     }
-    Err(format!(
-        "no embedded app named {expected:?} (found: {:?})",
-        children
-            .iter()
-            .filter_map(|child| child.name().map(|name| name.to_string()))
-            .collect::<Vec<_>>()
-    ))
+    let pairs: Vec<(String, Option<u32>)> = apps
+        .iter()
+        .map(|(name, pid, _)| (name.clone(), *pid))
+        .collect();
+    let Some(found) = pick_own_app(&pairs, own_pid) else {
+        return Err(format!(
+            "no embedded app with process id {own_pid} (found: {pairs:?})"
+        ));
+    };
+    let path = &apps
+        .iter()
+        .find(|(name, _, _)| name == found)
+        .expect("picked from this list")
+        .2;
+    let proxy = accessible_at(atspi_bus, found, path)
+        .await
+        .map_err(|err| format!("app root {found}: {err}"))?;
+    // Touch: proves the adapter registered its tree (this is the read that
+    // made activation real).
+    proxy
+        .get_children()
+        .await
+        .map_err(|err| format!("app root children: {err}"))?;
+    Ok(found.to_owned())
 }
 
 async fn accessible_at<'a>(
@@ -555,6 +565,20 @@ async fn node_info(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_app_is_picked_by_process_id_never_by_name() {
+        // Two apps that publish the same name: the installed one first.
+        let apps = vec![
+            (":1.10".to_owned(), Some(100)),
+            (":1.20".to_owned(), Some(200)),
+            (":1.30".to_owned(), None),
+        ];
+        assert_eq!(pick_own_app(&apps, 200), Some(":1.20"));
+        assert_eq!(pick_own_app(&apps, 100), Some(":1.10"));
+        assert_eq!(pick_own_app(&apps, 300), None, "no other app is ever taken");
+        assert_eq!(pick_own_app(&[], 1), None);
+    }
+
     use super::*;
 
     #[test]
