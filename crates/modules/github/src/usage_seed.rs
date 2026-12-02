@@ -2,7 +2,8 @@
 //! #536). Debug builds only — this module is not compiled into release
 //! builds at all.
 //!
-//! With the GitHub fixture mode on (`DASHBOARD_GITHUB_FIXTURE`),
+//! In fixture mode (the default in a debug build; not with
+//! `DASHBOARD_GITHUB_FIXTURE=signed-out`),
 //! `DASHBOARD_GITHUB_USAGE_SEED=<days>` (1–90, the retention window,
 //! docs/0057 D7) appends a synthetic,
 //! deterministic flight history to the usage store at module init —

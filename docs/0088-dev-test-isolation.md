@@ -105,7 +105,7 @@ closes it.
 - `crates/modules/github/src/lib.rs:166` selects `KeyringTokenStore`
   whenever `DASHBOARD_GITHUB_FIXTURE` is unset.
 
-So an ordinary `cargo run` signs in as the installed app. Refresh tokens
+Before 0088, an ordinary `cargo run` signed in as the installed app. Refresh tokens
 are single-use (docs/0011), so a dev run that refreshes rotates the pair
 and can sign the installed app out. Sign out in a dev run deletes the
 installed app's credential. On macOS, `.cargo/sign-and-run` signs dev
@@ -535,7 +535,8 @@ amended docs for the part it ships.
    helper and the hooks, dev profile, per-process roots and their cleanup,
    database name, the path check on resolved roots, the keychain and
    `UreqClient` panics, and the `compile_error!` against release tests. A
-   sealed process with no fixture directory is signed out; goldens that
+   sealed process with no fixture directory is signed out (step 4
+   replaced this default with the committed fixtures); goldens that
    show it are re-captured. This ends the incident. Image fetches and
    `open_url` remain until steps 4 and 5.
 3. **Guards against release builds** (the agent part of D8): the debug

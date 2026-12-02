@@ -91,7 +91,9 @@ pub fn run(args: &[String]) -> Result<Value, String> {
     let handler = slot().lock().unwrap_or_else(|e| e.into_inner()).clone();
     match handler {
         Some(h) => h(args),
-        None => Err("no fixture transport: start the app with DASHBOARD_GITHUB_FIXTURE set".into()),
+        None => Err(
+            "no fixture transport: the app runs with DASHBOARD_GITHUB_FIXTURE=signed-out".into(),
+        ),
     }
 }
 
