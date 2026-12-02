@@ -23,8 +23,20 @@ pub fn valid_name(name: &str) -> bool {
 /// The managed root all sessions live under (D1):
 /// `$XDG_RUNTIME_DIR/dashboard-debug/sessions`, `/tmp` fallback.
 pub fn sessions_root() -> PathBuf {
-    let root = sessions_root_from(std::env::var_os("XDG_RUNTIME_DIR").as_deref());
-    dashboard_core::paths::external::assert_clear("the debug-session directory", &root);
+    sessions_root_checked(
+        &dashboard_core::paths::External::from_env(),
+        std::env::var_os("XDG_RUNTIME_DIR").as_deref(),
+    )
+}
+
+/// [`sessions_root`] with its inputs given. Panics in a sealed build when
+/// the directory reaches the real app's folders (docs/0088 D3).
+pub fn sessions_root_checked(
+    external: &dashboard_core::paths::External,
+    xdg: Option<&std::ffi::OsStr>,
+) -> PathBuf {
+    let root = sessions_root_from(xdg);
+    external.assert_clear("the debug-session directory", &root);
     root
 }
 
@@ -292,6 +304,34 @@ pub fn binary_refusal(path: &Path) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_sessions_root_passes_under_the_runtime_dir_and_the_fallback() {
+        let e = external();
+        assert_eq!(
+            sessions_root_checked(&e, Some("/run/user/1".as_ref())),
+            Path::new("/run/user/1/dashboard-debug/sessions")
+        );
+        assert_eq!(
+            sessions_root_checked(&e, None),
+            Path::new("/tmp/dashboard-debug/sessions")
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "the debug-session directory")]
+    fn a_sessions_root_inside_the_real_app_is_refused() {
+        // `XDG_RUNTIME_DIR` pointing at the real state fallback.
+        sessions_root_checked(&external(), Some("/h/state/my-dashboard".as_ref()));
+    }
+
+    #[test]
+    #[should_panic(expected = "the debug-session directory")]
+    fn a_sessions_root_that_contains_the_real_app_is_refused() {
+        // `/h/cache/my-dashboard` is a real root; the sessions root is
+        // `/h/cache/my-dashboard/dashboard-debug/sessions`, inside it.
+        sessions_root_checked(&external(), Some("/h/cache/my-dashboard".as_ref()));
+    }
+
     #[test]
     fn purge_removes_only_the_sessions_own_directory() {
         let dir = Path::new("/sessions/t");

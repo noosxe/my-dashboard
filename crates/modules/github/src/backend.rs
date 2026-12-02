@@ -152,6 +152,59 @@ impl Http for RefusingHttp {
 
 #[cfg(test)]
 mod tests {
+    const CHILD_ENV: &str = "DASH_BACKEND_TESTS_CHILD";
+    const CHILD_TEST: &str = "backend::tests::child_current";
+
+    /// Child half: select the backend of this process. A fixture
+    /// directory in a real folder panics.
+    #[test]
+    fn child_current() {
+        if std::env::var_os(CHILD_ENV).is_some() {
+            println!("BACKEND={:?}", current());
+        }
+    }
+
+    /// The composed entry point, in a process of its own with a made-up
+    /// home: `current()` reads `DASHBOARD_GITHUB_FIXTURE` and refuses a
+    /// directory in the real app's folders.
+    #[test]
+    fn current_refuses_a_fixture_directory_in_the_real_cache() {
+        let exe = std::env::current_exe().unwrap();
+        let target = exe.parent().and_then(std::path::Path::parent).unwrap();
+        let home = target.join(format!("backend-tests-{}", std::process::id()));
+        let cache = home.join("cache");
+        std::fs::create_dir_all(&cache).unwrap();
+        let run = |fixture: &std::path::Path| {
+            std::process::Command::new(&exe)
+                .args(["--exact", CHILD_TEST, "--nocapture"])
+                .env(CHILD_ENV, "1")
+                .env("HOME", &home)
+                .env("XDG_CACHE_HOME", &cache)
+                .env("XDG_CONFIG_HOME", home.join("config"))
+                .env("XDG_DATA_HOME", home.join("data"))
+                .env("XDG_STATE_HOME", home.join("state"))
+                .env_remove("XDG_RUNTIME_DIR")
+                .env(FIXTURE_ENV, fixture)
+                .output()
+                .expect("run the child test process")
+        };
+        let refused = run(&cache.join("my-dashboard/github"));
+        let ok = run(&home.join("fixtures"));
+        let _ = std::fs::remove_dir_all(&home);
+        assert!(
+            !refused.status.success(),
+            "a real-root fixture dir must panic"
+        );
+        let err = String::from_utf8_lossy(&refused.stderr);
+        assert!(err.contains("DASHBOARD_GITHUB_FIXTURE"), "{err}");
+        assert!(err.contains("the real app's folder"), "{err}");
+        assert!(
+            ok.status.success(),
+            "{}",
+            String::from_utf8_lossy(&ok.stderr)
+        );
+    }
+
     use super::*;
 
     fn pick(identity: Identity, value: Option<&str>) -> Backend {
