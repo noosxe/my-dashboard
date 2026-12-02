@@ -59,6 +59,21 @@ mod tests {
         );
     }
 
+    /// Step `n` of the chain sets `user_version = n`, so the table the
+    /// migration walks and the table the name hashes cannot drift apart
+    /// from the version numbers.
+    #[test]
+    fn every_chain_step_sets_its_own_user_version() {
+        for (index, statements) in crate::app_db::SCHEMA_STEPS.iter().enumerate() {
+            assert!(
+                statements.contains(&format!("PRAGMA user_version = {};", index + 1)),
+                "step {} does not set user_version = {}",
+                index + 1,
+                index + 1
+            );
+        }
+    }
+
     #[test]
     fn the_real_chain_names_a_sealed_file() {
         let name = crate::app_db::db_file_name_for(Identity::Debug);

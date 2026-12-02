@@ -73,13 +73,19 @@ const BUSY_TIMEOUT: Duration = Duration::from_secs(2);
 /// `user_version` alone. v1 = `usage_records` (docs/0057), v2 =
 /// `notification_log` (docs/0063), v3 = `github_documents`
 /// (docs/0072 D8).
-const SCHEMA_VERSION: i64 = 3;
+const SCHEMA_VERSION: i64 = SCHEMA_STEPS.len() as i64;
+
+/// The migration chain in order: step `n` (1-based) takes `user_version`
+/// `n - 1` to `n`. [`migrate`] walks this table and the sealed database
+/// name (docs/0088 D2) hashes it, so a new step cannot be added to one
+/// and forgotten in the other.
+pub(crate) const SCHEMA_STEPS: [&str; 3] = [SCHEMA_V1, SCHEMA_V2, SCHEMA_V3];
 
 /// The database file name under [`AppPaths::data_dir`] (D2; docs/0088
 /// D2): `usage.db` in a release build, named after the schema chain in a
 /// sealed one.
 pub(crate) fn db_file_name_for(identity: crate::identity::Identity) -> String {
-    crate::app_db_name::db_file_name(identity, &[SCHEMA_V1, SCHEMA_V2, SCHEMA_V3])
+    crate::app_db_name::db_file_name(identity, &SCHEMA_STEPS)
 }
 
 /// Schema v1 (docs/0057 D4): column order mirrors [`UsageRecord`];
@@ -1002,16 +1008,12 @@ fn configure(conn: &Connection) -> rusqlite::Result<()> {
 /// in place — zero data movement, `usage_records` untouched.
 fn migrate(conn: &Connection) -> rusqlite::Result<()> {
     let v: i64 = conn.query_row("PRAGMA user_version", [], |r| r.get(0))?;
-    if v < 1 {
-        conn.execute_batch(SCHEMA_V1)?;
+    for (index, statements) in SCHEMA_STEPS.iter().enumerate() {
+        if v < index as i64 + 1 {
+            conn.execute_batch(statements)?;
+        }
     }
-    if v < 2 {
-        conn.execute_batch(SCHEMA_V2)?;
-    }
-    if v < 3 {
-        conn.execute_batch(SCHEMA_V3)?;
-    }
-    debug_assert_eq!(v.max(3), SCHEMA_VERSION);
+    debug_assert_eq!(v.max(SCHEMA_VERSION), SCHEMA_VERSION);
     Ok(())
 }
 
