@@ -29,8 +29,26 @@ use dashboard_debug::protocol::error_code;
 use dashboard_debug::snapshot;
 use serde_json::{Value, json};
 
+/// Why this build of the CLI must not run, or `None` (docs/0088 D8). A
+/// release `dashboard-debug` has no bridge to talk to: the installed app
+/// serves none.
+fn release_refusal(debug_assertions: bool) -> Option<&'static str> {
+    if debug_assertions {
+        None
+    } else {
+        Some(
+            "dashboard-debug is a debug-build tool: a release build has no debug bridge to \
+             talk to (docs/0088 D8). Build and run it with plain `cargo run -p dashboard-debug`.",
+        )
+    }
+}
+
 fn main() {
     dashboard_core::AppPaths::use_dev_profile();
+    if let Some(message) = release_refusal(cfg!(debug_assertions)) {
+        eprintln!("{message}");
+        std::process::exit(1);
+    }
     restore_sigpipe_default();
     std::process::exit(run());
 }
@@ -1235,5 +1253,20 @@ mod sigpipe_tests {
         // back as SIG_DFL (it would read SIG_IGN without the fix).
         let previous = unsafe { libc::signal(libc::SIGPIPE, libc::SIG_DFL) };
         assert_eq!(previous, libc::SIG_DFL);
+    }
+}
+
+#[cfg(test)]
+mod release_refusal_tests {
+    use super::release_refusal;
+
+    #[test]
+    fn debug_assertions_on_runs() {
+        assert_eq!(release_refusal(true), None);
+    }
+
+    #[test]
+    fn debug_assertions_off_exits_with_a_message() {
+        assert!(release_refusal(false).unwrap().contains("debug-build tool"));
     }
 }

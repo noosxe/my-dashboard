@@ -150,7 +150,8 @@ DevTools (zed#42458 is a discussion, nothing shipped).
 > whatever the feature flag: the calls in `crates/app/src/main.rs` are
 > gated on `cfg(all(feature = "debug-tools", debug_assertions))`. The
 > Nix package also builds without default features, so it does not
-> compile the bridge at all.
+> compile the bridge at all. A release `dashboard-debug` exits with a
+> message, since it has nothing to talk to.
 
 New workspace crate `crates/debug`, package `dashboard-debug`, lib + bin
 (§D9). The lib is linked into `crates/app` behind a `debug-tools` cargo

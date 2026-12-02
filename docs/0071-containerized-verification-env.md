@@ -140,6 +140,13 @@ bare `docker run` invocations in PR bodies or session transcripts
 anymore; the wrapper is small enough to read, and changes to it are
 reviewed like any code.
 
+**Release-semantics commands are refused** (docs/0088 D8): before starting
+anything, the wrapper refuses `--release`, `-r` after `cargo`, a
+`--profile` other than `dev` and `test`, `debug-assertions` anywhere in the
+arguments (including `--config`), and `CARGO_PROFILE_*_DEBUG_ASSERTIONS` in
+the host environment. The logic is `scripts/lib/verify-guard.sh`, tested by
+`scripts/test-verify-guard.sh` (no container; CI runs it).
+
 ### D8 — Trust boundary
 
 Root inside the container is fine; the isolation boundary is the

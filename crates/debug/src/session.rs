@@ -181,6 +181,55 @@ pub fn find_in_path(name: &str, path_value: &str) -> Option<PathBuf> {
         })
 }
 
+/// The string every debug build carries (docs/0088 D8). Joined at run
+/// time from its reverse, so this binary does not carry the string by
+/// accident (the linker merges adjacent literals, so splitting is not
+/// enough).
+fn debug_marker() -> Vec<u8> {
+    let mut marker = b"dliub-gubed-draobhsad-ym".to_vec();
+    marker.reverse();
+    marker
+}
+
+/// True when the reader's bytes contain the debug-build marker. Streams in
+/// chunks: a debug app binary is hundreds of megabytes.
+pub fn reader_has_debug_marker(mut reader: impl std::io::Read) -> std::io::Result<bool> {
+    let needle = debug_marker();
+    let keep = needle.len() - 1;
+    let mut buf = vec![0u8; 1 << 20];
+    let mut filled = 0;
+    loop {
+        let n = reader.read(&mut buf[filled..])?;
+        if n == 0 {
+            return Ok(false);
+        }
+        let end = filled + n;
+        if buf[..end].windows(needle.len()).any(|w| w == needle) {
+            return Ok(true);
+        }
+        // Keep the tail so a marker split across two reads is found.
+        let tail = keep.min(end);
+        buf.copy_within(end - tail..end, 0);
+        filled = tail;
+    }
+}
+
+/// Why `session start --binary` refuses a file, or `None` when it has the
+/// debug-build marker. Reads the file; never launches it.
+pub fn binary_refusal(path: &Path) -> Option<String> {
+    let verdict = std::fs::File::open(path).and_then(reader_has_debug_marker);
+    match verdict {
+        Ok(true) => None,
+        Ok(false) => Some(format!(
+            "{} is not a debug build of the app (no debug marker): a release build, a build with \
+             debug assertions off and the installed app's wrapper script all lack it. A release \
+             build is the real app (docs/0088 D8); build with plain `cargo build`",
+            path.display()
+        )),
+        Err(err) => Some(format!("cannot read {}: {err}", path.display())),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -315,5 +364,70 @@ mod tests {
         );
 
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn marker_found_in_synthetic_binary() {
+        let mut bytes = vec![0u8; 3 << 20];
+        bytes.extend(b"xx my-dashboard-debug-build yy");
+        bytes.extend(vec![1u8; 100]);
+        assert!(reader_has_debug_marker(&bytes[..]).unwrap());
+    }
+
+    #[test]
+    fn marker_split_across_reads_is_found() {
+        struct OneByte<'a>(&'a [u8]);
+        impl std::io::Read for OneByte<'_> {
+            fn read(&mut self, out: &mut [u8]) -> std::io::Result<usize> {
+                let n = self.0.len().min(1).min(out.len());
+                out[..n].copy_from_slice(&self.0[..n]);
+                self.0 = &self.0[n..];
+                Ok(n)
+            }
+        }
+        assert!(reader_has_debug_marker(OneByte(b"..my-dashboard-debug-build..")).unwrap());
+    }
+
+    #[test]
+    fn needle_is_the_documented_marker() {
+        assert_eq!(debug_marker(), b"my-dashboard-debug-build");
+    }
+
+    #[test]
+    fn marker_absent_is_refused() {
+        assert!(!reader_has_debug_marker(&b"ELF release my-dashboard-debug"[..]).unwrap());
+    }
+
+    #[test]
+    fn binary_refusal_on_files() {
+        let dir = std::env::temp_dir().join(format!("marker-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let good = dir.join("good");
+        std::fs::write(&good, b"\x7fELF..my-dashboard-debug-build..").unwrap();
+        let release = dir.join("release");
+        std::fs::write(&release, b"\x7fELF..nothing here..").unwrap();
+        let wrapper = dir.join("wrapper");
+        std::fs::write(
+            &wrapper,
+            b"#!/bin/sh\nexec /nix/store/x/bin/.my-dashboard-wrapped \"$@\"\n",
+        )
+        .unwrap();
+        assert_eq!(binary_refusal(&good), None);
+        assert!(
+            binary_refusal(&release)
+                .unwrap()
+                .contains("no debug marker")
+        );
+        assert!(
+            binary_refusal(&wrapper)
+                .unwrap()
+                .contains("no debug marker")
+        );
+        assert!(
+            binary_refusal(&dir.join("missing"))
+                .unwrap()
+                .contains("cannot read")
+        );
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

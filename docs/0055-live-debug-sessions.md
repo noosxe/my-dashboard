@@ -181,8 +181,10 @@ case, not an edge.
 > reach the keychain or real GitHub: without a fixture directory the app
 > is signed out, and the keyring and the real HTTP client panic if
 > built. A session also sets `DASHBOARD_STATE_DIR`, which stays subject to
-> the D3 root check. Refusing a release binary is not implemented yet
-> (docs/0088 step 3).
+> the D3 root check. `session start --binary` reads the file first and
+> refuses one without the debug-build marker (a release binary, a build
+> with debug assertions off, the Nix wrapper script): nothing is spawned.
+> A release `dashboard-debug` exits with a message.
 
 No private DBus session (§3: the keychain needs the host Secret
 Service). The one host-visible side effect of the bridge —

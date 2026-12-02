@@ -19,10 +19,23 @@
 # sources are touched so cargo rebuilds them (docs/0071 D6). Run one
 # verification container at a time.
 #
+# Refused: --release, --profile other than dev or test, debug-assertions
+# in arguments or --config, CARGO_PROFILE_*_DEBUG_ASSERTIONS in the
+# environment (docs/0088 D8).
+#
 # The receipt sequence (docs/0065, docs/0010 §3) runs through the same
 # door — see docs/0071 §4 for the canonical commands.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+# Refuse anything with release semantics, before any container starts
+# (docs/0088 D8). The in-container environment is not the host's, but the
+# rule is the same everywhere. Tested by scripts/test-verify-guard.sh.
+. scripts/lib/verify-guard.sh
+if reason=$(verify_refusal "$@"); then
+  echo "verify.sh: refused: $reason (docs/0088 D8)" >&2
+  exit 2
+fi
 
 IMAGE=my-dashboard-verify
 GPU_ARGS=()
