@@ -43,6 +43,7 @@ mod tab_escape;
 mod tab_strip;
 pub mod usage;
 mod usage_chip;
+#[cfg(debug_assertions)]
 mod usage_seed;
 mod xref_row;
 

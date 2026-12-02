@@ -111,7 +111,7 @@ pub const FIXED_NOW_ENV: &str = "DASHBOARD_FIXED_NOW";
 pub fn fixed_now() -> Option<jiff::Timestamp> {
     static PINNED: std::sync::OnceLock<Option<jiff::Timestamp>> = std::sync::OnceLock::new();
     *PINNED.get_or_init(|| {
-        if !cfg!(debug_assertions) {
+        if !crate::identity::is_debug() {
             return None;
         }
         std::env::var(FIXED_NOW_ENV)
