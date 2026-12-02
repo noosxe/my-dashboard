@@ -5,6 +5,13 @@
 //! toast hub, the usage rail (`Transport::Local`, D9), and the debug
 //! bridge ids (D10).
 
+// Tests run only with debug assertions on (docs/0088 D8): a build that
+// switches them off has release semantics and would reach the real app.
+#[cfg(all(test, not(debug_assertions)))]
+compile_error!(
+    "tests must run in a debug build with debug assertions on; a release build is the real app (docs/0088 D8)"
+);
+
 pub mod export;
 pub mod render;
 pub mod spec;

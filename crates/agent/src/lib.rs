@@ -16,6 +16,13 @@
 //! `repo_issues`, `api_usage`) arrive with the github provider (#468);
 //! the stdio MCP front-end `dashboard-agent-mcp` with #469.
 
+// Tests run only with debug assertions on (docs/0088 D8): a build that
+// switches them off has release semantics and would reach the real app.
+#[cfg(all(test, not(debug_assertions)))]
+compile_error!(
+    "tests must run in a debug build with debug assertions on; a release build is the real app (docs/0088 D8)"
+);
+
 pub mod client;
 pub mod jobs;
 pub mod mcp;
