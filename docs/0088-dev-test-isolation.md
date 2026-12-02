@@ -222,7 +222,10 @@ The profile outlives branch switches, and branches can differ in database
 schema. So a sealed build names the database after its migration chain,
 `usage-<hash of the schema statements>.db`: a different schema starts a
 fresh database instead of migrating, or misreading, another branch's. Old
-files stay until deleted by hand. A release build keeps `usage.db`.
+files stay until deleted by hand. A release build keeps `usage.db`. The
+hash (FNV-1a, stable across Rust versions) runs over the same
+`SCHEMA_STEPS` table the migrations walk, so a new step cannot change one
+and not the other.
 
 One profile, not one per checkout, so the CLI tools find a running dev
 app without configuration.
@@ -235,7 +238,10 @@ of the same resolution, including both possible runtime roots) and
 
 - A resolved root, wherever it came from (`DASHBOARD_STATE_DIR`, the dev
   profile, the per-process root and so `TMPDIR`), must not equal a real
-  root, lie inside one or contain one.
+  root, lie inside one or contain one. The directory that will hold a
+  per-process root (`<target>/test-roots` or `<tmp>/test-roots`) is
+  checked the same way **before** anything is created or swept there, so
+  a `TMPDIR` inside a real root panics without touching it.
 - Any other path taken from outside must not equal a real root or lie
   inside one:
   - `DASHBOARD_GITHUB_FIXTURE` (read);

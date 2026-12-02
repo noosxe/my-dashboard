@@ -177,9 +177,12 @@ case, not an edge.
 
 ### D3 — Host session bus stays; the a11y flag is record-and-restore
 
-> **Amended by docs/0088** D4 and D8 (not yet implemented): sessions
-> (debug builds) no longer reach the keychain or real GitHub, and refuse
-> a release binary.
+> **Amended by docs/0088** D4 and D8: sessions (debug builds) no longer
+> reach the keychain or real GitHub: without a fixture directory the app
+> is signed out, and the keyring and the real HTTP client panic if
+> built. A session also sets `DASHBOARD_STATE_DIR`, which stays subject to
+> the D3 root check. Refusing a release binary is not implemented yet
+> (docs/0088 step 3).
 
 No private DBus session (§3: the keychain needs the host Secret
 Service). The one host-visible side effect of the bridge —
