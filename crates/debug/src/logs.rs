@@ -106,6 +106,24 @@ pub fn find_logged<'a>(
     })
 }
 
+/// The line the app logs at info, target `dashboard_app`, once its logger
+/// is up (`dashboard_core::logging::init`).
+pub const STARTED_MARKER: &str = "logging started";
+
+/// True when `lines` hold the startup line, which proves the ring captures
+/// `dashboard_app` at info and so its errors too. A `RUST_LOG` that filters
+/// `dashboard_app` out leaves the ring without it, and then an absent error
+/// proves nothing.
+pub fn captures_app(lines: &[serde_json::Value]) -> bool {
+    lines.iter().any(|line| {
+        line["target"] == "dashboard_app"
+            && line["level"].as_str() == Some("INFO")
+            && line["message"]
+                .as_str()
+                .is_some_and(|m| m.starts_with(STARTED_MARKER))
+    })
+}
+
 /// `LogWriter` adapter — interior mutability via the shared `Arc`, so the
 /// `Box<dyn LogWriter>` handed to flexi_logger and the reader half see
 /// the same state.
@@ -164,6 +182,16 @@ mod tests {
         assert!(find_logged(&lines, "ERROR", "a.invalid").is_none());
         assert!(find_logged(&lines, "warn", "").is_none());
         assert!(find_logged(&lines, "debug", "").is_some());
+    }
+
+    #[test]
+    fn captures_app_needs_the_startup_line() {
+        let started = serde_json::json!({"level": "INFO", "target": "dashboard_app", "message": "logging started: file=x"});
+        let other = serde_json::json!({"level": "INFO", "target": "dashboard_core", "message": "logging started: file=x"});
+        let debug = serde_json::json!({"level": "DEBUG", "target": "dashboard_app", "message": "logging started"});
+        assert!(captures_app(&[started]));
+        assert!(!captures_app(&[other, debug]));
+        assert!(!captures_app(&[]));
     }
 
     #[test]

@@ -511,7 +511,9 @@ CLI verbs (also receipt-script steps):
   the log ring holds a line at that level (`error`, `warn`, `info`,
   `debug`, `trace`) whose message contains the text; with no text, any
   line of that level. It also fails when the ring (4096 lines) has
-  dropped its oldest lines, since absence is then unproven. Receipts
+  dropped its oldest lines, or does not hold the `logging started` line
+  (`dashboard_app`, info) that proves a `RUST_LOG` captures the app's own
+  records: absence is then unproven. Receipts
   assert `assert-no-log error "http: refused"`, so no image request
   reached a real host (docs/0088 D5).
 - `sleep <secs>` (receipt scripts only; 1–120) — real time passes. The
