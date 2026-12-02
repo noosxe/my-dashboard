@@ -12,10 +12,11 @@ const MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 static ROOT: OnceLock<PathBuf> = OnceLock::new();
 
 /// This process's root, created on first use.
-pub(super) fn get() -> &'static Path {
+pub(super) fn get(check_parent: &dyn Fn(&Path)) -> &'static Path {
     ROOT.get_or_init(|| {
         let exe = std::env::current_exe().ok();
         let parent = parent_dir(exe.as_deref(), &std::env::temp_dir());
+        check_parent(&parent);
         let root = create_in(&parent);
         // SAFETY: registering a plain `extern "C"` function.
         unsafe { libc::atexit(remove_at_exit) };
@@ -151,7 +152,7 @@ mod tests {
         if std::env::var_os("DASH_TEST_ROOT_CHILD").is_none() {
             return;
         }
-        println!("ROOT={}", get().display());
+        println!("ROOT={}", get(&|_| {}).display());
     }
 
     #[test]

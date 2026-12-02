@@ -21,6 +21,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::identity;
 
+pub mod guard;
 mod resolve;
 mod test_root;
 
@@ -52,20 +53,54 @@ impl AppPaths {
             let folders = OsFolders::from_dirs();
             let override_dir = std::env::var_os(STATE_DIR_ENV).and_then(non_empty);
             let identity = identity::current();
+            let runtime_var = std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty);
+            let platform = Platform::current();
+            let check = |what: &str, path: &Path| {
+                guard::assert_clear(
+                    identity,
+                    platform,
+                    &folders,
+                    runtime_var.as_deref(),
+                    what,
+                    path,
+                )
+            };
             // Only a sealed process with neither an override nor the dev
-            // profile needs a test root.
+            // profile needs a test root. Its parent is checked before
+            // anything is created there (a `TMPDIR` inside a real root).
             let sealed_root =
                 (identity == identity::Identity::Debug && override_dir.is_none() && !dev_profile)
-                    .then(|| test_root::get().to_path_buf());
+                    .then(|| {
+                        test_root::get(&|parent| {
+                            check("the test root's parent (TMPDIR or target)", parent)
+                        })
+                        .to_path_buf()
+                    });
             let roots = resolve(&Inputs {
                 identity,
-                platform: Platform::current(),
+                platform,
                 folders: &folders,
-                runtime_var: std::env::var_os("XDG_RUNTIME_DIR").and_then(non_empty),
-                override_dir,
+                runtime_var: runtime_var.clone(),
+                override_dir: override_dir.clone(),
                 dev_profile,
                 sealed_root,
             });
+            let source = if override_dir.is_some() {
+                STATE_DIR_ENV
+            } else if dev_profile {
+                "the dev profile"
+            } else {
+                "the test root"
+            };
+            for (name, root) in [
+                ("config", &roots.config),
+                ("data", &roots.data),
+                ("state", &roots.state),
+                ("cache", &roots.cache),
+                ("runtime", &roots.runtime),
+            ] {
+                check(&format!("{source} ({name} root)"), root);
+            }
             Self::from_roots(roots)
         })
     }
