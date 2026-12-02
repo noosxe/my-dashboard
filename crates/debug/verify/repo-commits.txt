@@ -6,7 +6,7 @@
 # Prerequisites (in-container, one chain = one container):
 #   export DASHBOARD_GITHUB_FIXTURE=/work/crates/debug/verify/fixtures/github
 #   export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
-#   export RUST_LOG=warn,dashboard_module_github=debug  # info floods the
+#   export RUST_LOG=warn,dashboard_app=info,dashboard_module_github=debug  # global info floods the
 #   # log ring with zbus a11y traffic before the later flights
 #   dashboard-debug session start --name commits --size 1280x800 \
 #     --binary /tmp/target/debug/my-dashboard
