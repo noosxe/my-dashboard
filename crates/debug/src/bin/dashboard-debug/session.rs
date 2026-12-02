@@ -144,6 +144,11 @@ fn start(name: &str, binary: Option<&str>, size: (u32, u32), timeout_secs: u64) 
         eprintln!("app binary {binary:?} not found — build it or pass --binary <path>");
         return 1;
     };
+    // Read the file before launching anything (docs/0088 D8).
+    if let Some(reason) = dashboard_debug::session::binary_refusal(&binary_path) {
+        eprintln!("{reason}");
+        return 1;
+    }
 
     let dirs = SessionDirs::at(sessions_root(), name);
     if dirs.dir.exists() {

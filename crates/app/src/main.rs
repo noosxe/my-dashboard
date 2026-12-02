@@ -10,6 +10,7 @@ use gpui_component::{Root, TitleBar};
 use dashboard_core::{AppPaths, DashboardShell, ModuleRegistry, Navigator, ShellState, load_json};
 use dashboard_module_favicon::FaviconModule;
 use dashboard_module_github::GithubModule;
+mod debug_marker;
 mod menu;
 // Identity & geometry — decisions from docs/0002 §2; single place to tune.
 const APP_ID: &str = "com.noosxe.my-dashboard";
@@ -124,6 +125,11 @@ fn main() {
             #[cfg(not(all(feature = "debug-tools", debug_assertions)))]
             let extra_writers: Vec<Box<dyn dashboard_core::logging::LogWriter>> = Vec::new();
             std::mem::forget(dashboard_core::logging::init(paths, extra_writers));
+            // Reads the debug marker (docs/0088 D8), which keeps it in the
+            // binary for `dashboard-debug session start --binary`.
+            if let Some(line) = debug_marker::log_line() {
+                log::info!(target: "dashboard_app", "{line}");
+            }
 
             // Agent Debug Bridge (docs/0010, #45): Unix-socket debug
             // server — starts with the app; failures are logged and

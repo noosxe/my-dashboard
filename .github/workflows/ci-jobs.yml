@@ -145,6 +145,8 @@ jobs:
       - name: Toolchain pins agree (flake, CI, Dockerfile, rust-version)
         # Cheapest step first: no toolchain needed (docs/0027 D4).
         run: scripts/check-toolchain-pins.sh
+      - name: verify.sh refuses release-semantics commands (docs/0088 D8)
+        run: scripts/test-verify-guard.sh
       - name: Restore apt archive cache (.debs)
         # docs/0027 D10: the downloaded .debs are cached, not the
         # installed files — dpkg still runs every postinst/trigger. The

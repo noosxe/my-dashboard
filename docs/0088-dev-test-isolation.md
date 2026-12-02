@@ -380,7 +380,14 @@ semantics: `--release`, a `--profile` other than `dev` and `test`,
   build, and the linker keeps it by reference. A unit test requires the
   test binary itself to carry the string, and every `session start` of a
   freshly built debug app exercises the real binary. Retention is argued
-  here, not measured; the implementation PR measures it.
+  here; measured when step 3 shipped: `grep -c -a my-dashboard-debug-build
+  target/debug/my-dashboard` finds the string in the debug app binary, and
+  the same grep finds none in `target/debug/dashboard-debug`. The CLI's
+  needle is stored reversed: rustc merges adjacent string literals, so a
+  needle split into two literals still shows up whole in the binary. The
+  static and the startup read live in the app crate
+  (`crates/app/src/debug_marker.rs`), not a shared crate, so tools that
+  link the shared crates do not carry the string.
 - A release `dashboard-debug` exits with a message: it has no bridge to
   talk to.
 - `scripts/verify.sh` refuses its arguments when they contain `--release`,
@@ -528,7 +535,8 @@ amended docs for the part it ships.
    `open_url` remain until steps 4 and 5.
 3. **Guards against release builds** (the agent part of D8): the debug
    marker and the session check, the release `dashboard-debug` refusal,
-   the `verify.sh` guard.
+   the `verify.sh` guard. *Shipped.* The `verify.sh` refusals are in
+   `scripts/lib/verify-guard.sh`, tested by `scripts/test-verify-guard.sh`.
 4. **Network and fixtures** (the rest of D5 and D6): the refusing gpui
    client, fixtures by default, the receipts and docs/0071 recipes.
 5. **Outward effects and tooling** (D7, D3's external inputs, the
