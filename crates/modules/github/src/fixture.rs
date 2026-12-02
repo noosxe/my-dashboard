@@ -67,20 +67,6 @@ use dashboard_core::fixture_control::record_request;
 use generations::Generation;
 use rate_headers::{Budgets, Lane, RateBucket, RateVariant, rate_variant};
 
-/// The fixture directory variable.
-pub(crate) const FIXTURE_ENV: &str = "DASHBOARD_GITHUB_FIXTURE";
-
-/// The fixture directory, when this is a debug build and the variable
-/// names one.
-pub(crate) fn fixture_dir() -> Option<PathBuf> {
-    if !dashboard_core::identity::is_debug() {
-        return None;
-    }
-    std::env::var_os(FIXTURE_ENV)
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
-}
-
 /// A token store that always holds one non-expiring fake token and
 /// never touches the keychain.
 pub(crate) struct FixtureTokenStore;

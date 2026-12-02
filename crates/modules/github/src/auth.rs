@@ -384,7 +384,13 @@ impl TokenStore for KeyringTokenStore {
     }
 }
 
+/// Panics in a sealed (debug) build, before the OS service is touched
+/// (docs/0088 D4).
 fn entry() -> Result<keyring::Entry, String> {
+    assert!(
+        !dashboard_core::identity::is_debug(),
+        "keychain access in a sealed (debug) build (docs/0088 D4)"
+    );
     keyring::Entry::new(KEYCHAIN_SERVICE, KEYCHAIN_ACCOUNT).map_err(|e| e.to_string())
 }
 
@@ -455,6 +461,14 @@ impl TokenStore for MockTokenStore {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// docs/0088 D4: a sealed build never reaches the OS keychain; the
+    /// panic fires before any keyring call.
+    #[test]
+    #[should_panic(expected = "keychain access in a sealed")]
+    fn the_keychain_store_panics_in_a_sealed_build() {
+        let _ = KeyringTokenStore.load();
+    }
     use crate::http::mock::MockHttp;
 
     fn result(status: u16, body: &str) -> Result<HttpResult, HttpError> {
