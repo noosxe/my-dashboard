@@ -55,7 +55,7 @@ impl PrDetailPage {
                 .outline()
                 .xsmall()
                 .label("Open on GitHub")
-                .on_click(move |_, _, cx| cx.open_url(&url))
+                .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url))
         });
         v_flex()
             .gap_2()

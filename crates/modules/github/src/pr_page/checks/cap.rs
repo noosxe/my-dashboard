@@ -121,7 +121,7 @@ pub(in crate::pr_page) fn render_cap_row(
                 "View all {} checks on GitHub",
                 d.checks.total_count
             )))
-            .on_click(move |_, _, cx| cx.open_url(&url))
+            .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url))
     });
     Some(
         h_flex()

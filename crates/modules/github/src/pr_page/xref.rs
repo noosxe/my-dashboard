@@ -58,7 +58,7 @@ impl PrDetailPage {
         cx: &mut Context<Self>,
     ) {
         match target {
-            Target::Browser(url) => cx.open_url(&url),
+            Target::Browser(url) => dashboard_core::url_opener::open_url(cx, &url),
             Target::InApp {
                 repo,
                 number,

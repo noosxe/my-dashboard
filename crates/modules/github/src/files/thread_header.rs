@@ -144,7 +144,7 @@ pub(super) fn row(
                     .icon(IconName::ExternalLink)
                     .tooltip("Open on GitHub")
                     .accessibility_label("Open thread on GitHub")
-                    .on_click(move |_, _, cx| cx.open_url(&url)),
+                    .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)),
             )
         })
         .into_any_element()

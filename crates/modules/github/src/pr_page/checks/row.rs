@@ -183,7 +183,7 @@ impl PrDetailPage {
                     .icon(IconName::ExternalLink)
                     .tooltip("View details")
                     .accessibility_label(format!("Open {} on GitHub", spoken_name(check)))
-                    .on_click(move |_, _, cx| cx.open_url(&url))
+                    .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url))
                     .into_any_element(),
                 // Keeps the time column aligned on a row with no link.
                 None => div().flex_none().size_5().into_any_element(),

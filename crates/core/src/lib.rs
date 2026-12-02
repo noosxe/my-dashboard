@@ -29,6 +29,7 @@ pub(crate) mod theme_presets;
 mod theme_refresh_tests;
 pub mod toasts;
 pub mod ui;
+pub mod url_opener;
 pub mod usage_analytics;
 pub mod usage_records;
 pub mod write_log;

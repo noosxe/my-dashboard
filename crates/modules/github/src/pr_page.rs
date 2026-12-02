@@ -1881,7 +1881,7 @@ impl PrDetailPage {
                         .icon(IconName::ExternalLink)
                         .tooltip("View environment on GitHub")
                         .accessibility_label(format!("Open environment {name} on GitHub"))
-                        .on_click(move |_, _, cx| cx.open_url(&url)),
+                        .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)),
                 )
             });
             panel = panel.child(env_row);
@@ -4518,7 +4518,7 @@ impl PrDetailPage {
                     .icon(IconName::ExternalLink)
                     .tooltip("Open on GitHub")
                     .accessibility_label("Open pull request on GitHub")
-                    .on_click(move |_, _, cx| cx.open_url(&url)),
+                    .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)),
             )
             .into_any_element()
     }
@@ -4714,7 +4714,7 @@ impl PrDetailPage {
                         .ghost()
                         .xsmall()
                         .label("Open full log")
-                        .on_click(move |_, _, cx| cx.open_url(&url))
+                        .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url))
                 });
                 v_flex()
                     .gap_1()
@@ -6294,7 +6294,7 @@ pub(crate) fn cap_row(id: &'static str, missing: i64, url: &str, cx: &App) -> An
                 .label(format!("+{missing} more on github.com"))
                 .on_click({
                     let url = url.to_string();
-                    move |_, _, cx| cx.open_url(&url)
+                    move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)
                 }),
         )
         .into_any_element()

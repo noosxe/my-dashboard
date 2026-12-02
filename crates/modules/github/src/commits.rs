@@ -234,7 +234,7 @@ impl ListDelegate for CommitsDelegate {
             cx.write_to_clipboard(ClipboardItem::new_string(row.oid.clone()));
         } else {
             log::debug!("commits: opened {} on GitHub", row.abbreviated_oid);
-            cx.open_url(&row.url);
+            dashboard_core::url_opener::open_url(cx, &row.url);
         }
     }
 

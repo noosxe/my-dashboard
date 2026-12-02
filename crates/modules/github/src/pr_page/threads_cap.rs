@@ -45,7 +45,7 @@ pub(crate) fn threads_cap_row(
         .text_color(cx.theme().muted_foreground)
         .child(Button::new(id).ghost().small().label(label).on_click({
             let url = url.to_string();
-            move |_, _, cx| cx.open_url(&url)
+            move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)
         }))
         .into_any_element()
 }

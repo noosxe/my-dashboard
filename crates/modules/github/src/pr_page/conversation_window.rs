@@ -79,7 +79,7 @@ pub(super) fn older_cap_row(missing: i64, url: &str, cx: &App) -> AnyElement {
                 .label(format!("{missing} older on github.com"))
                 .on_click({
                     let url = url.to_string();
-                    move |_, _, cx| cx.open_url(&url)
+                    move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)
                 }),
         )
         .into_any_element()
@@ -112,7 +112,7 @@ impl PrDetailPage {
                         .ghost()
                         .small()
                         .label("Open on GitHub")
-                        .on_click(move |_, _, cx| cx.open_url(&url)),
+                        .on_click(move |_, _, cx| dashboard_core::url_opener::open_url(cx, &url)),
                 )
                 .into_any_element(),
         )

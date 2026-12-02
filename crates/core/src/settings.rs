@@ -740,7 +740,7 @@ impl SettingFieldElement for OpenPathField {
             .outline()
             .label(self.label.clone())
             .with_size(options.size())
-            .on_click(move |_, _, cx| cx.open_url(url.as_str()))
+            .on_click(move |_, _, cx| crate::url_opener::open_url(cx, url.as_str()))
     }
 }
 
