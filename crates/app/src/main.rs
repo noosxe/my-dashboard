@@ -224,13 +224,13 @@ fn main() {
                 cx,
             );
             dashboard_core::settings::set_app_info("Dashboard", env!("CARGO_PKG_VERSION"));
-            // Toast geometry (docs/0058 D5): keep the upstream TopRight +
-            // title-bar-aware margins; tighten the stack to the issue's
-            // bound. `Theme::change` only recolors — it never resets this
-            // field — so setting it once here survives appearance flips.
-            cx.global_mut::<gpui_component::Theme>()
-                .notification
-                .max_items = 3;
+            // Toast geometry (docs/0058 D5): bottom right above the status
+            // bar, at most three. `Theme::change` only recolors — it never
+            // resets these fields — so setting them once here survives
+            // appearance flips.
+            dashboard_core::toast_placement::apply(
+                &mut cx.global_mut::<gpui_component::Theme>().notification,
+            );
             log::info!(
                 target: "dashboard_app",
                 "dashboard {} starting: data={}, state={}",

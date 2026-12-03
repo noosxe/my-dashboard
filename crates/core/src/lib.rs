@@ -27,6 +27,7 @@ pub mod store;
 pub(crate) mod theme_presets;
 #[cfg(test)]
 mod theme_refresh_tests;
+pub mod toast_placement;
 pub mod toasts;
 pub mod ui;
 pub mod url_opener;

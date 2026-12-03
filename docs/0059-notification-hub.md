@@ -5,7 +5,8 @@ record.
 
 ## 1. Problem
 
-docs/0058 shipped toasts: transient, top-right, 5 s autohide (errors sticky).
+docs/0058 shipped toasts: transient, in one corner (top-right then; bottom-right
+since #1018), 5 s autohide (errors sticky).
 If the user is not looking at that corner when a failure is raised, the
 information is gone — only the log mirror (D8) survives. There is no place to
 see "what did I miss", and no surface count of outstanding alerts.
@@ -83,7 +84,11 @@ opens a **panel** listing unread notifications, where they can be cleared.
   at close (ruling) — while the displayed list is the snapshot
   captured at open, so it doesn't vanish mid-read; rows stay individually
   dismissible until the panel closes, and the next open re-snapshots
-  (previously read entries don't reappear).
+  (previously read entries don't reappear). Opening the panel also
+  clears the visible toasts and drops the ones not yet shown: the panel
+  opens into the toasts' bottom-right corner (docs/0058 D5) and lists
+  the same entries, so they would only cover it. A raise while the
+  panel is open still toasts.
 - **D5 — ~~still ephemeral across restarts~~ — superseded by docs/0063
   (implemented with it).** The unread log now persists as the
   `notification_log` table in the app database: only unread rows persist

@@ -20,7 +20,7 @@ use gpui::{
     px,
 };
 use gpui_component::{
-    ActiveTheme as _, Icon, IconName, Sizable as _, StyledExt as _,
+    ActiveTheme as _, Icon, IconName, Sizable as _, StyledExt as _, WindowExt as _,
     badge::Badge,
     button::{Button, ButtonVariants as _},
     h_flex,
@@ -286,7 +286,7 @@ fn notifications_indicator(cx: &App, nav: &Entity<crate::nav::Navigator>) -> Any
         .trigger(trigger)
         .on_open_change({
             let hub = hub.clone();
-            move |open, _, cx| {
+            move |open, window, cx| {
                 hub.update(cx, |hub, cx| {
                     if *open {
                         hub.open_panel();
@@ -296,6 +296,12 @@ fn notifications_indicator(cx: &App, nav: &Entity<crate::nav::Navigator>) -> Any
                     }
                     cx.notify();
                 });
+                // docs/0058 D5, docs/0059 D4: the panel opens into the
+                // toasts' corner and lists the same entries, so opening
+                // it clears the visible toasts.
+                if *open {
+                    window.clear_notifications(cx);
+                }
             }
         })
         .content({
@@ -464,6 +470,9 @@ fn level_icon(level: crate::toasts::Level, cx: &App) -> Icon {
         crate::toasts::Level::Error => Icon::new(IconName::CircleX).text_color(cx.theme().danger),
     }
 }
+
+#[cfg(test)]
+mod panel_clear_tests;
 
 #[cfg(test)]
 mod tests {
