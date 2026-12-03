@@ -437,7 +437,8 @@ impl ToastHub {
     /// Human action (docs/0059 D2/D4): opening the panel marks every
     /// unread entry read — the badge clears at open — while the displayed
     /// list freezes as the open-time snapshot so it doesn't vanish
-    /// mid-read. Returns how many rows the panel shows.
+    /// mid-read, and drops the toasts still waiting to be shown (D5 of
+    /// docs/0058). Returns how many rows the panel shows.
     pub fn open_panel(&mut self) -> usize {
         self.panel_view = self
             .entries
@@ -448,6 +449,10 @@ impl ToastHub {
         for entry in &mut self.entries {
             entry.read = true;
         }
+        // docs/0058 D5: the panel replaces the toasts — raises staged but
+        // not yet forwarded are in the snapshot, so they never pop up
+        // over it. The status-bar trigger clears the visible ones.
+        self.pending.clear();
         // docs/0063 D3/D7: opening the panel acknowledges everything —
         // the persisted unread set clears with the badge (read = delete).
         self.log.delete_all();
@@ -875,6 +880,24 @@ mod tests {
             assert!(!hub.read(cx).panel_open());
             assert_eq!(hub.update(cx, |hub, _| hub.open_panel()), 1);
             assert_eq!(hub.read(cx).panel_snapshot()[0].toast.message, "third");
+        });
+    }
+
+    /// docs/0058 D5: raises staged but not yet shown when the panel
+    /// opens never pop up over it — they are in its snapshot.
+    #[gpui::test]
+    fn panel_open_drops_toasts_not_yet_shown(cx: &mut gpui::TestAppContext) {
+        cx.update(|cx| {
+            init(cx);
+            error(cx, "staged");
+            let hub = hub(cx);
+            assert_eq!(hub.read(cx).pending_len(), 1);
+            assert_eq!(hub.update(cx, |hub, _| hub.open_panel()), 1);
+            assert_eq!(hub.read(cx).pending_len(), 0);
+            assert_eq!(hub.read(cx).panel_snapshot()[0].toast.message, "staged");
+            // A raise while the panel is open still shows (docs/0059 D4).
+            error(cx, "after");
+            assert_eq!(hub.read(cx).pending_len(), 1);
         });
     }
 

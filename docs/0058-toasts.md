@@ -120,18 +120,36 @@ dismiss); `Info`/`Success`/`Warning` use the upstream 5 s autohide (F5).
 capped (32, drop-oldest, `warn!` on drop) so a raiser storm can't grow without
 bound even if the window never opens.
 
-### D5 — Placement and geometry: upstream theme defaults, `max_items` tightened
+### D5 — Placement and geometry: bottom right, above the status bar
 
-Answers issue open question 2: **not** the status-bar edge. We keep the
-TopRight default (F7) — its top margin already clears the client-drawn title
-bar (docs/0002 D11 chrome on macOS/Windows; server-decorated Linux has no strip
-and the margin is simply generous), and toasts are non-modal overlays:
-keyboard focus and content remain reachable, click or timeout dismisses. The
-panel stays untouched; no layout math changes (contrast with docs/0013 D1,
-which deliberately did *not* overlay).
+Toasts stack at the **bottom right, above the status bar, next to the
+bell** (`toast_placement.rs`, applied once in `main.rs`; upstream
+`NotificationSettings`, F7). The original pick, upstream's TopRight
+default under the title bar, covered the fixed header actions of every
+GitHub page: Refresh and "Open on GitHub" on the PR, issue and repo
+pages, and "Mark as read" / "Mark as done" on the notification thread
+page. A click aimed at a covered button hit the toast instead (#1018).
+Moving the stack lower in the top-right corner only traded those for the
+controls just below the header (the repo page's "New pull request" and
+"New issue", the PR tab strip). The bottom-right corner only ever
+overlaps content that scrolls (the PR and issue side rail, comment
+boxes), which the user can scroll out from under a toast. The status bar
+is also where the bell lives, so a toast appears beside the indicator
+that keeps it.
 
-One theme override in `main.rs`'s theme setup: `max_items` 10 → **3** (issue's
-bound; upstream's visible-mount limit handles overflow). Width stays 382 px.
+Geometry: margins are measured from the window edge. The bottom margin
+clears the chrome the shell draws under the content (16 px window
+padding, the framed panel's 1 px border, the 33 px status bar, docs/0013
+D5) plus an 8 px gap, 58 px in all; the right margin keeps the same
+8 px gap inside the frame, 25 px. Width stays 382 px. `max_items` 10 →
+**3** (issue's bound; upstream's visible-mount limit handles overflow).
+
+The notification panel (docs/0059) opens upward from the bell into the
+same corner and lists the same entries, so opening it **clears the
+visible toasts** and drops the ones still waiting to be shown (docs/0059
+D4). Toasts stay non-modal overlays: keyboard focus and content remain
+reachable, click or timeout dismisses. No layout math changes (contrast
+with docs/0013 D1, which deliberately did *not* overlay).
 
 ### D6 — Cross-thread raises: bounded spill channel
 
@@ -198,7 +216,8 @@ crates/core/src/toasts.rs        # Toast, Level, ToastHub, global, raise/spill (
 crates/core/src/lib.rs           # pub mod toasts;
 crates/core/src/shell.rs         # hub → Root forwarding: subscribe + drain pump, in DashboardShell::new
 crates/core/src/usage_sqlite.rs  # Option<ToastSpill> field set at init_with; raise on degrade transitions
-crates/app/src/main.rs           # toasts::init beside status::init; theme max_items = 3; spill handle wiring
+crates/core/src/toast_placement.rs # D5 geometry: bottom right above the status bar, max_items = 3
+crates/app/src/main.rs           # toasts::init beside status::init; toast_placement::apply on the theme; spill handle wiring
 docs/README.md                   # index row
 ```
 
@@ -252,7 +271,8 @@ the hub's type) maps level → severity ctor, `dedupe_key` → `.id1`, error →
 
 ## 9. Human checks
 
-- [ ] Toast appears top-right, severity icon themed, never over the title bar.
+- [ ] Toast appears bottom-right above the status bar, beside the bell, severity icon themed, never over a page's header actions.
+- [ ] Opening the notification panel clears the visible toasts.
 - [ ] Error/warning degrade toast: sticky, dismisses on click, doesn't steal focus.
 - [ ] Info toast auto-dismisses in ~5 s.
 - [ ] Repeated identical alerts don't stack.
