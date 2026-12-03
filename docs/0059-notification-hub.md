@@ -92,8 +92,13 @@ opens a **panel** listing unread notifications, where they can be cleared.
   ephemeral (docs/0058 D9).
 - **D6 — bridge ids and roles.** Trigger `status-notifications`, panel
   `notification-panel`, clear-all `notification-clear-all`, rows
-  `notification-row-<n>` (n = entry index), per-row dismiss
-  `notification-dismiss-<n>`. Rows carry `Role::ListItem`; the trigger is a
+  `notification-row-<id>`, per-row dismiss `notification-dismiss-<id>`,
+  where `<id>` is the log entry's own id: assigned when the entry is
+  appended or restored, unique for the session, never reused. Not the row
+  index (it shifts on every dismissal, #482) and not the dedupe key: a
+  same-key re-raise appends its own entry (docs/0063 F6), so two unread
+  rows can share a key, and shared ids would collide in the a11y tree
+  (#1014). Rows carry `Role::ListItem`; the trigger is a
   labeled button ("Notifications, N unread") — visible to `tree`/`click`
   (docs/0010 D10).
 - **D7 — no per-entry actions yet.** ToastAction stays unwired (docs/0058
