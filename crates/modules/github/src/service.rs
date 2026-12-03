@@ -2801,9 +2801,10 @@ pub struct GithubState {
     pub(crate) db: Option<Arc<SQLiteStore>>,
     /// docs/0058 §13 adoption: alerts staged by the cx-free result
     /// sinks (`apply`, `apply_refresh`), drained and raised on the
-    /// main thread by the tick loop / refresh lead. Bounded by
+    /// main thread on the next notify of the state entity
+    /// (`alert_drain`), whoever drove the landing. Bounded by
     /// construction — only transition edges stage (the FSM flags
-    /// below) and the tick drains every beat.
+    /// below) and every landing's notify drains.
     pub(crate) pending_alerts: Vec<dashboard_core::toasts::Toast>,
     /// docs/0080 D2: the focus gate for the unfocused-poll arm —
     /// `true` until an activation observer reports deactivation. Not

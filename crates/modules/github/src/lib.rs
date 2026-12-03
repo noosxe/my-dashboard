@@ -19,6 +19,7 @@ compile_error!(
 );
 
 pub mod agent_ops;
+mod alert_drain;
 pub mod api;
 pub mod auth;
 mod backend;
@@ -228,6 +229,10 @@ impl Module for GithubModule {
         // auth/rate-limit state and refreshes per tick (0003 §3.12
         // pattern, docs/0005 Q8); the lanes decide what actually fires.
         spawn_tick_loop(state.clone(), cx);
+        // docs/0058 §13: raise what any landing staged on the notify that
+        // follows it — page, card and notification-page landings too, not
+        // only the tick loop's.
+        alert_drain::observe(&state, cx);
 
         // Agent data bridge (docs/0068 D3, #468): the module's read-only
         // ops — zero-network-flight reads of held state. Resolution is

@@ -4214,8 +4214,13 @@ impl PrDetailPage {
             // this: a merge armed, the page left, "merging…" forever).
             let confirmed = cx
                 .update(|_, cx| {
-                    state.update(cx, |s, _| {
-                        s.apply_store_mutation_result(&repo, number, kind, token, result)
+                    state.update(cx, |s, cx| {
+                        let confirmed =
+                            s.apply_store_mutation_result(&repo, number, kind, token, result);
+                        // docs/0058 §13: the notify raises the completion
+                        // or failure toast this resolution staged.
+                        cx.notify();
+                        confirmed
                     })
                 })
                 .unwrap_or(false);
@@ -6664,6 +6669,10 @@ mod tests {
             })
         });
         cx.update(|cx| state.update(cx, |s, _| s.auth = crate::service::AuthStatus::Connected));
+        // #1015: the drain `init` installs — the staged toast must reach
+        // the hub with no later landing (a failure doesn't refetch).
+        cx.update(dashboard_core::toasts::init);
+        cx.update(|cx| crate::alert_drain::observe(&state, cx));
 
         let summary = gql::PullRequest {
             key: "o/r#7".into(),
@@ -6710,14 +6719,14 @@ mod tests {
         assert_eq!(error.message, "Network error: probe");
         assert_eq!(mock.recorded().len(), 2, "failures do not revalidate");
         vcx.update(|_, cx| {
-            state.update(cx, |s, _| {
-                let alerts = s.take_pending_alerts();
-                assert_eq!(alerts.len(), 1, "the warning toast stages");
-                assert_eq!(
-                    alerts[0].dedupe_key.as_deref(),
-                    Some("pr-merged-failed:o/r#7")
-                );
-            });
+            let hub = dashboard_core::toasts::hub(cx);
+            let log = hub.read(cx).log();
+            assert_eq!(log.len(), 1, "the warning toast is raised at once");
+            assert_eq!(
+                log[0].toast.dedupe_key.as_deref(),
+                Some("pr-merged-failed:o/r#7")
+            );
+            assert!(state.read(cx).pending_alerts.is_empty());
         });
     }
 
