@@ -213,8 +213,18 @@ pub fn bar(
     }
     // Module-contributed items (docs/0050 D5) after the spinners —
     // e.g. GitHub's usage chip, on every page while signed in.
-    for item in registry.status_items(active, cx) {
-        bar = bar.right(item);
+    // Each is clipped to the bell's row: the bar's height is pinned, and
+    // upstream's regions only clip to their own box, which a taller item
+    // would stretch past the bar (docs/0013 D5).
+    for (ix, item) in registry.status_items(active, cx).into_iter().enumerate() {
+        bar = bar.right(
+            div()
+                .debug_selector(move || format!("status-item-{ix}"))
+                .flex_shrink_0()
+                .max_h(px(ROW_HEIGHT_PX))
+                .overflow_hidden()
+                .child(item),
+        );
     }
     // The notification indicator is the rightmost slot (docs/0059 D3),
     // after module-contributed items.
@@ -231,7 +241,10 @@ pub fn bar(
 /// The status bar's height (docs/0013 D5): the bell's small button row
 /// (24 px), `py_1` padding and the 1 px top border. The toast stack's
 /// bottom margin is measured from it (docs/0058 D5).
-pub const BAR_HEIGHT_PX: f32 = 24. + 2. * 4. + 1.;
+pub const BAR_HEIGHT_PX: f32 = ROW_HEIGHT_PX + 2. * 4. + 1.;
+/// The bar's content row: the bell's small button. Module items are
+/// clipped to it.
+const ROW_HEIGHT_PX: f32 = 24.;
 /// [`BAR_HEIGHT_PX`] as [`Pixels`].
 pub const BAR_HEIGHT: Pixels = px(BAR_HEIGHT_PX);
 

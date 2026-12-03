@@ -242,8 +242,11 @@ h_flex()
   component collapses to bare padding when empty and the columns above would resize
   on the first fetch — exactly the shift this design promised not to make. The
   height is fixed, not a minimum: the toast stack sits a fixed distance above the
-  bar (docs/0058 D5), so an item taller than the row is clipped by its region
-  instead of growing the bar under the toasts (#1018 review).
+  bar (docs/0058 D5), so an item taller than the row can't grow the bar under the
+  toasts (#1018 review). Module items (docs/0050 D5) each sit in a wrapper capped
+  at the 24 px row with `overflow_hidden`, so a taller one is clipped to the row;
+  upstream's regions only clip to their own box, which such an item would stretch
+  past the bar.
 - **Left/center regions:** empty in v1, reserved (§10). The upstream component
   centers children only when both ends are pinned, so an empty left region with right
   items is the well-defined "start-aligned center" case — nothing to fill today.
