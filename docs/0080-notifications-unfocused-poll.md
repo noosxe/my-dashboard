@@ -133,7 +133,11 @@ matters).
   launch seeds it silently** (no
   announcement storm for threads that arrived while the app was
   closed — they are in the inbox), and every later landing announces
-  the diff. Restart forgets: accepted, documented in §8; persistence
+  the diff. Sign-out clears the set and the seeded flag with the rest
+  of the account's state, so the first landing after the next sign-in
+  (the same account or another) seeds silently too, instead of
+  announcing that inbox as new (#1017). Restart forgets: accepted,
+  documented in §8; persistence
   via the docs/0063 log is a deliberate non-goal.
 - **D6 — announce on every landing's diff, any origin.** The seen-set
   diff (D5) runs in the shared apply path, not behind a trigger
@@ -168,7 +172,8 @@ matters).
   with 2 new threads raises 2 keyed toasts; 5 new threads raise 3 +
   1 summary; already-seen threads stay silent while they stay unread;
   a seen thread that is read and then turns unread again announces
-  again; muted source stages nothing.
+  again; the first landing after sign-out and sign-in seeds silently;
+  muted source stages nothing.
 - docs/0052's "idle tick produces no content specs" test is amended
   to focused-scoped (focused tick ⇒ probe/bootstrap only; unfocused
   tick ⇒ notifications when stale).

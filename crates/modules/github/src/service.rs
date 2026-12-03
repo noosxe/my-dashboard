@@ -5637,6 +5637,11 @@ impl GithubState {
         self.pending_alerts.clear();
         self.net_down = false;
         self.auth_alert_open = false;
+        // docs/0080 D5: the seen-set is the signed-in account's unread
+        // inbox. The next session's first landing seeds silently again,
+        // so threads already in that inbox are never announced (#1017).
+        self.notification_seen.clear();
+        self.notification_seen_seeded = false;
         if let Ok(mut slot) = self.shared_token.write() {
             *slot = None;
         }
@@ -7468,6 +7473,40 @@ mod tests {
         // Still unread on the next landing: no repeat.
         state.apply_notifications(poll_notifs(&[poll_notif("1", "o/r", "merged")]));
         assert!(state.pending_alerts.is_empty());
+    }
+
+    /// #1017: sign-out resets the seen-set. After signing back in (the
+    /// same account or another), the first landing seeds silently — the
+    /// inbox's existing threads are not announced as new.
+    #[test]
+    fn the_first_landing_after_sign_out_and_sign_in_seeds_silently() {
+        let http = Arc::new(MockHttp::new(vec![]));
+        let mut state = make_state(http.clone());
+        state.auth = AuthStatus::Connected;
+        state.apply_notifications(poll_notifs(&[poll_notif("1", "o/r", "t1")]));
+        assert!(state.pending_alerts.is_empty(), "the launch seed");
+
+        state.sign_out();
+        // Signing in again: auth is connected before any landing.
+        state.auth = AuthStatus::Connected;
+        state.apply_notifications(poll_notifs(&[
+            poll_notif("7", "acme/x", "t7"),
+            poll_notif("8", "acme/x", "t8"),
+        ]));
+        assert!(
+            state.pending_alerts.is_empty(),
+            "the new session's first landing seeds silently"
+        );
+
+        // Later landings in the new session announce as usual.
+        state.apply_notifications(poll_notifs(&[
+            poll_notif("7", "acme/x", "t7"),
+            poll_notif("8", "acme/x", "t8"),
+            poll_notif("9", "acme/x", "t9"),
+        ]));
+        let alerts = state.take_pending_alerts();
+        assert_eq!(alerts.len(), 1);
+        assert_eq!(alerts[0].dedupe_key.as_deref(), Some("github-notif-9"));
     }
 
     #[test]
