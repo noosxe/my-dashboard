@@ -136,7 +136,9 @@ matters).
   the diff. Sign-out clears the set and the seeded flag with the rest
   of the account's state, so the first landing after the next sign-in
   (the same account or another) seeds silently too, instead of
-  announcing that inbox as new (#1017). Restart forgets: accepted,
+  announcing that inbox as new (#1017). An inbox read still in flight at
+  sign-out is dropped when it lands (docs/0031 D2), so it can't seed the
+  new session with the previous account's threads. Restart forgets: accepted,
   documented in §8; persistence
   via the docs/0063 log is a deliberate non-goal.
 - **D6 — announce on every landing's diff, any origin.** The seen-set

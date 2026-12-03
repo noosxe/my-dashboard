@@ -2855,6 +2855,10 @@ pub struct GithubState {
     /// armed at dispatch, cleared when the result lands. A dispatch
     /// finding its key armed is skipped, never queued.
     pub(crate) in_flight: BTreeSet<InFlightKey>,
+    /// The signed-in session's number, bumped by [`Self::sign_out`]: a
+    /// read dispatched in an earlier session is dropped when it lands
+    /// (`read_session`).
+    pub(crate) session_epoch: u64,
 }
 
 impl GithubState {
@@ -2951,6 +2955,7 @@ impl GithubState {
             auth,
             etags,
             in_flight: BTreeSet::new(),
+            session_epoch: 0,
             rows_landed: BTreeMap::new(),
             rows_fail_streak: 0,
             rows_attempted_at: None,
@@ -5642,6 +5647,11 @@ impl GithubState {
         // so threads already in that inbox are never announced (#1017).
         self.notification_seen.clear();
         self.notification_seen_seeded = false;
+        // Reads in flight belong to the old session: they are dropped
+        // when they land, and their holds must not block the next
+        // session's reads (`read_session`).
+        self.session_epoch += 1;
+        self.in_flight.clear();
         if let Ok(mut slot) = self.shared_token.write() {
             *slot = None;
         }
@@ -5853,7 +5863,8 @@ pub(crate) async fn run_read_deduped(
     let key: InFlightKey = (spec.kind, spec.ident.clone());
     // A failed `cx.update` means the app is tearing down — skipping is
     // the harmless answer.
-    let armed = cx.update(|cx| state.update(cx, |s, _| s.in_flight_arm(key.clone())));
+    let ticket = cx.update(|cx| state.update(cx, |s, _| s.begin_read(key.clone())));
+    let armed = ticket.armed;
     // docs/0031 D2 amended: a Manual read (docs/0052) is the user's
     // explicit re-fetch — it rides out an in-flight identical read
     // instead of being absorbed. The natural "switch lane, immediately
@@ -5865,9 +5876,12 @@ pub(crate) async fn run_read_deduped(
         return None;
     }
     let result = run_spec_tracked(state.clone(), spec, cx).await;
-    // Only the holder clears the arm — a Manual rider never touches it.
-    if armed {
-        cx.update(|cx| state.update(cx, |s, _| s.in_flight_clear(&key)));
+    // Only the holder clears the arm — a Manual rider never touches it —
+    // and a read from an earlier session is dropped (`read_session`).
+    let current = cx.update(|cx| state.update(cx, |s, _| s.end_read(&key, ticket)));
+    if !current {
+        log::debug!("{kind_name}: dropped — dispatched before a sign-out");
+        return None;
     }
     Some(result)
 }
@@ -6859,6 +6873,8 @@ pub fn sign_out_now(state: Entity<GithubState>, cx: &mut App) {
 // ---------------------------------------------------------------------------
 // Tests — pure state machinery against the scripted transport.
 // ---------------------------------------------------------------------------
+
+mod read_session;
 
 #[cfg(test)]
 mod tests {
