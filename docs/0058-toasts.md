@@ -337,8 +337,9 @@ Mechanics: `apply`/`apply_refresh` are cx-free, so they only *stage* alerts
 (`GithubState::pending_alerts`, bounded by the transition edges); so do
 the PR and issue write resolvers (completion and failure toasts). Every
 caller follows its `apply` or write resolution with `cx.notify()` on the
-state entity, and the module observes that entity (`alert_drain.rs`,
-installed in `init`): each notify drains the queue and raises on the main
+state entity, and the module observes that entity (`alert_drain.rs`:
+`init` creates the state through `alert_drain::new_state`, which installs
+the observer with the entity): each notify drains the queue and raises on the main
 thread via the free-fn API (`toasts::raise`). So an alert raises as soon
 as its landing applies, whoever drove it: the tick loop, the refresh
 lead, a write, or a page-, card- or notification-page-driven landing
