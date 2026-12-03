@@ -2811,11 +2811,12 @@ pub struct GithubState {
     /// the deleted docs/0052 `focus_engaged`: it gates a single arm
     /// and prices nothing.
     pub(crate) window_active: bool,
-    /// docs/0080 D5: thread ids that have landed **while unread** this
-    /// session; the first landing after launch seeds silently (the
+    /// docs/0080 D5: the thread ids unread in the latest landing; the
+    /// first landing after launch seeds silently (the
     /// `notification_seen_seeded` flag), later landings announce the
-    /// unread diff. In-memory on purpose — restart forgets (docs/0080
-    /// §8 non-goal).
+    /// unread diff. Each landing replaces the set, so a read thread
+    /// leaves it and announces again when it turns unread. In-memory on
+    /// purpose — restart forgets (docs/0080 §8 non-goal).
     pub(crate) notification_seen: HashSet<String>,
     /// docs/0080 D5: `false` until the first notifications landing of
     /// the session; that landing records the seen-set without
@@ -3722,9 +3723,15 @@ impl GithubState {
             .iter()
             .filter(|n| n.unread && !self.notification_seen.contains(&n.id))
             .collect();
-        for n in items.iter().filter(|n| n.unread) {
-            self.notification_seen.insert(n.id.clone());
-        }
+        // The set is the current unread inbox (D5), replaced on every
+        // landing: a thread the user read leaves it, so new activity
+        // that makes it unread again announces (GitHub reuses one
+        // thread id per subject, #1016).
+        self.notification_seen = items
+            .iter()
+            .filter(|n| n.unread)
+            .map(|n| n.id.clone())
+            .collect();
         if !self.notification_seen_seeded {
             self.notification_seen_seeded = true;
             return;
@@ -7427,6 +7434,40 @@ mod tests {
         let alerts = state.take_pending_alerts();
         assert_eq!(alerts.len(), 1);
         assert_eq!(alerts[0].dedupe_key.as_deref(), Some("github-notif-9"));
+    }
+
+    /// #1016: GitHub reuses one thread id per subject. A thread seen
+    /// unread, then read (it leaves the unread list), then unread again
+    /// with new activity announces again — and the set only holds the
+    /// current unread inbox.
+    #[test]
+    fn a_seen_thread_that_turns_unread_again_announces() {
+        let http = Arc::new(MockHttp::new(vec![]));
+        let mut state = make_state(http.clone());
+        state.auth = AuthStatus::Connected;
+
+        // Thread 1 is unread at launch: seeded silently.
+        state.apply_notifications(poll_notifs(&[poll_notif("1", "o/r", "opened")]));
+        assert!(state.pending_alerts.is_empty());
+
+        // The user reads it: the unread list no longer carries it.
+        state.apply_notifications(poll_notifs(&[]));
+        assert!(state.pending_alerts.is_empty());
+        assert!(
+            state.notification_seen.is_empty(),
+            "a read thread leaves the set"
+        );
+
+        // The PR merges: the same thread id is unread again.
+        state.apply_notifications(poll_notifs(&[poll_notif("1", "o/r", "merged")]));
+        let alerts = state.take_pending_alerts();
+        assert_eq!(alerts.len(), 1, "new activity on a seen thread announces");
+        assert_eq!(alerts[0].dedupe_key.as_deref(), Some("github-notif-1"));
+        assert_eq!(&alerts[0].message[..], "merged");
+
+        // Still unread on the next landing: no repeat.
+        state.apply_notifications(poll_notifs(&[poll_notif("1", "o/r", "merged")]));
+        assert!(state.pending_alerts.is_empty());
     }
 
     #[test]

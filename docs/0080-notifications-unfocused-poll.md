@@ -125,7 +125,12 @@ matters).
   applies per landing regardless of origin.
 - **D5 — the seen-set is in-memory.** `GithubState` holds
   `notification_seen: HashSet<thread-id>` for the current unread
-  inbox; the **first landing after launch seeds it silently** (no
+  inbox: every landing replaces it with that landing's unread ids. A
+  thread the user reads leaves the unread list and so leaves the set;
+  GitHub reuses one thread id per subject, so when new activity (a
+  merge, a review) makes it unread again it announces again (#1016),
+  and the set never outgrows the inbox. The **first landing after
+  launch seeds it silently** (no
   announcement storm for threads that arrived while the app was
   closed — they are in the inbox), and every later landing announces
   the diff. Restart forgets: accepted, documented in §8; persistence
@@ -161,8 +166,9 @@ matters).
   no spec from the arm; the 15 s refocus path unchanged.
 - Announce: first landing after launch seeds silently; second landing
   with 2 new threads raises 2 keyed toasts; 5 new threads raise 3 +
-  1 summary; already-seen threads stay silent; muted source stages
-  nothing.
+  1 summary; already-seen threads stay silent while they stay unread;
+  a seen thread that is read and then turns unread again announces
+  again; muted source stages nothing.
 - docs/0052's "idle tick produces no content specs" test is amended
   to focused-scoped (focused tick ⇒ probe/bootstrap only; unfocused
   tick ⇒ notifications when stale).
