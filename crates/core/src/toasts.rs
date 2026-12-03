@@ -281,21 +281,22 @@ impl NotificationLog for NoopLog {
 /// flip it).
 #[derive(Clone)]
 pub struct HubEntry {
+    /// Unique per entry for the hub's lifetime (assigned at append and
+    /// restore, never reused): the panel row identity. Dedupe keys can't
+    /// serve — same-key re-raises append separate entries (docs/0063 F6).
+    pub id: u64,
     pub toast: Toast,
     pub raised_at: Instant,
     pub read: bool,
 }
 
-/// A panel row's stable identity (docs/0059, #482): the toast's
-/// dedupe key when present (dedupe guarantees uniqueness among live
-/// rows), else the raise instant. UI element ids key on this — never
-/// the row index, which shifts on every dismissal.
+/// A panel row's stable identity (docs/0059 D6, #482): the entry's own
+/// [`HubEntry::id`]. Not the dedupe key — two unread re-raises of one
+/// incident are two entries, and shared element ids would collide in
+/// the a11y tree. Not the row index either, which shifts on every
+/// dismissal.
 pub fn panel_row_key(entry: &HubEntry) -> SharedString {
-    entry
-        .toast
-        .dedupe_key
-        .clone()
-        .unwrap_or_else(|| SharedString::from(format!("raised-{:?}", entry.raised_at)))
+    SharedString::from(entry.id.to_string())
 }
 
 /// The app-wide toast queue (docs/0058 D2). Pure staging: raises land
@@ -313,9 +314,17 @@ pub struct ToastHub {
     panel_view: Vec<HubEntry>,
     /// docs/0086 §4.3: the open panel's relative-time wake; dropped on close.
     panel_wake: Option<Task<()>>,
+    /// The next [`HubEntry::id`]; monotonic, so ids never repeat.
+    next_entry_id: u64,
 }
 
 impl ToastHub {
+    fn take_entry_id(&mut self) -> u64 {
+        let id = self.next_entry_id;
+        self.next_entry_id += 1;
+        id
+    }
+
     /// Main-thread ingest (D2).
     fn push_local(&mut self, toast: Toast, cx: &mut Context<Self>) {
         toast.mirror_to_log();
@@ -382,7 +391,9 @@ impl ToastHub {
             dedupe_key: toast.dedupe_key.as_ref().map(|k| k.to_string()),
             raised_at_ms: now_epoch_ms(),
         });
+        let id = self.take_entry_id();
         self.entries.push(HubEntry {
+            id,
             toast: toast.clone(),
             raised_at: Instant::now(),
             read: false,
@@ -543,7 +554,9 @@ impl ToastHub {
                 self.entries.remove(0);
             }
             let raised_at = instant_from_epoch_ms(row.raised_at_ms);
+            let id = self.take_entry_id();
             self.entries.push(HubEntry {
+                id,
                 toast: Toast {
                     level: row.level,
                     title: row.title.map(SharedString::from),
@@ -648,6 +661,7 @@ pub fn init(cx: &mut App) {
         panel_open: false,
         panel_view: Vec::new(),
         panel_wake: None,
+        next_entry_id: 0,
     });
     register_source(APP_SOURCE, "App", cx);
     cx.set_global(ToastsGlobal(hub));
@@ -1198,6 +1212,41 @@ mod tests {
         });
     }
 
+    /// #1014: same-key re-raises append separate entries (docs/0063 F6),
+    /// so two unread entries can share a dedupe key — restored ones too.
+    /// Their panel rows must still have distinct identities, or the
+    /// row and dismiss element ids collide in the a11y tree.
+    #[gpui::test]
+    fn same_key_unread_entries_get_distinct_panel_row_keys(cx: &mut gpui::TestAppContext) {
+        cx.update(init);
+        cx.update(|cx| {
+            hub(cx).update(cx, |hub, cx| {
+                hub.restore_unread(
+                    vec![
+                        notif_row("restored-b", Some("thread-mark-read-1"), 0),
+                        notif_row("restored-a", Some("thread-mark-read-1"), 1_000),
+                    ],
+                    cx,
+                )
+            });
+            for _ in 0..2 {
+                raise(
+                    cx,
+                    Toast::new(Level::Error, "retry failed").dedupe_key("thread-mark-read-1"),
+                );
+            }
+            let hub = hub(cx);
+            assert_eq!(hub.update(cx, |hub, _| hub.open_panel()), 4);
+            let keys: std::collections::HashSet<SharedString> = hub
+                .read(cx)
+                .panel_snapshot()
+                .iter()
+                .map(panel_row_key)
+                .collect();
+            assert_eq!(keys.len(), 4, "every panel row has its own identity");
+        });
+    }
+
     #[gpui::test]
     fn restore_clamps_absurd_ages_without_panicking(cx: &mut gpui::TestAppContext) {
         cx.update(init);
@@ -1282,6 +1331,7 @@ mod tests {
                 panel_open: false,
                 panel_wake: None,
                 panel_view: Vec::new(),
+                next_entry_id: 0,
             });
             hub.update(cx, |hub, cx| hub.restore_unread(store.load_unread(), cx));
             assert_eq!(hub.read(cx).unread_count(), 1);
