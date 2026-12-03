@@ -136,6 +136,17 @@ skip-converges semantics for automatic triggers are untouched. The
 skip-instead-of-queue rationale stands: a Manual rider doesn't queue, it
 runs concurrently and its fresher landing supersedes.
 
+**Amended (sign-out, #1017 review): a read belongs to the session that
+dispatched it.** `sign_out` bumps `GithubState::session_epoch` and clears
+every armed key. The wrapper records the epoch at dispatch
+(`service/read_session.rs`); a read that lands in a later session — a
+quick sign-out and sign-in while it was in flight — returns `None` like a
+skipped one, so the previous account's data never applies (the global
+inbox would otherwise seed the next session's seen-set, docs/0080 D5),
+and only a holder of the current session clears its key. Without the
+clear, the old session's hold would also absorb the new session's first
+reads.
+
 ### D3 — One fetch record: status × in-flight, orthogonally
 
 ```rust
