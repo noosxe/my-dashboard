@@ -147,8 +147,9 @@ matters).
 - `service.rs`: `window_active`, `notification_seen`,
   `UNFOCUSED_POLL_MIN_AGE`; the `plan_tick` arm (D3); announce
   staging in the notifications apply path (D4/D6) via the existing
-  `pending_alerts` (drained by the shell exactly like today's
-  alerts).
+  `pending_alerts`, raised on the next notify of the state entity
+  like every staged alert (docs/0058 §13), so a focused landing driven
+  by the page or card raises at once.
 - `usage.rs`: `Trigger::Poll` (+ `as_str`).
 - `page.rs` / `card.rs`: observers write `window_active` (D2).
 - `shell.rs`: no change (F4 gate as-is).

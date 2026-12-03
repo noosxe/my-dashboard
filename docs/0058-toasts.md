@@ -314,10 +314,17 @@ Warning per incident (transition-only), everything else stays log-only.
   the incident **silently** (recovery needs no action — D9).
 
 Mechanics: `apply`/`apply_refresh` are cx-free, so they only *stage* alerts
-(`GithubState::pending_alerts`, bounded by the transition edges); the tick
-loop and the refresh lead drain and raise on the main thread via the
-free-fn API (`toasts::raise`). Worst-case raise latency is one tick
-(60 s) for alerts staged by page-driven `apply` calls.
+(`GithubState::pending_alerts`, bounded by the transition edges); so do
+the PR and issue write resolvers (completion and failure toasts). Every
+caller follows its `apply` or write resolution with `cx.notify()` on the
+state entity, and the module observes that entity (`alert_drain.rs`,
+installed in `init`): each notify drains the queue and raises on the main
+thread via the free-fn API (`toasts::raise`). So an alert raises as soon
+as its landing applies, whoever drove it: the tick loop, the refresh
+lead, a write, or a page-, card- or notification-page-driven landing
+while the window is focused (#1015). The tick loop and the refresh lead
+also drain inline right after their own `apply`; the observer then finds
+the queue empty.
 
 **Consciously log-only (the §audit outcome):**
 
