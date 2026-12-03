@@ -139,8 +139,9 @@ that keeps it.
 
 Geometry: margins are measured from the window edge. The bottom margin
 clears the chrome the shell draws under the content (16 px window
-padding, the framed panel's 1 px border, the 33 px status bar, docs/0013
-D5) plus an 8 px gap, 58 px in all; the right margin keeps the same
+padding, the framed panel's 1 px border, the status bar's pinned 33 px,
+`status::BAR_HEIGHT`, docs/0013 D5) plus an 8 px gap, 58 px in all; a
+shell test measures the bar in a real window against the margin; the right margin keeps the same
 8 px gap inside the frame, 25 px. Width stays 382 px. `max_items` 10 →
 **3** (issue's bound; upstream's visible-mount limit handles overflow).
 

@@ -16,8 +16,8 @@ use std::time::{Duration, Instant};
 use gpui::prelude::FluentBuilder as _;
 use gpui::{
     Anchor, AnyElement, App, AppContext as _, Entity, InteractiveElement as _, IntoElement as _,
-    ParentElement as _, SharedString, StatefulInteractiveElement as _, Styled as _, accesskit, div,
-    px,
+    ParentElement as _, Pixels, SharedString, StatefulInteractiveElement as _, Styled as _,
+    accesskit, div, px,
 };
 use gpui_component::{
     ActiveTheme as _, Icon, IconName, Sizable as _, StyledExt as _, WindowExt as _,
@@ -221,10 +221,19 @@ pub fn bar(
     bar = bar.right(notifications_indicator(cx, nav));
     // Stable height (docs/0013 D5): with no items the component collapses
     // to its bare padding, and the first fetch would then grow it to the
-    // content height — resizing the columns above. The minimum pins the
-    // idle geometry to the active one (`h_6` step ≈ py_1 + text_xs line).
-    bar.min_h_6()
+    // content height — resizing the columns above. A taller item would
+    // grow it too and slide it under the toast stack, which sits a fixed
+    // distance above it (docs/0058 D5). The height is pinned instead; an
+    // item taller than the row is clipped by its region.
+    bar.h(BAR_HEIGHT)
 }
+
+/// The status bar's height (docs/0013 D5): the bell's small button row
+/// (24 px), `py_1` padding and the 1 px top border. The toast stack's
+/// bottom margin is measured from it (docs/0058 D5).
+pub const BAR_HEIGHT_PX: f32 = 24. + 2. * 4. + 1.;
+/// [`BAR_HEIGHT_PX`] as [`Pixels`].
+pub const BAR_HEIGHT: Pixels = px(BAR_HEIGHT_PX);
 
 // ---------------------------------------------------------------------------
 // Notification indicator (docs/0059 D3/D4) — the bar's rightmost slot.

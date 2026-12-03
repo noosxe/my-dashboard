@@ -19,6 +19,8 @@ use gpui_component::{
 };
 
 mod leave;
+#[cfg(test)]
+mod toast_margin_tests;
 
 use crate::home;
 use crate::module::ModuleIcon;
