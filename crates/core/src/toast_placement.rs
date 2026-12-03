@@ -15,17 +15,17 @@ use gpui_component::{Edges, notification::NotificationSettings};
 const WINDOW_PADDING: f32 = 16.;
 /// The framed panel's border (`border_1`).
 const FRAME_BORDER: f32 = 1.;
-/// The status bar: `min_h_6` content, `py_1` padding, a 1 px top border
-/// (docs/0013 D5 pins it to this height whether or not it has items).
-const STATUS_BAR_HEIGHT: f32 = 24. + 2. * 4. + 1.;
 /// The gap between the stack and the frame it sits inside.
 const GAP: f32 = 8.;
 
 /// Visible toasts at once (docs/0058 D5).
 pub const MAX_ITEMS: usize = 3;
 
-/// The distance from the window's bottom edge to the bottom of the stack.
-pub const BOTTOM_MARGIN: Pixels = px(WINDOW_PADDING + FRAME_BORDER + STATUS_BAR_HEIGHT + GAP);
+/// The distance from the window's bottom edge to the bottom of the stack:
+/// the window padding, the frame border, the status bar (its height is
+/// pinned, docs/0013 D5) and the gap.
+pub const BOTTOM_MARGIN: Pixels =
+    px(WINDOW_PADDING + FRAME_BORDER + crate::status::BAR_HEIGHT_PX + GAP);
 /// The distance from the window's right edge: inside the frame, by the
 /// same gap.
 pub const RIGHT_MARGIN: Pixels = px(WINDOW_PADDING + FRAME_BORDER + GAP);

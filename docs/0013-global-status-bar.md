@@ -237,10 +237,13 @@ h_flex()
 - The `×n` suffix inherits the bar's `muted_foreground`; the spinner id pattern
   `status-spinner-{module_id}` keeps bridge nodes stable and namespaced.
 - **Idle bar:** right region renders nothing — no spinner, no text. The bar itself
-  stays (it is app chrome) at a **stable minimum height** (the `h_6` scale step, ≈ the
-  component's active geometry of `py_1` + `text_xs` line): without it the component
-  collapses to bare padding when empty and the columns above would resize on the
-  first fetch — exactly the shift this design promised not to make.
+  stays (it is app chrome) at a **pinned height**, `status::BAR_HEIGHT` (33 px: the
+  bell's small button row of 24 px, `py_1`, the 1 px top border): without it the
+  component collapses to bare padding when empty and the columns above would resize
+  on the first fetch — exactly the shift this design promised not to make. The
+  height is fixed, not a minimum: the toast stack sits a fixed distance above the
+  bar (docs/0058 D5), so an item taller than the row is clipped by its region
+  instead of growing the bar under the toasts (#1018 review).
 - **Left/center regions:** empty in v1, reserved (§10). The upstream component
   centers children only when both ends are pinned, so an empty left region with right
   items is the well-defined "start-aligned center" case — nothing to fill today.
