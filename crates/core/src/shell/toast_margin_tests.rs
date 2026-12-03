@@ -7,8 +7,8 @@
 use std::sync::Arc;
 
 use gpui::{
-    App, AppContext as _, Context, IntoElement, Render, Styled as _, TestAppContext, Window, div,
-    px,
+    App, AppContext as _, Context, InteractiveElement as _, IntoElement, Render, Styled as _,
+    TestAppContext, Window, div, px,
 };
 use gpui_component::Root;
 
@@ -52,7 +52,13 @@ impl Module for TallItemModule {
             settings: None,
             nav: None,
             status_item: Some(Arc::new(|_page: &crate::nav::Page, _cx: &App| {
-                Some(div().w(px(40.)).h(px(40.)).into_any_element())
+                Some(
+                    div()
+                        .debug_selector(|| "tall-item".into())
+                        .w(px(40.))
+                        .h(px(40.))
+                        .into_any_element(),
+                )
             })),
         }
     }
@@ -93,6 +99,17 @@ fn the_toast_stack_sits_the_gap_above_the_status_bar(cx: &mut TestAppContext) {
         height - bar_bottom,
         px(16. + 1.),
         "the bar sits on the frame: the window padding and the frame border below it"
+    );
+    // The tall item is laid out at 40 px, but its clip stays inside the
+    // bar's content row.
+    let tall = vcx.debug_bounds("tall-item").expect("tall item bounds");
+    assert_eq!(tall.size.height, px(40.));
+    let clip = vcx
+        .debug_bounds("status-item-0")
+        .expect("status item wrapper bounds");
+    assert!(
+        clip.top() >= bar_top && clip.bottom() <= bar_bottom,
+        "the item's clip {clip:?} stays inside the bar ({bar_top:?}..{bar_bottom:?})"
     );
     let stack_bottom = height - crate::toast_placement::BOTTOM_MARGIN;
     assert_eq!(
