@@ -10,13 +10,23 @@
 //! the window is focused raises its alert at once instead of waiting for
 //! the next tick that runs a spec.
 
-use gpui::{App, Entity};
+use gpui::{App, AppContext as _, Entity};
 
 use crate::service::GithubState;
 
+/// Create the module's state entity with the drain installed. The
+/// module's `init` creates its state only through here, so the drain
+/// can't be left out of the real wiring (the tests below use the same
+/// path).
+pub fn new_state(cx: &mut App, build: impl FnOnce() -> GithubState) -> Entity<GithubState> {
+    let state = cx.new(|_| build());
+    observe(&state, cx);
+    state
+}
+
 /// Install the drain: every notify on `state` raises whatever its
-/// landings staged. Call once, right after the state entity exists. The
-/// subscription lives as long as the entity.
+/// landings staged. The subscription lives as long as the entity. Tests
+/// that build their own state entity call it directly.
 pub fn observe(state: &Entity<GithubState>, cx: &mut App) {
     cx.observe(state, |state, cx| raise_pending(&state, cx))
         .detach();
@@ -37,7 +47,6 @@ mod tests {
     use crate::drafts::DraftStore;
     use crate::http::mock::MockHttp;
     use crate::service::{AuthStatus, GithubCache, Kind, SpecResult};
-    use gpui::AppContext as _;
     use std::sync::Arc;
 
     fn inbox(ids: &[&str]) -> SpecResult {
@@ -66,8 +75,10 @@ mod tests {
     #[gpui::test]
     fn a_focused_non_tick_landing_raises_its_alert(cx: &mut gpui::TestAppContext) {
         cx.update(dashboard_core::toasts::init);
+        // The constructor the module's `init` uses: the drain comes with
+        // the entity.
         let state = cx.update(|cx| {
-            let state = cx.new(|_| {
+            let state = new_state(cx, || {
                 GithubState::new(
                     Arc::new(MockHttp::new(vec![])),
                     Arc::new(MockTokenStore::with("t0k".into())),
@@ -78,7 +89,6 @@ mod tests {
                 )
             });
             state.update(cx, |s, _| s.auth = AuthStatus::Connected);
-            observe(&state, cx);
             state
         });
         // The way the card's view-shown landing applies: apply + notify,

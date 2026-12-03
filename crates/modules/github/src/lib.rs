@@ -206,7 +206,11 @@ impl Module for GithubModule {
         // restore source. Read before the state entity owns the
         // context; unpublished (tests, degraded) runs session-scoped.
         let doc_db = dashboard_core::app_db::global(cx);
-        let state = cx.new(move |_| {
+        // docs/0058 §13: created through `alert_drain::new_state`, which
+        // installs the drain that raises what any landing stages — page,
+        // card and notification-page landings too, not only the tick
+        // loop's.
+        let state = alert_drain::new_state(cx, move || {
             GithubState::with_recorder(
                 client,
                 store,
@@ -229,10 +233,6 @@ impl Module for GithubModule {
         // auth/rate-limit state and refreshes per tick (0003 §3.12
         // pattern, docs/0005 Q8); the lanes decide what actually fires.
         spawn_tick_loop(state.clone(), cx);
-        // docs/0058 §13: raise what any landing staged on the notify that
-        // follows it — page, card and notification-page landings too, not
-        // only the tick loop's.
-        alert_drain::observe(&state, cx);
 
         // Agent data bridge (docs/0068 D3, #468): the module's read-only
         // ops — zero-network-flight reads of held state. Resolution is
