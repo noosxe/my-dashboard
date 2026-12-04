@@ -10,6 +10,9 @@ impl IssueDetailPage {
     /// Brings the parsed bodies and their selections in line with the
     /// store's detail. Cheap when nothing changed, so call it wherever the
     /// detail may have.
+    ///
+    /// Runs on every store notification; see the PR page's `sync_bodies`
+    /// for why a full text compare needs no version stamp.
     pub(super) fn sync_bodies(&mut self, cx: &mut Context<Self>) {
         let sources: Vec<BodySource> = {
             let texts = self.body_texts(cx);
