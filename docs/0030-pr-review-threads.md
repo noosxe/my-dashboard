@@ -209,9 +209,10 @@ The per-line composer offers two actions:
   path, line, side, body }` — publishes immediately, refetch follows.
 - **Start a review** → the comment queues into a page-local **draft list**
   (rendered inline under the anchored row with a *Pending* chip, like
-  GitHub's; the queued body draws as markdown, docs/0017 D6). A sticky **Finish review** bar (visible while drafts exist)
-  holds: summary Textarea (optional), event choice — Comment (default) /
-  Approve / Request changes — and **Submit** running **one**
+  GitHub's; the queued body draws as markdown, docs/0017 D6). A sticky
+  **Finish review** bar (visible while drafts exist) holds: summary
+  Textarea (optional), event choice — Comment (default) / Approve /
+  Request changes — and **Submit** running **one**
   `addPullRequestReview { pullRequestId, threads: […drafts…], event, body }`.
 
 Rationale: server-PENDING reviews are the notorious stuck-review lifecycle

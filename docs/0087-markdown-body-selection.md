@@ -170,11 +170,12 @@ call sites):
   its text, its `TextLayout` handle, its separator, prefix and table
   cell. At paint it draws its selection quads (theme `selection` token)
   and then the text.
-- **Preformatted leaves** (code blocks, suggestion code) are drawn as one `StyledText` per source line, cut as gpui
-  cuts lines within one text, and report one run per line (§7). The leaf
-  stays one: one plan entry, one a11y node, ranges in offsets of its whole
-  text. No run holds a newline, so the wrapper tests each against the
-  selection points by upstream's own rule for a character.
+- **Preformatted leaves** (code blocks, suggestion code) are drawn as one
+  `StyledText` per source line, cut as gpui cuts lines within one text,
+  and report one run per line (§7). The leaf stays one: one plan entry,
+  one a11y node, ranges in offsets of its whole text. No run holds a
+  newline, so the wrapper tests each against the selection points by
+  upstream's own rule for a character.
 - **Paint order:** the wrapper calls `update_runs` once with every run,
   stores the ranges where leaves can read them, then paints its child.
   Quads therefore sit above code-block and table-header backgrounds and
