@@ -37,10 +37,10 @@ impl HasBodies for PrDetailPage {
     }
 }
 
-struct Opened<'a> {
-    rig: Rig,
-    page: Entity<PrDetailPage>,
-    cx: &'a mut VisualTestContext,
+pub(super) struct Opened<'a> {
+    pub(super) rig: Rig,
+    pub(super) page: Entity<PrDetailPage>,
+    pub(super) cx: &'a mut VisualTestContext,
 }
 
 impl Opened<'_> {
@@ -58,7 +58,7 @@ impl Opened<'_> {
         self.cx.run_until_parked();
     }
 
-    fn at(&mut self, node: &str, leaf: usize, index: usize) -> Point<Pixels> {
+    pub(super) fn at(&mut self, node: &str, leaf: usize, index: usize) -> Point<Pixels> {
         at(&self.page, self.cx, node, leaf, index)
     }
 
@@ -198,7 +198,7 @@ fn thread(body: &str) -> gql::PrThread {
 }
 
 /// The Files tab over one diff with a thread under its first line.
-fn open_files<'a>(cx: &'a mut TestAppContext) -> Opened<'a> {
+pub(super) fn open_files<'a>(cx: &'a mut TestAppContext) -> Opened<'a> {
     let o = open("unused", "unused too", cx);
     o.page.update(o.cx, |page, cx| {
         page.tab = PrTab::Files;
@@ -305,32 +305,4 @@ fn a_diff_drag_keeps_its_selection_over_a_card(cx: &mut TestAppContext) {
     let (from, to) = (o.at("TC_0", 0, 0), o.at("TC_0", 0, 4));
     drag(from, to, o.cx);
     assert_eq!(selected(o.cx), "card");
-}
-
-#[gpui::test]
-fn a_queued_review_draft_draws_as_markdown(cx: &mut TestAppContext) {
-    let mut o = open_files(cx);
-    o.page.update(o.cx, |page, cx| {
-        page.drafts.push(crate::pr_page::LineDraft {
-            path: "src/main.rs".into(),
-            side: gql::DiffSide::Right,
-            line: 2,
-            start: None,
-            body: "# Draft heading\n\nsome **bold** text".into(),
-        });
-        page.sync_bodies(cx);
-        cx.notify();
-    });
-    o.cx.run_until_parked();
-    let node = PrDetailPage::draft_node(0);
-    // A heading and a paragraph: two leaves, no markdown syntax in the text.
-    let _ = o.at(&node, 1, 0);
-    let at = o.at(&node, 0, 2);
-    click(at, o.cx);
-    keys(&secondary("a"), o.cx);
-    keys(&secondary("c"), o.cx);
-    assert_eq!(
-        clipboard(o.cx).as_deref(),
-        Some("Draft heading\n\nsome bold text")
-    );
 }

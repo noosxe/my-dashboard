@@ -1137,6 +1137,7 @@ fn draft_chip(
                 .child(div().flex_1())
                 .child(
                     Button::new(SharedString::from(format!("pr-draft-{ix}-discard")))
+                        .debug_selector(move || format!("pr-draft-{ix}-discard"))
                         .ghost()
                         .xsmall()
                         .icon(IconName::CircleX)

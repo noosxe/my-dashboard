@@ -7,6 +7,7 @@ use super::super::test_rig::{NUMBER, REPO, Rig, server};
 use crate::gql;
 use crate::http::HttpResult;
 use crate::markdown::selection_testing::{at, click, clipboard, keys, rooted, secondary};
+use crate::markdown::{Block, parse_markdown_in_repo};
 use crate::pr_page::PrDetailPage;
 
 const STALE_DESCRIPTION: &str = "# Stale heading\n\nsome **bold** text";
@@ -51,6 +52,25 @@ fn open<'a>(
     })
 }
 
+/// The comment drew as its parsed list, from the store: no draw took the
+/// one-frame fallback.
+fn assert_drawn_from_the_store(page: &Entity<PrDetailPage>, vcx: &mut VisualTestContext) {
+    page.read_with(vcx, |page, _| {
+        assert_eq!(page.bodies.fallbacks(), 0, "no draw parsed on the spot");
+        let view = page.bodies.view("IC_1", STALE_COMMENT);
+        assert!(view.selected.is_some(), "drawn from the store");
+        assert_eq!(
+            &*view.blocks,
+            &*parse_markdown_in_repo(STALE_COMMENT, Some(REPO))
+        );
+        assert!(
+            matches!(&*view.blocks, [Block::List { items, .. }] if items.len() == 2),
+            "{:?}",
+            view.blocks
+        );
+    });
+}
+
 /// What Select All and Copy take from the body of `node`.
 fn copied(page: &Entity<PrDetailPage>, vcx: &mut VisualTestContext, node: &str) -> String {
     let point = at(page, vcx, node, 0, 1);
@@ -82,6 +102,7 @@ fn a_stale_cached_pr_draws_its_bodies_as_markdown(cx: &mut TestAppContext) {
     );
     // A list of two items: two leaves where raw text would be one.
     let _ = at(&page, vcx, "IC_1", 1, 0);
+    assert_drawn_from_the_store(&page, vcx);
 }
 
 #[gpui::test]
@@ -131,4 +152,5 @@ fn a_document_landed_elsewhere_draws_its_new_bodies_as_markdown(cx: &mut TestApp
     );
     let _ = at(&page, vcx, "PR_7", 1, 0);
     assert_eq!(copied(&page, vcx, "PR_7"), "Elsewhere\n\nnew text");
+    assert_drawn_from_the_store(&page, vcx);
 }
