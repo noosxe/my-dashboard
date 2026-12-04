@@ -231,7 +231,7 @@ text:
   both shortfalls (hidden events + hidden comments); events and comments
   are disjoint node sets, so the sum is the honest hidden-row count.
 - **Comment keys unchanged**: in the merged loop, comments keep their
-  comments-connection index (`issue-comment-{ix}`) — the md cache and the
+  comments-connection index (`issue-comment-{ix}`) — the card ids and the
   0019 editor swap key on it; only the render order changes.
 - **`sort_by_key`**: the merge sort keys on `(Option<i64> stamp, u8 rank)`;
   `Option` ordering puts missing stamps first, rank 0 comments before

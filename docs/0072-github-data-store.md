@@ -139,6 +139,14 @@ their own behavior (docs/0016 stage 4/5: Files REST walk, checks pane) —
 they render from the landed detail as today, just out of the store instead
 of out of the page.
 
+**Stale content renders, then refreshes.** A cached document paints as
+the same page a fresh one would, stale or not: its markdown bodies draw
+parsed from the stored detail at once (docs/0017 D6, never as raw text),
+and the read's answer replaces them when it lands. The page resyncs its
+parsed bodies whenever the store notifies, so a document that changes
+under it (another page's read, the notification loop, an optimistic
+write, a restore) draws its new bodies parsed as well.
+
 **The detail read's result lands on the store, not the page (#743).** The
 flight record (`books.in_flight`) lives on the document, so whoever armed
 the read, the result clears it: the page that dispatched folds the landed
