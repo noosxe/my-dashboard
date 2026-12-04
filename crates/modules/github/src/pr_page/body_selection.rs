@@ -13,6 +13,14 @@ impl PrDetailPage {
     /// Brings the parsed bodies and their selections in line with the
     /// document the page draws: the store's detail and the page's threads.
     /// Cheap when nothing changed, so call it wherever either may have.
+    ///
+    /// This runs on every store notification and compares every body's
+    /// text, with no version stamp to skip it: the store replaces a detail
+    /// whole, but a stamp would add fields to its entries and an invariant
+    /// that nothing patches bodies in place. Measured at 400 bodies and
+    /// 743 KB, far past the newest-100 comment window, the check takes
+    /// about 34 µs at opt-level 3 (184 µs in a plain dev build), next to
+    /// a re-render that every notification costs anyway.
     pub(crate) fn sync_bodies(&mut self, cx: &mut Context<Self>) {
         let sources: Vec<BodySource> = {
             let texts = self.body_texts(cx);

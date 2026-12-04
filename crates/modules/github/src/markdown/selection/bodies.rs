@@ -138,6 +138,10 @@ impl PageBodies {
     /// which cannot be selected until the next [`sync`](Self::sync). Either
     /// way the body draws as markdown.
     ///
+    /// A repeated id whose later holder has the same text as the first is
+    /// drawn with the first holder's selection: the two cannot be told
+    /// apart here. Harmless, since they are the same text.
+    ///
     /// The parse here is a one-frame fallback, not a cache: every change to
     /// what a page draws must reach [`sync`](Self::sync) before its next
     /// render (docs/0017 D6). The debug line names a path that forgot to.
