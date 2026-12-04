@@ -170,23 +170,47 @@ Click → `cx.open_url(url)` — identical to `pr-open-external`; no tooltip,
 no hover preview v1. Autolinks (`<https://…>`, bare URLs marked by
 pulldown) take the same path.
 
-### D6 — Parse once per body version
-
-Bodies are immutable per fetch; parsing on every frame (gpui re-renders)
-would waste the most expensive step. Memoize at the card level with gpui
-element state (`with_element_state` keyed by the card id): store
-`(body_hash: u64, Vec<Block>)`, re-parse only when the hash differs.
-*Amended by 0086: gpui-fast re-renders only notified views, so the
-frame-rate premise is weaker; the memoization is still right.*
+### D6 — Parse once per body text
 
 **Rule: a body never draws as raw markdown.** Fresh or stale, cached or
 just landed, every body on every surface draws as parsed blocks. A stale
 cached document draws its bodies parsed straight away and swaps in the
 refreshed ones when its read lands (docs/0072 D3); a loader never stands
-in for them. There is no raw-text fallback: a body the page has not
-parsed yet is parsed on the spot for that frame, which is cheap.
-Refetch naturally invalidates (new body → new hash). Service stays pure —
-no state plumbing through `GithubState`.
+in for them. There is no raw-text fallback.
+
+Parsing is the most expensive step of drawing a body, so a body is parsed
+once per text, never per frame. *Amended by 0086: gpui-fast re-renders
+only notified views, so the per-frame premise is weaker; parsing once is
+still right.*
+
+The parsed bodies live in the page's `PageBodies`, which is also the
+docs/0087 selection store. It is keyed by the body's node id and holds the
+text each parse came from. A body without a usable id (the payload left it
+empty, or an earlier body has it) is parsed once per text too, but cannot
+be selected.
+
+The page resyncs `PageBodies` when it opens, when it lands a read and
+whenever the data store notifies, so a document changed by another page,
+the notification loop, an optimistic write or a restore is covered. A sync
+compares every body's text and parses only the ones that changed; the
+compare is cheap enough to need no version stamp.
+
+Drawing asks for a body by node id *and* text, so a body can never draw
+raw or out of date. If the store does not hold that text yet, the body is
+parsed on the spot for that frame. That is a fallback, not a cache: every
+change to what a page draws reaches a resync before the next render, and a
+fallback parse logs a debug line naming the body, so a path that forgot
+shows up in the logs.
+
+The PR page's bodies are the description, comments, reviews, review thread
+comments and the queued review drafts (docs/0030 D4); the issue page's are
+the description and comments; the new-PR and new-issue pages' is the
+preview, resynced whenever the body field is set while it shows. The
+service stays pure: no state plumbing through `GithubState`.
+
+The original sketch kept the memo in gpui element state keyed by the card
+id, as `(body_hash: u64, Vec<Block>)`. It was not built: that API is
+paint-phase-only and unusable from `render`.
 
 ### D7 — Compliance (0016 D10 rules carry over)
 
@@ -241,23 +265,8 @@ no schema/service work):
 **Shipped (2026-09-04, issue #104).** Deviations from the sketch above,
 all recorded here so the doc stays the source of truth:
 
-- **D6 mechanism:** the memo is the page's `PageBodies` (also the
-  docs/0087 selection store), keyed by the comment's node id and holding
-  the text it parsed — not gpui element state (that API is
-  paint-phase-only, unusable from `render`). The page resyncs it when it
-  opens, when it lands a read and whenever the data store notifies, so a
-  document changed by another page, the notification loop or an
-  optimistic write is covered too; only a body whose text changed is
-  parsed again. Drawing asks for a body by node id *and* text: a store
-  that does not hold that text yet parses it on the spot, so a body can
-  never draw raw or stale. That parse is a one-frame fallback, not a
-  cache: every change to what a page draws reaches the resync before the
-  next render, and a fallback parse logs a debug line naming the body, so
-  a path that forgot shows up in the logs. The invariant holds: bodies parse once per
-  text, never per frame; the service stays pure. The PR page's bodies are
-  the description, comments, reviews, review thread comments and the
-  queued review drafts (docs/0030 D4); the issue page's the description
-  and comments; the new-PR and new-issue pages' the preview.
+- **D6 mechanism:** the memo shipped as the page's `PageBodies`, keyed by
+  node id and text, not as gpui element state; D6 describes it.
 - **D2:** the table alignment vector is not carried (cells render
   left-aligned v1) and the code-fence info string is not captured (no
   highlighting to feed it to).
