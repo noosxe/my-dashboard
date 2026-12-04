@@ -46,8 +46,7 @@ written).
 - **The test suite is headless-green today** (verified 2026-09-07: full
   `cargo test --workspace` passes with `DISPLAY`/`WAYLAND_DISPLAY`/
   `DBUS_SESSION_BUS_ADDRESS` unset and a fresh temp `XDG_RUNTIME_DIR`; exit 0,
-  0 failures). The flake's `doCheck = false` comment ("the GUI harness wants
-  display/runtime-dir") is honored conservatively anyway: the test step keeps
+  0 failures). The test step still keeps
   an `xvfb-run` wrapper and sets `XDG_RUNTIME_DIR` to a fresh temp dir, so a
   future gpui rev that starts opening real windows fails loudly instead of
   mysteriously.

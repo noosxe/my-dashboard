@@ -97,9 +97,8 @@
         # The installable app (issue #147): source build on the same
         # pinned toolchain family, linked against the gpui dynamic libs,
         # wrapped with a runtime LD_LIBRARY_PATH. System fontconfig — no
-        # FONTCONFIG_FILE here on purpose. `doCheck` stays off: the test
-        # gates (cargo fmt/clippy/test) run in the dev shell/CI, and the
-        # Nix sandbox lacks the display/runtime-dir the GUI harness wants.
+        # FONTCONFIG_FILE here on purpose. `doCheck` stays off (see the
+        # package below).
         # The package builds on the pinned toolchain too, not nixpkgs'
         # default rustc: `rust-version` equals the pin (docs/0027 D4), so
         # any older compiler refuses the workspace.
@@ -152,6 +151,12 @@
           # amalgamation is a design decision (docs/0057 D1 — same build
           # on macOS/Nix/CI), and aws-lc-sys keeps its vendored build.
           dontCargoUseSystemLibs = true;
+
+          # No check phase. The test gates (cargo fmt/clippy/test) run in
+          # the dev shell and CI, and since docs/0088 D8 every crate's
+          # tests refuse to compile in a release build, so the default
+          # checkPhase (`cargo test --profile release`) can only fail.
+          doCheck = false;
 
           # Launcher entry + icon. Named after the app's Wayland app_id
           # (APP_ID, crates/app/src/main.rs) so compositors and docks match
