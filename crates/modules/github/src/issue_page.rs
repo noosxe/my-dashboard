@@ -46,8 +46,6 @@ use gpui_component::{
 use serde_json::json;
 
 use std::cell::Cell;
-use std::collections::BTreeMap;
-use std::sync::Arc;
 
 use crate::gql;
 use crate::markdown;
@@ -129,10 +127,8 @@ pub(crate) struct IssueDetailPage {
     /// Node id awaiting delete confirmation (0019 pattern, inline
     /// two-step).
     delete_confirm: Option<String>,
-    /// Parsed markdown bodies (0017) keyed by card id — rebuilt whenever
-    /// a detail payload lands, never re-parsed per frame.
-    md: BTreeMap<String, Arc<[markdown::Block]>>,
-    /// docs/0087 D2: the selectable bodies, by node id.
+    /// docs/0017 D6, docs/0087 D2: the parsed, selectable bodies, by node
+    /// id — parsed once per text, never per frame.
     bodies: markdown::PageBodies,
     /// docs/0026 D9 (#154): the notification hand-off's comment anchor —
     /// see [`pr_page::CommentAnchor`]. `Idle` unless opened from the jump.
@@ -252,6 +248,7 @@ impl IssueDetailPage {
         // first — the entry exists before any read or write arms, the
         // same one-write-path discipline as the PR page (D2).
         state.update(cx, |s, _| s.land_issue_summary(&repo, &summary));
+        let bodies = markdown::PageBodies::in_repo(&repo);
         let mut page = Self {
             state,
             repo,
@@ -273,8 +270,7 @@ impl IssueDetailPage {
             assignees_search: assignees_search.clone(),
             timeline_edit: None,
             delete_confirm: None,
-            md: BTreeMap::new(),
-            bodies: Default::default(),
+            bodies,
             anchor: anchor.map_or(CommentAnchor::Idle, CommentAnchor::Pending),
             timeline_scroll,
             jump_done: Cell::new(false),
@@ -299,11 +295,12 @@ impl IssueDetailPage {
         .detach();
         // docs/0072 D2: the page subscribes to the store — document
         // landings (snapshot summary refreshes, optimistic ops) repaint
-        // it, and the md cache rebuilds against the fresh detail.
+        // it, and its bodies resync against the fresh detail.
         cx.observe(&page.state, |page, _, cx| {
             // A rerun a confirmed write queued (docs/0072 D4, #806).
             page.rerun_outdated_reads(cx);
             page.catch_up(cx);
+            page.sync_bodies(cx);
             cx.notify();
         })
         .detach();
@@ -315,13 +312,12 @@ impl IssueDetailPage {
             .issue_entry(&page.repo, page.number)
             .is_some_and(crate::service::IssueEntry::detail_fresh);
         if fresh {
-            let detail = page.detail(cx).expect("detail_fresh implies landed");
-            page.md = build_issue_md_cache(&page.repo, detail);
             page.resolve_comment_anchor(cx);
         } else {
             page.fetch_detail(Origin::new(Surface::IssuePage, Trigger::ViewShown), cx);
         }
-        // A stale cached document draws as raw text until its read lands.
+        // docs/0072 D3: a cached document, fresh or stale, draws its
+        // bodies as markdown; a stale one is swapped when its read lands.
         page.sync_bodies(cx);
         page
     }
@@ -457,7 +453,6 @@ impl IssueDetailPage {
                 detail.events.len(),
                 detail.labels.len()
             );
-            self.md = build_issue_md_cache(&self.repo, &detail);
             self.sync_bodies(cx);
             // 0019 D4 pattern: an editor/confirm whose node
             // is gone with the new payload has nothing left
@@ -1811,8 +1806,7 @@ impl IssueDetailPage {
                     &author_login,
                     author_avatar.as_deref(),
                     relative_age(d.created_at.as_deref()),
-                    d.body.as_deref(),
-                    self.bodies.view(&d.id, self.md.get("issue-description")),
+                    d.body.as_deref().map(|b| self.bodies.view(&d.id, b)),
                     edit,
                     self.render_reaction_row(
                         "issue-reaction-row",
@@ -1830,8 +1824,8 @@ impl IssueDetailPage {
         let mut children = vec![description];
         // docs/0021 D3: comments and events merge into one chronological
         // timeline (stable sort, comment-before-event on equal stamps).
-        // Comment keys keep their comments-connection index — the md cache
-        // and the 0019 editor swap key on it.
+        // Comment keys keep their comments-connection index — the card
+        // ids and the 0019 editor swap key on it.
         let rows = sorted_timeline(d);
         let mut event_ix = 0usize;
         let mut comment_ix = 0usize;
@@ -1899,8 +1893,7 @@ impl IssueDetailPage {
                     .unwrap_or("ghost"),
                 c.author.as_ref().map(|a| a.avatar_url.as_str()),
                 age,
-                Some(c.body.as_str()),
-                self.bodies.view(&c.id, self.md.get(&key)),
+                Some(self.bodies.view(&c.id, &c.body)),
                 self.row_actions(
                     &key,
                     c.id.as_str(),
@@ -3278,26 +3271,6 @@ pub(crate) fn event_sentence(event: &gql::IssueEvent) -> EventSentence {
     }
 }
 
-/// docs/0017 D6 for the issue page: parse every timeline body once per
-/// detail payload — never per frame. Rebuilt (invalidating) each time a
-/// detail lands.
-fn build_issue_md_cache(
-    repo: &str,
-    d: &gql::IssueDetail,
-) -> BTreeMap<String, Arc<[markdown::Block]>> {
-    let mut map = BTreeMap::new();
-    // Ambient repo for bare `#123` cross-references (docs/0017 D1
-    // extension).
-    let md = |body: &str| markdown::parse_markdown_in_repo(body, Some(repo));
-    if let Some(body) = &d.body {
-        map.insert("issue-description".to_string(), md(body));
-    }
-    for (ix, comment) in d.comments.nodes.iter().enumerate() {
-        map.insert(format!("issue-comment-{ix}"), md(&comment.body));
-    }
-    map
-}
-
 fn skeleton_list() -> AnyElement {
     v_flex()
         .id("issue-skeleton")
@@ -3355,11 +3328,11 @@ mod tests {
     use crate::gql;
     use crate::issue_page::{
         CloseReason, ErrorScope, IssueBadgeTone, IssueDetailPage, RailEditor, TimelineRow,
-        assignee_rows, assignees_edit_arming, build_issue_md_cache, close_allowed,
-        close_reason_from_label, comment_submit_allowed, composer_visible, compute_replace_ids,
-        event_sentence, issue_badge, label_rows, labels_edit_arming, lock_gate, lock_reason_label,
-        milestone_edit_arming, milestone_rows, reaction_chips, reaction_direction, reopen_allowed,
-        row_is_edited, sorted_timeline, state_reason_word, title_edit_visible,
+        assignee_rows, assignees_edit_arming, close_allowed, close_reason_from_label,
+        comment_submit_allowed, composer_visible, compute_replace_ids, event_sentence, issue_badge,
+        label_rows, labels_edit_arming, lock_gate, lock_reason_label, milestone_edit_arming,
+        milestone_rows, reaction_chips, reaction_direction, reopen_allowed, row_is_edited,
+        sorted_timeline, state_reason_word, title_edit_visible,
     };
     use crate::pickers::PickerFetch;
     use crate::pr_page::{ANCHOR_FADE, CommentAnchor};
@@ -3677,7 +3650,7 @@ mod tests {
             let number = page.number;
             page.state
                 .update(cx, |s, _| s.land_issue_detail(&repo, number, probe_issue()));
-            page.md = build_issue_md_cache(&repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         })
     }
@@ -4044,7 +4017,7 @@ mod tests {
             let number = page.number;
             page.state
                 .update(cx, |s, _| s.land_issue_detail(&repo, number, probe_issue()));
-            page.md = build_issue_md_cache(&repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         vcx.run_until_parked();
@@ -4163,7 +4136,7 @@ mod tests {
             let number = page.number;
             page.state
                 .update(cx, |s, _| s.land_issue_detail(&repo, number, probe_issue()));
-            page.md = build_issue_md_cache(&repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         vcx.run_until_parked();
@@ -4262,7 +4235,7 @@ mod tests {
             let number = page.number;
             page.state
                 .update(cx, |s, _| s.land_issue_detail(&repo, number, probe_issue()));
-            page.md = build_issue_md_cache(&repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         vcx.run_until_parked();
@@ -4746,7 +4719,7 @@ mod tests {
             let number = page.number;
             page.state
                 .update(cx, |s, _| s.land_issue_detail(&repo, number, probe_issue()));
-            page.md = build_issue_md_cache(&repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         (page, vcx, drafts)

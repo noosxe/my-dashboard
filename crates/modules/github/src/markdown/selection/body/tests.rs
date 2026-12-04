@@ -10,7 +10,7 @@ use gpui::{
 use gpui_base::{TextSelection, TextSelectionLayer};
 
 use super::super::{bind_keys, compose, state::BodySelection};
-use crate::markdown::{Block, parse_markdown_in_repo, render_blocks, render_raw};
+use crate::markdown::{Block, parse_markdown_in_repo, render_blocks};
 
 const BODY: &str = "alpha beta\n\ngamma [delta](https://example.com/d) end\n\n\
                     ```\nfirst line\n    second line\n```\n\n\
@@ -423,30 +423,6 @@ fn every_element_is_drawn_in_plan_order(cx: &mut TestAppContext) {
     let last = leaves.len() - 1;
     drag(at(body, 0, 0), at(body, last, "tail".len()), cx);
     assert_eq!(selected(cx), compose::compose_all(&leaves));
-}
-
-#[gpui::test]
-fn the_raw_fallback_selects_as_one_leaf(cx: &mut TestAppContext) {
-    cx.update(gpui_component::init);
-    let (view, cx) = cx.add_window_view(|_, cx| {
-        let owner = cx.entity_id();
-        Raw(BodySelection::new(&[], owner, None, cx))
-    });
-    let selection = view.read_with(cx, |view, _| view.0.clone());
-    draw(cx);
-    drag(at(&selection, 0, 0), at(&selection, 0, 5), cx);
-    assert_eq!(selected(cx), "**raw");
-}
-
-struct Raw(BodySelection);
-
-impl Render for Raw {
-    fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        div()
-            .size_full()
-            .child(TextSelectionLayer)
-            .child(render_raw("**raw** body", "raw", Some(&self.0)))
-    }
 }
 
 #[gpui::test]

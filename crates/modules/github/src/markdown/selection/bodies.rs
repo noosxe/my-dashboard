@@ -10,7 +10,7 @@ use gpui_base::TextSelection;
 use gpui_component::input::SelectAll;
 
 use super::{compose, render::KEY_CONTEXT, state::BodySelection};
-use crate::markdown::Block;
+use crate::markdown::{Block, parse_markdown_in_repo};
 
 // Escape in a body: drops its selected text. It never closes anything.
 actions!(markdown_body, [ClearSelection]);
@@ -20,36 +20,70 @@ pub(crate) struct BodySource {
     /// The comment's node id. A list index would hand a selection to another
     /// comment when the window of fetched comments moves.
     pub node: String,
+    /// The body's markdown source.
     pub text: String,
-    /// The parsed body; `None` draws as raw text.
-    pub blocks: Option<Arc<[Block]>>,
 }
 
-/// What to draw a body with.
-#[derive(Clone, Copy)]
+/// What to draw a body with: always parsed blocks, never the raw source.
+#[derive(Clone)]
 pub(crate) struct BodyView<'a> {
-    pub blocks: Option<&'a Arc<[Block]>>,
+    pub blocks: Arc<[Block]>,
     pub selected: Option<&'a BodySelection>,
 }
 
 struct Body {
     text: String,
-    /// What `selection` was planned from, so what it must be drawn with.
-    blocks: Option<Arc<[Block]>>,
+    /// `text` parsed; what `selection` was planned from, so what it must be
+    /// drawn with.
+    blocks: Arc<[Block]>,
     selection: BodySelection,
 }
 
-/// A page's bodies by node id.
+/// A page's bodies by node id, each parsed once per text (docs/0017 D6).
 #[derive(Default)]
 pub(crate) struct PageBodies {
+    /// The ambient repo for bare `#123` refs (docs/0017 D1 extension).
+    repo: Option<String>,
     bodies: HashMap<String, Body>,
 }
 
 impl PageBodies {
+    /// The bodies of a page about `repo`.
+    pub(crate) fn in_repo(repo: &str) -> Self {
+        Self {
+            repo: Some(repo.to_string()),
+            bodies: HashMap::new(),
+        }
+    }
+
+    fn parse(&self, text: &str) -> Arc<[Block]> {
+        parse_markdown_in_repo(text, self.repo.as_deref())
+    }
+
+    /// Whether the store already holds exactly these `(node, text)` bodies,
+    /// so a [`sync`](Self::sync) would change nothing.
+    pub(crate) fn is_current<'s>(
+        &self,
+        sources: impl IntoIterator<Item = (&'s str, &'s str)>,
+    ) -> bool {
+        let mut count = 0;
+        for (node, text) in sources {
+            if node.is_empty() {
+                continue;
+            }
+            count += 1;
+            if self.bodies.get(node).is_none_or(|body| body.text != text) {
+                return false;
+            }
+        }
+        count == self.bodies.len()
+    }
+
     /// Brings the store in line with the bodies the page now has, all drawn
-    /// by `owner`. A body whose text is unchanged keeps its selection; a
-    /// body no longer listed is dropped. Call wherever the parsed bodies are
-    /// rebuilt.
+    /// by `owner`. A body whose text is unchanged keeps its blocks and its
+    /// selection; a changed or new one is parsed; one no longer listed is
+    /// dropped. Call whenever the document the bodies come from may have
+    /// changed.
     pub(crate) fn sync(
         &mut self,
         sources: impl IntoIterator<Item = BodySource>,
@@ -63,23 +97,13 @@ impl PageBodies {
                 continue;
             }
             let body = match old.remove(&source.node) {
-                Some(body)
-                    if body.text == source.text
-                        && body.blocks.is_some() == source.blocks.is_some() =>
-                {
-                    body
-                }
+                Some(body) if body.text == source.text => body,
                 replaced => {
                     let focus = replaced.map(|body| body.selection.focus);
-                    let blocks = source.blocks;
+                    let blocks = self.parse(&source.text);
                     Body {
                         text: source.text,
-                        selection: BodySelection::new(
-                            blocks.as_deref().unwrap_or_default(),
-                            owner,
-                            focus,
-                            cx,
-                        ),
+                        selection: BodySelection::new(&blocks, owner, focus, cx),
                         blocks,
                     }
                 }
@@ -88,16 +112,18 @@ impl PageBodies {
         }
     }
 
-    /// How to draw the body of `node`. One the store does not hold draws
-    /// `parsed` and cannot be selected.
-    pub(crate) fn view<'a>(&'a self, node: &str, parsed: Option<&'a Arc<[Block]>>) -> BodyView<'a> {
-        match self.bodies.get(node) {
+    /// How to draw `text`, the body of `node`. The store's blocks and
+    /// selection when it holds that text; otherwise `text` parsed here,
+    /// which cannot be selected until the next [`sync`](Self::sync). Either
+    /// way the body draws as markdown.
+    pub(crate) fn view<'a>(&'a self, node: &str, text: &str) -> BodyView<'a> {
+        match self.bodies.get(node).filter(|body| body.text == text) {
             Some(body) => BodyView {
-                blocks: body.blocks.as_ref(),
+                blocks: body.blocks.clone(),
                 selected: Some(&body.selection),
             },
             None => BodyView {
-                blocks: parsed,
+                blocks: self.parse(text),
                 selected: None,
             },
         }
@@ -169,3 +195,6 @@ impl PageBodies {
         self.bodies[node].selection.handle.entity_id()
     }
 }
+
+#[cfg(test)]
+mod tests;

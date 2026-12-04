@@ -30,7 +30,6 @@ use gpui_component::{
 };
 
 use serde_json::json;
-use std::sync::Arc;
 
 use crate::drafts::{self, DraftHandle};
 use crate::gql;
@@ -98,8 +97,7 @@ pub(crate) struct NewIssuePage {
     /// the current body, parsed once on toggle (D4 — no live reparse per
     /// keystroke).
     preview: bool,
-    md: Option<Arc<[markdown::Block]>>,
-    /// docs/0087 D2: the preview's selection.
+    /// docs/0017, docs/0087 D2: the preview's parsed, selectable body.
     bodies: markdown::PageBodies,
     /// Single-flight in-flight marker (no optimistic writes, D6).
     pub(crate) busy: Option<CreateBusy>,
@@ -155,6 +153,7 @@ impl NewIssuePage {
             }
         })
         .detach();
+        let bodies = markdown::PageBodies::in_repo(&repo);
         let mut this = Self {
             focus_handle: cx.focus_handle(),
             state,
@@ -164,8 +163,7 @@ impl NewIssuePage {
             draft,
             draft_restored,
             preview: false,
-            md: None,
-            bodies: Default::default(),
+            bodies,
             busy: None,
             mutation_error: None,
             templates: None,
@@ -491,15 +489,11 @@ impl NewIssuePage {
             self.preview = false;
         } else {
             let body = self.body.read(cx).value().trim().to_string();
-            // Ambient repo for bare `#123` refs (docs/0017 D1 extension).
-            let md = markdown::parse_markdown_in_repo(&body, Some(&self.repo));
             let source = markdown::BodySource {
                 node: PREVIEW.to_string(),
-                text: body.clone(),
-                blocks: Some(md.clone()),
+                text: body,
             };
             self.bodies.sync([source], cx.entity_id(), cx);
-            self.md = Some(md);
             self.preview = true;
         }
         cx.notify();
@@ -641,9 +635,12 @@ impl Render for NewIssuePage {
                                 ),
                             )
                             .child(if self.preview {
-                                let body = self.bodies.view(PREVIEW, self.md.as_ref());
+                                // The textarea is hidden while previewing,
+                                // so its value is the synced text.
+                                let text = self.body.read(cx).value().trim().to_string();
+                                let body = self.bodies.view(PREVIEW, &text);
                                 markdown::render_blocks(
-                                    body.blocks.map(|b| &**b).unwrap_or_default(),
+                                    &body.blocks,
                                     "new-issue-body-preview",
                                     body.selected,
                                     cx,
