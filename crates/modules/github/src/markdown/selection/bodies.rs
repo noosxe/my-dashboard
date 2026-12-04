@@ -116,16 +116,23 @@ impl PageBodies {
     /// selection when it holds that text; otherwise `text` parsed here,
     /// which cannot be selected until the next [`sync`](Self::sync). Either
     /// way the body draws as markdown.
+    ///
+    /// The parse here is a one-frame fallback, not a cache: every change to
+    /// what a page draws must reach [`sync`](Self::sync) before its next
+    /// render (docs/0017 D6). The debug line names a path that forgot to.
     pub(crate) fn view<'a>(&'a self, node: &str, text: &str) -> BodyView<'a> {
         match self.bodies.get(node).filter(|body| body.text == text) {
             Some(body) => BodyView {
                 blocks: body.blocks.clone(),
                 selected: Some(&body.selection),
             },
-            None => BodyView {
-                blocks: self.parse(text),
-                selected: None,
-            },
+            None => {
+                log::debug!("markdown: body {node} drawn before a sync, parsed on the spot");
+                BodyView {
+                    blocks: self.parse(text),
+                    selected: None,
+                }
+            }
         }
     }
 }

@@ -35,7 +35,12 @@ impl PrDetailPage {
     }
 
     /// The body id of the queued review draft at `ix`. A draft has no node
-    /// on GitHub until the review is submitted.
+    /// on GitHub until the review is submitted, and `LineDraft` carries no
+    /// id of its own, so the key is its position. Known limitation:
+    /// discarding an earlier draft shifts the later ones down a key. A
+    /// shifted draft whose text differs gets a fresh selection, keeping
+    /// only the focus handle; one with the same text as the draft it
+    /// replaces keeps that draft's selection.
     pub(crate) fn draft_node(ix: usize) -> String {
         format!("draft-{ix}")
     }
