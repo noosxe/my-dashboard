@@ -78,3 +78,42 @@ fn an_empty_preview_has_no_selectable_body(cx: &mut TestAppContext) {
     let (_, vcx) = previewing("", cx);
     assert!(vcx.debug_bounds(WRAPPER).is_none());
 }
+
+#[gpui::test]
+fn a_template_or_blank_picked_while_previewing_resyncs_the_preview(cx: &mut TestAppContext) {
+    let (page, vcx) = previewing("old body", cx);
+    vcx.update(|window, cx| {
+        page.update(cx, |page, cx| {
+            page.apply_template(
+                crate::gql::IssueTemplate {
+                    name: "Bug".into(),
+                    title: None,
+                    about: None,
+                    body: Some("# Template\n\nsome **bold** text".into()),
+                },
+                window,
+                cx,
+            );
+        });
+    });
+    vcx.run_until_parked();
+    let current = page.read_with(vcx, |page, _| {
+        page.bodies
+            .is_current([(PREVIEW, "# Template\n\nsome **bold** text")])
+    });
+    assert!(current, "the preview holds the template's parse");
+    // Drawn from the store: a heading and a paragraph, selectable.
+    let point = at(&page, vcx, PREVIEW, 1, 1);
+    click(point, vcx);
+    keys(&secondary("a"), vcx);
+    keys(&secondary("c"), vcx);
+    assert_eq!(
+        clipboard(vcx).as_deref(),
+        Some("Template\n\nsome bold text")
+    );
+
+    vcx.update(|window, cx| page.update(cx, |page, cx| page.pick_blank(window, cx)));
+    vcx.run_until_parked();
+    let current = page.read_with(vcx, |page, _| page.bodies.is_current([(PREVIEW, "")]));
+    assert!(current, "Blank empties the preview");
+}

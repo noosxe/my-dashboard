@@ -369,6 +369,7 @@ impl NewPrPage {
         {
             self.body
                 .update(cx, |state, cx| state.set_value(text.clone(), window, cx));
+            self.sync_preview(cx);
         }
     }
 
@@ -792,26 +793,6 @@ impl NewPrPage {
         cx.notify();
     }
 
-    /// Preview toggle (D4): parse the current body once, cache the
-    /// blocks; toggling back re-mounts the textarea with the same draft.
-    fn toggle_preview(&mut self, cx: &mut Context<Self>) {
-        if self.busy.is_some() {
-            return;
-        }
-        if self.preview {
-            self.preview = false;
-        } else {
-            let body = self.body.read(cx).value().trim().to_string();
-            let source = markdown::BodySource {
-                node: PREVIEW.to_string(),
-                text: body,
-            };
-            self.bodies.sync([source], cx.entity_id(), cx);
-            self.preview = true;
-        }
-        cx.notify();
-    }
-
     fn toggle_draft(&mut self, cx: &mut Context<Self>) {
         if self.busy.is_some() {
             return;
@@ -1184,6 +1165,8 @@ impl Focusable for NewPrPage {
         self.focus_handle.clone()
     }
 }
+
+mod preview;
 
 #[cfg(test)]
 mod body_selection_tests;
