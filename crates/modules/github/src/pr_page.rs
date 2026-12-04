@@ -46,7 +46,6 @@ use serde_json::json;
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
-use std::sync::Arc;
 use std::time::Duration;
 
 /// docs/0026 D9: how long the jumped comment keeps its accent ring before
@@ -797,10 +796,8 @@ pub(crate) struct PrDetailPage {
     pub(crate) files_split: Entity<ResizableState>,
     pub(crate) files_handle_focus: FocusHandle,
     pub(crate) files_sidebar_px: f32,
-    /// Parsed markdown bodies (docs/0017 D6) keyed by card id — rebuilt
-    /// whenever a detail payload lands, never re-parsed per frame.
-    pub(crate) md: BTreeMap<String, Arc<[markdown::Block]>>,
-    /// docs/0087 D2: the selectable bodies, by node id.
+    /// docs/0017 D6, docs/0087 D2: the parsed, selectable bodies, by node
+    /// id — parsed once per text, never per frame.
     pub(crate) bodies: markdown::PageBodies,
     /// docs/0026 D9 (#154): the notification hand-off's comment anchor —
     /// see [`CommentAnchor`]. `Idle` unless opened from the jump.
@@ -937,6 +934,7 @@ impl PrDetailPage {
             }
         })
         .detach();
+        let bodies = markdown::PageBodies::in_repo(&repo);
         let mut page = Self {
             state,
             repo,
@@ -1016,8 +1014,7 @@ impl PrDetailPage {
             files_split: files_split.clone(),
             files_handle_focus,
             files_sidebar_px,
-            md: BTreeMap::new(),
-            bodies: Default::default(),
+            bodies,
             anchor: anchor.map_or(CommentAnchor::Idle, CommentAnchor::Pending),
             timeline_scroll,
             timeline_anchor: None,
@@ -1106,6 +1103,10 @@ impl PrDetailPage {
             page.rerun_outdated_reads(cx);
             page.check_notification_landing(cx);
             page.catch_up(cx);
+            // docs/0017 D6: whoever moved the document (another page's
+            // read, the notification loop, an optimistic op), its bodies
+            // draw parsed.
+            page.sync_bodies(cx);
             cx.notify();
         })
         .detach();
@@ -1121,18 +1122,15 @@ impl PrDetailPage {
             .is_some_and(crate::service::PrEntry::detail_fresh);
         if fresh {
             // docs/0072 D3: the cached document paints from the store —
-            // build the page's render caches against it exactly as a
-            // landing would (markdown, thread folds, pending anchor,
-            // the gated-runs sweep), then skip the dispatch.
-            let detail = page.detail(cx).expect("detail_fresh implies landed");
-            page.md = build_md_cache(&page.repo, detail);
-            page.extend_threads_md();
+            // run what a landing would (pending anchor, the gated-runs
+            // sweep), then skip the dispatch.
             page.resolve_comment_anchor(cx);
             page.fetch_gated(Trigger::ViewShown, cx);
         } else {
             page.fetch_detail(Origin::new(Surface::PrPage, Trigger::ViewShown), cx);
         }
-        // A stale cached document draws as raw text until its read lands.
+        // docs/0072 D3: a cached document, fresh or stale, draws its
+        // bodies as markdown; a stale one is swapped when its read lands.
         page.sync_bodies(cx);
         page
     }
@@ -1295,7 +1293,6 @@ impl PrDetailPage {
                 detail.reviews.nodes.len(),
                 detail.commits.nodes.len()
             );
-            self.md = build_md_cache(&self.repo, &detail);
             // #747: a new head or a replaced check run outdates its logs.
             self.reconcile_check_logs(&detail, cx);
             // #752: a new head outdates files and threads. An UNKNOWN
@@ -1303,9 +1300,6 @@ impl PrDetailPage {
             // (docs/0084 D5).
             let head_changed = self.note_landed_head(&detail, cx);
             let failed_before = self.watch_note_landed(&detail);
-            // Thread keys live in the same cache — a detail
-            // refetch wipes it, so re-fold them (0030 D1).
-            self.extend_threads_md();
             self.sync_bodies(cx);
             // 0019 D4: a delete confirm whose node is gone with the new
             // payload has nothing left to confirm. An editor stays open
@@ -2457,7 +2451,6 @@ impl PrDetailPage {
                         t.nodes.len()
                     );
                     self.threads.land(t);
-                    self.extend_threads_md();
                     self.sync_bodies(cx);
                 }
                 Err(message) => self.threads.fail(message),
@@ -2465,24 +2458,6 @@ impl PrDetailPage {
         }
         self.rerun_outdated_reads(cx);
         cx.notify();
-    }
-
-    /// Parse every thread comment body once per threads payload (the
-    /// 0017 D6 rule) and fold the blocks into the page cache under
-    /// `thread-{n}-comment-{m}` keys.
-    fn extend_threads_md(&mut self) {
-        let Some(t) = self.threads.data() else {
-            return;
-        };
-        // Ambient repo for bare `#123` refs (docs/0017 D1 extension).
-        for (ix, thread) in t.nodes.iter().enumerate() {
-            for (m, comment) in thread.comments.iter().enumerate() {
-                self.md.insert(
-                    format!("thread-{ix}-comment-{m}"),
-                    markdown::parse_markdown_in_repo(&comment.body, Some(&self.repo)),
-                );
-            }
-        }
     }
 
     /// The shared filter (docs/0018 D6): the List through its delegate
@@ -3634,6 +3609,7 @@ impl PrDetailPage {
         self.line_composer = None;
         self.composer_sub = None;
         self.drafts.push(draft);
+        self.sync_bodies(cx);
         self.refocus_page(window, cx);
         cx.notify();
     }
@@ -3973,6 +3949,7 @@ impl PrDetailPage {
             variables,
             move |page, window, cx| {
                 review_drafts::remove_submitted(&mut page.drafts, &submitted);
+                page.sync_bodies(cx);
                 if page.drafts.is_empty() {
                     page.finish_summary = None;
                     page.finish_event = FinishEvent::default();
@@ -3997,6 +3974,7 @@ impl PrDetailPage {
             return;
         }
         self.drafts.clear();
+        self.sync_bodies(cx);
         self.finish_summary = None;
         self.finish_event = FinishEvent::default();
         self.refocus_page(window, cx);
@@ -4842,8 +4820,10 @@ impl PrDetailPage {
                     &author_login,
                     author_avatar.as_deref(),
                     relative_age(d.created_at.as_deref()),
-                    d.body.as_deref().filter(|b| !b.trim().is_empty()),
-                    self.bodies.view(&d.id, self.md.get("pr-description")),
+                    d.body
+                        .as_deref()
+                        .filter(|b| !b.trim().is_empty())
+                        .map(|b| self.bodies.view(&d.id, b)),
                     None,
                     // docs/0023 D3 (#196): the body's chips row; #790: a
                     // muted "No description" when there is neither a body
@@ -4955,8 +4935,7 @@ impl PrDetailPage {
                             .unwrap_or("ghost"),
                         c.author.as_ref().map(|a| a.avatar_url.as_str()),
                         age,
-                        Some(c.body.as_str()),
-                        self.bodies.view(&c.id, self.md.get(&key)),
+                        Some(self.bodies.view(&c.id, &c.body)),
                         None,
                         // docs/0023 D3 (#196): the comment's chips row.
                         self.render_reaction_row(
@@ -5066,8 +5045,10 @@ impl PrDetailPage {
                             .unwrap_or("ghost"),
                         r.author.as_ref().map(|a| a.avatar_url.as_str()),
                         age,
-                        r.body.as_deref().filter(|b| !b.is_empty()),
-                        self.bodies.view(&r.id, self.md.get(&key)),
+                        r.body
+                            .as_deref()
+                            .filter(|b| !b.is_empty())
+                            .map(|b| self.bodies.view(&r.id, b)),
                         // 0019 D4: the state badge beside the author; the
                         // actions ride the trailing edge (#789).
                         badge,
@@ -5954,8 +5935,8 @@ pub(crate) fn body_card(
     login: &str,
     avatar: Option<&str>,
     age: String,
-    body: Option<&str>,
-    md: markdown::BodyView<'_>,
+    // The parsed body (docs/0017); `None` draws no body.
+    body: Option<markdown::BodyView<'_>>,
     trailing: Option<AnyElement>,
     // docs/0023 D3 — the chips row under the body (reactions). Cards
     // without reactions pass `None`.
@@ -6004,12 +5985,8 @@ pub(crate) fn body_card(
                 .children(header_end),
         )
         .when_some(body, |card, body| {
-            // Markdown when the detail payload was parsed (0017); the raw
-            // text fallback only fires if the cache somehow missed.
-            let body_child = match md.blocks {
-                Some(blocks) => markdown::render_blocks(blocks, id, md.selected, cx),
-                None => markdown::render_raw(body, id, md.selected),
-            };
+            // docs/0017: always markdown, never the raw source.
+            let body_child = markdown::render_blocks(&body.blocks, id, body.selected, cx);
             card.child(
                 div()
                     .px_3()
@@ -6025,27 +6002,6 @@ pub(crate) fn body_card(
             card.child(div().px_3().pb_2().text_sm().child(footer))
         })
         .into_any_element()
-}
-
-/// docs/0017 D6: parse every timeline body once per detail payload —
-/// never per frame. Rebuilt (invalidating) each time a detail lands.
-fn build_md_cache(repo: &str, d: &gql::PrDetail) -> BTreeMap<String, Arc<[markdown::Block]>> {
-    let mut map = BTreeMap::new();
-    // Ambient repo for bare `#123` cross-references (docs/0017 D1
-    // extension).
-    let md = |body: &str| markdown::parse_markdown_in_repo(body, Some(repo));
-    if let Some(body) = &d.body {
-        map.insert("pr-description".to_string(), md(body));
-    }
-    for (ix, comment) in d.comments.nodes.iter().enumerate() {
-        map.insert(format!("pr-comment-{ix}"), md(&comment.body));
-    }
-    for (ix, review) in d.reviews.nodes.iter().enumerate() {
-        if let Some(body) = review.body.as_deref().filter(|b| !b.is_empty()) {
-            map.insert(format!("pr-review-{ix}"), md(body));
-        }
-    }
-    map
 }
 
 fn skeleton_list() -> AnyElement {
@@ -7342,11 +7298,11 @@ mod tests {
                     probe_thread(1, Some(999), true, "stale comment"),
                 ],
             });
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
-        // button; the suggestion body parses into the md cache.
+        // button; the suggestion body parses into the page's bodies.
         assert!(
             vcx.debug_bounds("pr-thread-0-card").is_some(),
             "anchored thread card missing"
@@ -7433,7 +7389,7 @@ mod tests {
                     "```suggestion\nfn fixed() {}\n```",
                 )],
             });
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
@@ -7491,7 +7447,7 @@ mod tests {
             d.labels[1].id = Some("L2".into());
             page.state
                 .update(cx, |s, _| s.land_detail(&page.repo, page.number, d));
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         // Display states: the milestone cell renders (armed + applied);
@@ -7593,8 +7549,8 @@ mod tests {
     // --- timeline-row edit/delete (docs/0019 §5) ------------------------
 
     use crate::pr_page::{
-        Fetch, ResolutionReason, build_md_cache, delete_row, edit_row, node_kind, normalize_range,
-        row_is_edited, start_fields,
+        Fetch, ResolutionReason, delete_row, edit_row, node_kind, normalize_range, row_is_edited,
+        start_fields,
     };
     use crate::service::{Kind, Mutation, SpecResult};
 
@@ -7646,7 +7602,7 @@ mod tests {
             page.state.update(cx, |s, _| {
                 s.land_detail(&page.repo, page.number, probe_detail())
             });
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         })
     }
@@ -7994,7 +7950,7 @@ mod tests {
             page.state.update(cx, |s, _| {
                 s.land_detail(&page.repo, page.number, probe_detail())
             });
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         for sel in [
@@ -8114,7 +8070,7 @@ mod tests {
             page.state.update(cx, |s, _| {
                 s.land_detail(&page.repo, page.number, probe_detail())
             });
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         // The body row renders: the armed chip plus the + affordance; the
@@ -8226,7 +8182,7 @@ mod tests {
             page.state.update(cx, |s, _| {
                 s.land_detail(&page.repo, page.number, probe_detail())
             });
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         // probe_detail() carries every node it counts — nothing hidden.
@@ -10079,7 +10035,7 @@ mod tests {
             page.tab = PrTab::Files;
             page.files = Fetch::ready(vec![probe_file("src/main.rs")]);
             page.threads = Fetch::ready(gql::PrThreads::default());
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
@@ -10168,7 +10124,7 @@ mod tests {
             page.tab = PrTab::Files;
             page.files = Fetch::ready(vec![probe_file("src/main.rs")]);
             page.threads = Fetch::ready(gql::PrThreads::default());
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page.mutation_error = Some(super::MutationError {
                 scope: ErrorScope::Files,
@@ -10255,7 +10211,7 @@ mod tests {
                 total_count: 1,
                 nodes: vec![thread],
             });
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
@@ -10326,7 +10282,7 @@ mod tests {
                 total_count: 1,
                 nodes: vec![thread],
             });
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
@@ -10441,7 +10397,7 @@ mod tests {
                 patch: Some("@@ -1,2 +1,2 @@\n-a\n-b\n+c\n+d".into()),
             }]);
             page.threads = Fetch::ready(gql::PrThreads::default());
-            page.extend_threads_md();
+            page.sync_bodies(cx);
             page.apply_files_payload(cx);
             page
         });
@@ -10544,7 +10500,7 @@ mod tests {
             d.labels[1].id = Some("L2".into());
             page.state
                 .update(cx, |s, _| s.land_detail(&page.repo, page.number, d));
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         (page, vcx, drafts)
@@ -11166,7 +11122,7 @@ mod tests {
             d.labels[1].id = Some("L2".into());
             page.state
                 .update(cx, |s, _| s.land_detail(&page.repo, page.number, d));
-            page.md = build_md_cache(&page.repo, page.detail(cx).unwrap());
+            page.sync_bodies(cx);
             page
         });
         // A 3-row source page; the applied "bug" row merges in order and

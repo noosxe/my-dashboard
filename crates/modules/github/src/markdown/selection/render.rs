@@ -14,7 +14,7 @@ use super::{
     bodies::clear_selection,
     body::SelectableBody,
     leaf::LeafElement,
-    plan::{CellId, Leaf, Separator, plan},
+    plan::{CellId, Leaf, plan},
     state::{BodySelection, BodyState},
 };
 use crate::markdown::Block;
@@ -119,23 +119,6 @@ pub(crate) fn render(
         None => plan(blocks).into(),
     };
     render_leaves(leaves, id_prefix, selected, build)
-}
-
-/// A body shown as unparsed text: one leaf.
-pub(crate) fn render_raw(
-    body: &str,
-    id_prefix: &str,
-    selected: Option<&BodySelection>,
-) -> AnyElement {
-    let leaf = Leaf {
-        text: body.to_string().into(),
-        separator: Separator::Blank,
-        prefix: String::new(),
-        cell: None,
-    };
-    render_leaves(vec![leaf].into(), id_prefix, selected, |leaves| {
-        div().w_full().child(leaves.code_leaf()).into_any_element()
-    })
 }
 
 fn render_leaves(

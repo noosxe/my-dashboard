@@ -1,50 +1,74 @@
-//! The PR page's selectable bodies (docs/0087 D2): the description, comments
-//! and reviews of the detail, and the review thread comments.
+//! The PR page's bodies (docs/0017, docs/0087 D2): the description,
+//! comments and reviews of the detail, the review thread comments and the
+//! queued review drafts, each parsed once per text and selectable.
 
-use std::sync::Arc;
+use std::borrow::Cow;
 
-use gpui::Context;
+use gpui::{App, Context};
 
 use super::PrDetailPage;
-use crate::markdown::{Block, BodySource};
+use crate::markdown::BodySource;
 
 impl PrDetailPage {
-    /// Matches the selections to the bodies the page now draws. Call after
-    /// every rebuild of `md`.
-    pub(super) fn sync_bodies(&mut self, cx: &mut Context<Self>) {
-        let sources = self.body_sources(cx);
+    /// Brings the parsed bodies and their selections in line with the
+    /// document the page draws: the store's detail and the page's threads.
+    /// Cheap when nothing changed, so call it wherever either may have.
+    pub(crate) fn sync_bodies(&mut self, cx: &mut Context<Self>) {
+        let sources: Vec<BodySource> = {
+            let texts = self.body_texts(cx);
+            if self
+                .bodies
+                .is_current(texts.iter().map(|(node, text)| (node.as_ref(), *text)))
+            {
+                return;
+            }
+            texts
+                .into_iter()
+                .map(|(node, text)| BodySource {
+                    node: node.into_owned(),
+                    text: text.to_string(),
+                })
+                .collect()
+        };
         let owner = cx.entity_id();
         self.bodies.sync(sources, owner, cx);
     }
 
-    fn body_sources(&self, cx: &Context<Self>) -> Vec<BodySource> {
-        let source = |node: &str, text: &str, key: String| BodySource {
-            node: node.to_string(),
-            text: text.to_string(),
-            blocks: self.md.get(&key).map(Arc::<[Block]>::clone),
-        };
-        let mut sources = Vec::new();
+    /// The body id of the queued review draft at `ix`. A draft has no node
+    /// on GitHub until the review is submitted.
+    pub(crate) fn draft_node(ix: usize) -> String {
+        format!("draft-{ix}")
+    }
+
+    /// Every body the page can draw, as `(node id, markdown)`.
+    fn body_texts<'a>(&'a self, cx: &'a App) -> Vec<(Cow<'a, str>, &'a str)> {
+        let mut texts = Vec::new();
         if let Some(d) = self.detail(cx) {
             if let Some(body) = &d.body {
-                sources.push(source(&d.id, body, "pr-description".into()));
+                texts.push((d.id.as_str().into(), body.as_str()));
             }
-            for (ix, c) in d.comments.nodes.iter().enumerate() {
-                sources.push(source(&c.id, &c.body, format!("pr-comment-{ix}")));
+            for c in &d.comments.nodes {
+                texts.push((c.id.as_str().into(), c.body.as_str()));
             }
-            for (ix, r) in d.reviews.nodes.iter().enumerate() {
+            for r in &d.reviews.nodes {
                 if let Some(body) = r.body.as_deref().filter(|b| !b.is_empty()) {
-                    sources.push(source(&r.id, body, format!("pr-review-{ix}")));
+                    texts.push((r.id.as_str().into(), body));
                 }
             }
         }
-        for (ix, thread) in self.threads_nodes().iter().enumerate() {
-            for (m, c) in thread.comments.iter().enumerate() {
-                sources.push(source(&c.id, &c.body, format!("thread-{ix}-comment-{m}")));
+        for thread in self.threads_nodes() {
+            for c in &thread.comments {
+                texts.push((c.id.as_str().into(), c.body.as_str()));
             }
         }
-        sources
+        for (ix, draft) in self.drafts.iter().enumerate() {
+            texts.push((Self::draft_node(ix).into(), draft.body.as_str()));
+        }
+        texts
     }
 }
 
+#[cfg(test)]
+mod stale_tests;
 #[cfg(test)]
 mod tests;

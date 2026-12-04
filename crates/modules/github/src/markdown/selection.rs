@@ -21,5 +21,5 @@ pub(crate) mod testing;
 
 pub(crate) use bodies::{BodySource, BodyView, PageBodies, bind_keys, copy_selection};
 pub(crate) use press::guard_presses;
-pub(crate) use render::{LeafBuilder, render, render_raw};
+pub(crate) use render::{LeafBuilder, render};
 pub(crate) use state::BodySelection;

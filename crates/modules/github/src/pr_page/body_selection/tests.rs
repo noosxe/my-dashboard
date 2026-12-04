@@ -214,7 +214,6 @@ fn open_files<'a>(cx: &'a mut TestAppContext) -> Opened<'a> {
             total_count: 1,
             nodes: vec![thread("card body text")],
         });
-        page.extend_threads_md();
         page.sync_bodies(cx);
         page.apply_files_payload(cx);
         cx.notify();
@@ -306,4 +305,32 @@ fn a_diff_drag_keeps_its_selection_over_a_card(cx: &mut TestAppContext) {
     let (from, to) = (o.at("TC_0", 0, 0), o.at("TC_0", 0, 4));
     drag(from, to, o.cx);
     assert_eq!(selected(o.cx), "card");
+}
+
+#[gpui::test]
+fn a_queued_review_draft_draws_as_markdown(cx: &mut TestAppContext) {
+    let mut o = open_files(cx);
+    o.page.update(o.cx, |page, cx| {
+        page.drafts.push(crate::pr_page::LineDraft {
+            path: "src/main.rs".into(),
+            side: gql::DiffSide::Right,
+            line: 2,
+            start: None,
+            body: "# Draft heading\n\nsome **bold** text".into(),
+        });
+        page.sync_bodies(cx);
+        cx.notify();
+    });
+    o.cx.run_until_parked();
+    let node = PrDetailPage::draft_node(0);
+    // A heading and a paragraph: two leaves, no markdown syntax in the text.
+    let _ = o.at(&node, 1, 0);
+    let at = o.at(&node, 0, 2);
+    click(at, o.cx);
+    keys(&secondary("a"), o.cx);
+    keys(&secondary("c"), o.cx);
+    assert_eq!(
+        clipboard(o.cx).as_deref(),
+        Some("Draft heading\n\nsome bold text")
+    );
 }

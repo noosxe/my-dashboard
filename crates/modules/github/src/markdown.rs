@@ -19,12 +19,12 @@ use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 pub(crate) use selection::{
     BodySelection, BodySource, BodyView, LeafBuilder, PageBodies, bind_keys, copy_selection,
-    guard_presses, render as render_body, render_raw,
+    guard_presses, render as render_body,
 };
 
 /// One markdown document, folded from pulldown events into owned blocks
-/// (D2). Held across frames via the page-level cache — never re-parsed per
-/// render (D6).
+/// (D2). Held across frames by the page's [`PageBodies`] — never re-parsed
+/// per render (D6).
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum Block {
     Paragraph(Vec<Run>),

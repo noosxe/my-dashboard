@@ -1144,11 +1144,26 @@ fn draft_chip(
                         .accessibility_label("Discard draft comment")
                         .on_click(window.listener_for(page_h, move |this, _, _, cx| {
                             this.drafts.remove(ix);
+                            this.sync_bodies(cx);
                             cx.notify();
                         })),
                 ),
         )
-        .child(div().w_full().min_w_0().text_sm().child(d.body.clone()))
+        .child({
+            // docs/0017: the queued body draws as markdown, like the
+            // comment it becomes.
+            let body = page.bodies.view(&PrDetailPage::draft_node(ix), &d.body);
+            div()
+                .w_full()
+                .min_w_0()
+                .text_sm()
+                .child(markdown::render_blocks(
+                    &body.blocks,
+                    &format!("pr-draft-{ix}"),
+                    body.selected,
+                    cx,
+                ))
+        })
         .into_any_element()
 }
 
@@ -1630,9 +1645,7 @@ fn thread_comment(
     if row_is_edited(c.created_at.as_deref(), c.updated_at.as_deref()) {
         age.push_str(" (edited)");
     }
-    let body = page
-        .bodies
-        .view(&c.id, page.md.get(&format!("thread-{ix}-comment-{m}")));
+    let body = page.bodies.view(&c.id, &c.body);
     div()
         .id(SharedString::from(format!("pr-thread-{ix}-comment-{m}")))
         .w_full()
@@ -1740,7 +1753,8 @@ fn thread_comment(
                 ))
             },
         )
-        .children(body.blocks.map(|blocks| {
+        .child({
+            let blocks = &body.blocks;
             let id = format!("pr-thread-{ix}-comment-{m}");
             markdown::render_body(blocks, &id, body.selected, |leaves| {
                 v_flex()
@@ -1757,7 +1771,7 @@ fn thread_comment(
                     }))
                     .into_any_element()
             })
-        }))
+        })
         .into_any_element()
 }
 
