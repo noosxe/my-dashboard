@@ -355,6 +355,7 @@ impl NewIssuePage {
         let body = template.body.unwrap_or_default();
         self.body
             .update(cx, |state, cx| state.set_value(body, window, cx));
+        self.sync_preview(cx);
         self.autoselect_armed = false;
         self.selected_template = Some(SharedString::from(template.name));
         self.draft_changed(cx);
@@ -370,6 +371,7 @@ impl NewIssuePage {
             .update(cx, |state, cx| state.set_value("", window, cx));
         self.body
             .update(cx, |state, cx| state.set_value("", window, cx));
+        self.sync_preview(cx);
         self.autoselect_armed = false;
         self.selected_template = None;
         self.draft_changed(cx);
@@ -475,26 +477,6 @@ impl NewIssuePage {
                 log::warn!("issue-create {}: malformed payload", self.repo);
                 self.mutation_error = Some("Malformed payload".into());
             }
-        }
-        cx.notify();
-    }
-
-    /// Preview toggle (D4): parse the current body once, cache the
-    /// blocks; toggling back re-mounts the textarea with the same draft.
-    fn toggle_preview(&mut self, cx: &mut Context<Self>) {
-        if self.busy.is_some() {
-            return;
-        }
-        if self.preview {
-            self.preview = false;
-        } else {
-            let body = self.body.read(cx).value().trim().to_string();
-            let source = markdown::BodySource {
-                node: PREVIEW.to_string(),
-                text: body,
-            };
-            self.bodies.sync([source], cx.entity_id(), cx);
-            self.preview = true;
         }
         cx.notify();
     }
@@ -785,6 +767,8 @@ fn blank_issues_enabled_from_config(yaml: &str) -> Option<bool> {
     }
     None
 }
+
+mod preview;
 
 #[cfg(test)]
 mod body_selection_tests;
