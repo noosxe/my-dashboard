@@ -3,7 +3,10 @@
 //! same, and the Copy, SelectAll and Escape behaviour around them. Each body
 //! is its own context: a selection never leaves the one it started in.
 
-use std::{collections::HashMap, sync::Arc};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::Arc,
+};
 
 use gpui::{App, ClipboardItem, EntityId, KeyBinding, Window, actions};
 use gpui_base::TextSelection;
@@ -40,11 +43,17 @@ struct Body {
 }
 
 /// A page's bodies by node id, each parsed once per text (docs/0017 D6).
+///
+/// A body without a usable id (the payload omitted it, so it is empty, or an
+/// earlier body already has it) is still parsed once per text, into
+/// `loose`, but cannot be selected: two bodies must never share a selection.
 #[derive(Default)]
 pub(crate) struct PageBodies {
     /// The ambient repo for bare `#123` refs (docs/0017 D1 extension).
     repo: Option<String>,
     bodies: HashMap<String, Body>,
+    /// Parsed bodies without a usable id, by text.
+    loose: HashMap<String, Arc<[Block]>>,
 }
 
 impl PageBodies {
@@ -52,7 +61,7 @@ impl PageBodies {
     pub(crate) fn in_repo(repo: &str) -> Self {
         Self {
             repo: Some(repo.to_string()),
-            bodies: HashMap::new(),
+            ..Self::default()
         }
     }
 
@@ -66,17 +75,20 @@ impl PageBodies {
         &self,
         sources: impl IntoIterator<Item = (&'s str, &'s str)>,
     ) -> bool {
-        let mut count = 0;
+        let mut nodes = HashSet::new();
+        let mut loose = HashSet::new();
         for (node, text) in sources {
-            if node.is_empty() {
-                continue;
-            }
-            count += 1;
-            if self.bodies.get(node).is_none_or(|body| body.text != text) {
+            if !node.is_empty() && nodes.insert(node) {
+                if self.bodies.get(node).is_none_or(|body| body.text != text) {
+                    return false;
+                }
+            } else if self.loose.contains_key(text) {
+                loose.insert(text);
+            } else {
                 return false;
             }
         }
-        count == self.bodies.len()
+        nodes.len() == self.bodies.len() && loose.len() == self.loose.len()
     }
 
     /// Brings the store in line with the bodies the page now has, all drawn
@@ -91,9 +103,17 @@ impl PageBodies {
         cx: &mut App,
     ) {
         let mut old = std::mem::take(&mut self.bodies);
+        let mut old_loose = std::mem::take(&mut self.loose);
         for source in sources {
-            // Without an id two bodies could end up sharing a selection.
-            if source.node.is_empty() {
+            // Without an id of its own a body could end up sharing a
+            // selection: it is parsed, but not selectable.
+            if source.node.is_empty() || self.bodies.contains_key(&source.node) {
+                if !self.loose.contains_key(&source.text) {
+                    let blocks = old_loose
+                        .remove(&source.text)
+                        .unwrap_or_else(|| self.parse(&source.text));
+                    self.loose.insert(source.text, blocks);
+                }
                 continue;
             }
             let body = match old.remove(&source.node) {
@@ -113,7 +133,8 @@ impl PageBodies {
     }
 
     /// How to draw `text`, the body of `node`. The store's blocks and
-    /// selection when it holds that text; otherwise `text` parsed here,
+    /// selection when it holds that text (blocks alone for a body without a
+    /// usable id); otherwise `text` parsed here,
     /// which cannot be selected until the next [`sync`](Self::sync). Either
     /// way the body draws as markdown.
     ///
@@ -126,13 +147,22 @@ impl PageBodies {
                 blocks: body.blocks.clone(),
                 selected: Some(&body.selection),
             },
-            None => {
-                log::debug!("markdown: body {node} drawn before a sync, parsed on the spot");
-                BodyView {
-                    blocks: self.parse(text),
+            None => match self.loose.get(text) {
+                Some(blocks) => BodyView {
+                    blocks: blocks.clone(),
                     selected: None,
-                }
-            }
+                },
+                None => self.fallback(node, text),
+            },
+        }
+    }
+
+    /// The one-frame fallback: `text` parsed here, not selectable.
+    fn fallback<'a>(&self, node: &str, text: &str) -> BodyView<'a> {
+        log::debug!("markdown: body {node} drawn before a sync, parsed on the spot");
+        BodyView {
+            blocks: self.parse(text),
+            selected: None,
         }
     }
 }

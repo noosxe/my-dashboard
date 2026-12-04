@@ -58,3 +58,45 @@ fn a_body_whose_text_moved_on_is_parsed_from_the_new_text(cx: &mut TestAppContex
     // A body no longer listed is dropped.
     assert!(!bodies.is_current(std::iter::empty()));
 }
+
+#[gpui::test]
+fn bodies_without_a_usable_id_are_parsed_once_and_not_selectable(cx: &mut TestAppContext) {
+    let mut bodies = PageBodies::in_repo(REPO);
+    let owner = cx.update(|cx| cx.new(|_| ()).entity_id());
+    // The payload omitted two ids, and one id comes twice.
+    let listed = [
+        ("", "no id **one**"),
+        ("", "no id *two*"),
+        ("IC_1", "first"),
+        ("IC_1", "same id, other text"),
+    ];
+    let sources = || listed.map(|(node, text)| source(node, text));
+    cx.update(|cx| bodies.sync(sources(), owner, cx));
+    assert!(bodies.is_current(listed), "nothing to resync");
+
+    // The first holder of an id keeps it; the rest draw unselectable.
+    assert!(bodies.view("IC_1", "first").selected.is_some());
+    for (node, text) in [listed[0], listed[1], listed[3]] {
+        let view = bodies.view(node, text);
+        assert!(view.selected.is_none());
+        assert_eq!(&*view.blocks, &*parse_markdown_in_repo(text, Some(REPO)));
+        // Stored, not parsed on the spot: the same parse every time.
+        assert!(Arc::ptr_eq(&view.blocks, &bodies.view(node, text).blocks));
+    }
+
+    // A resync with the same bodies keeps every parse.
+    let held = bodies.view("", "no id **one**").blocks;
+    cx.update(|cx| bodies.sync(sources(), owner, cx));
+    assert!(Arc::ptr_eq(&held, &bodies.view("", "no id **one**").blocks));
+
+    // One fewer: no longer current, and the dropped parse goes.
+    assert!(!bodies.is_current([listed[0], listed[2], listed[3]]));
+    cx.update(|cx| {
+        bodies.sync(
+            [listed[0], listed[2], listed[3]].map(|(n, t)| source(n, t)),
+            owner,
+            cx,
+        )
+    });
+    assert!(bodies.is_current([listed[0], listed[2], listed[3]]));
+}
