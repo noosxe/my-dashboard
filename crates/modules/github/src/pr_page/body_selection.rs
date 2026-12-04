@@ -82,6 +82,8 @@ impl PrDetailPage {
 }
 
 #[cfg(test)]
+mod draft_tests;
+#[cfg(test)]
 mod stale_tests;
 #[cfg(test)]
 mod tests;

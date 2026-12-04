@@ -54,6 +54,9 @@ pub(crate) struct PageBodies {
     bodies: HashMap<String, Body>,
     /// Parsed bodies without a usable id, by text.
     loose: HashMap<String, Arc<[Block]>>,
+    /// How many draws took the one-frame fallback.
+    #[cfg(test)]
+    fallbacks: std::cell::Cell<usize>,
 }
 
 impl PageBodies {
@@ -164,6 +167,8 @@ impl PageBodies {
     /// The one-frame fallback: `text` parsed here, not selectable.
     fn fallback<'a>(&self, node: &str, text: &str) -> BodyView<'a> {
         log::debug!("markdown: body {node} drawn before a sync, parsed on the spot");
+        #[cfg(test)]
+        self.fallbacks.set(self.fallbacks.get() + 1);
         BodyView {
             blocks: self.parse(text),
             selected: None,
@@ -229,6 +234,16 @@ impl PageBodies {
     pub(crate) fn painted(&self, node: &str, leaf: usize) -> Option<std::ops::Range<usize>> {
         let state = self.bodies[node].selection.state.borrow();
         state.ranges.get(leaf).cloned().flatten()
+    }
+
+    /// How many draws so far parsed a body on the spot.
+    pub(crate) fn fallbacks(&self) -> usize {
+        self.fallbacks.get()
+    }
+
+    /// Whether the store holds a selectable body for `node`.
+    pub(crate) fn holds(&self, node: &str) -> bool {
+        self.bodies.contains_key(node)
     }
 
     /// Which selection holds the body of `node`.

@@ -26,6 +26,7 @@ fn a_body_the_store_does_not_hold_is_parsed_on_the_spot() {
         &*parse_markdown_in_repo("some **bold** and #12", Some(REPO))
     );
     assert!(view.selected.is_none());
+    assert_eq!(bodies.fallbacks(), 1, "counted as a fallback");
 }
 
 #[gpui::test]
@@ -40,6 +41,7 @@ fn a_synced_body_draws_its_parsed_blocks_and_its_selection(cx: &mut TestAppConte
     // The same text again: the same parse.
     cx.update(|cx| bodies.sync([source("IC_1", "# title")], owner, cx));
     assert!(Arc::ptr_eq(&bodies.view("IC_1", "# title").blocks, &held));
+    assert_eq!(bodies.fallbacks(), 0, "every draw came from the store");
 }
 
 #[gpui::test]
