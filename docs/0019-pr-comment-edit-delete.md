@@ -162,8 +162,8 @@ in the existing banner above the comment box.
 ### D6 — No optimistic writes
 
 Save/Delete → busy → post-mutation detail refetch (the existing
-`spawn_mutation` path) → repaint. The markdown cache rebuild makes the
-new body appear; deletion drops the row. The page already round-trips
+`spawn_mutation` path) → repaint. The page's bodies resync (docs/0017 D6),
+so the new body appears parsed; deletion drops the row. The page already round-trips
 this way for five mutations; a second write-path style would double the
 failure matrix for no visible win at timeline scale.
 

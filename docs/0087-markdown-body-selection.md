@@ -22,7 +22,8 @@ One renderer, one behaviour:
 | Issue page | description, comments |
 | New-issue and new-PR pages | the preview |
 
-The raw-text fallback in `body_card` behaves the same way. The
+Every body draws parsed (docs/0017 D6); there is no raw-text fallback.
+A queued review draft in the Files tab (docs/0030 D4) is a body too. The
 notification page draws metadata only, with no Markdown body, so there
 is nothing to do there; its hand-off lands on the PR or issue page.
 Text editors already select and copy.
@@ -169,8 +170,7 @@ call sites):
   its text, its `TextLayout` handle, its separator, prefix and table
   cell. At paint it draws its selection quads (theme `selection` token)
   and then the text.
-- **Preformatted leaves** (code blocks, suggestion code, the raw-text
-  fallback) are drawn as one `StyledText` per source line, cut as gpui
+- **Preformatted leaves** (code blocks, suggestion code) are drawn as one `StyledText` per source line, cut as gpui
   cuts lines within one text, and report one run per line (§7). The leaf
   stays one: one plan entry, one a11y node, ranges in offsets of its whole
   text. No run holds a newline, so the wrapper tests each against the
@@ -188,10 +188,12 @@ call sites):
 
 ### D2 — State and actions
 
-- Pages keep handles in a map next to the Markdown cache, keyed by the
-  comment's **node id**, not its list index (the newest-100 window shifts
-  indices). A handle is replaced only when its body text changes, so a
-  background refetch does not drop a selection.
+- Pages keep handles in `PageBodies`, which also holds the parsed
+  bodies (docs/0017 D6), keyed by the comment's **node id**, not its list
+  index (the newest-100 window shifts indices). A handle is replaced only
+  when its body text changes, so a background refetch does not drop a
+  selection. A body drawn before the page resyncs is parsed on the spot
+  and is not selectable for that frame.
 - Bodies are given no `document_order`. Only the body a selection started
   in reports text (D4), so the order in which bodies would join never
   matters.

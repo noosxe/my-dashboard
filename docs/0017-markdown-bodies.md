@@ -178,6 +178,13 @@ element state (`with_element_state` keyed by the card id): store
 `(body_hash: u64, Vec<Block>)`, re-parse only when the hash differs.
 *Amended by 0086: gpui-fast re-renders only notified views, so the
 frame-rate premise is weaker; the memoization is still right.*
+
+**Rule: a body never draws as raw markdown.** Fresh or stale, cached or
+just landed, every body on every surface draws as parsed blocks. A stale
+cached document draws its bodies parsed straight away and swaps in the
+refreshed ones when its read lands (docs/0072 D3); a loader never stands
+in for them. There is no raw-text fallback: a body the page has not
+parsed yet is parsed on the spot for that frame, which is cheap.
 Refetch naturally invalidates (new body → new hash). Service stays pure —
 no state plumbing through `GithubState`.
 
@@ -234,11 +241,23 @@ no schema/service work):
 **Shipped (2026-09-04, issue #104).** Deviations from the sketch above,
 all recorded here so the doc stays the source of truth:
 
-- **D6 mechanism:** the memo is a page-level `BTreeMap<card-id,
-  Arc<[Block]>>` rebuilt in `build_md_cache` every time a detail payload
-  lands — not gpui element state (that API is paint-phase-only, unusable
-  from `render`). The invariant holds: bodies parse once per detail
-  payload, never per frame; the service stays pure.
+- **D6 mechanism:** the memo is the page's `PageBodies` (also the
+  docs/0087 selection store), keyed by the comment's node id and holding
+  the text it parsed — not gpui element state (that API is
+  paint-phase-only, unusable from `render`). The page resyncs it when it
+  opens, when it lands a read and whenever the data store notifies, so a
+  document changed by another page, the notification loop or an
+  optimistic write is covered too; only a body whose text changed is
+  parsed again. Drawing asks for a body by node id *and* text: a store
+  that does not hold that text yet parses it on the spot, so a body can
+  never draw raw or stale. That parse is a one-frame fallback, not a
+  cache: every change to what a page draws reaches the resync before the
+  next render, and a fallback parse logs a debug line naming the body, so
+  a path that forgot shows up in the logs. The invariant holds: bodies parse once per
+  text, never per frame; the service stays pure. The PR page's bodies are
+  the description, comments, reviews, review thread comments and the
+  queued review drafts (docs/0030 D4); the issue page's the description
+  and comments; the new-PR and new-issue pages' the preview.
 - **D2:** the table alignment vector is not carried (cells render
   left-aligned v1) and the code-fence info string is not captured (no
   highlighting to feed it to).

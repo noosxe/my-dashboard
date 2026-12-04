@@ -80,8 +80,8 @@ creation gate reads them.
 - **D4 — the form.** Title input (required) and body textarea (the
   comment-box `TextareaState` pattern, 0020 D6 chrome). A **Preview**
   toggle swaps the textarea for 0017-parsed blocks of the current body
-  (parse on toggle, like the existing `md` caches — no live reparse per
-  keystroke). Create is disabled until the title is non-empty — that is
+  (parse on toggle into the page's bodies, docs/0017 D6 — no live reparse
+  per keystroke). Create is disabled until the title is non-empty — that is
   input validity, not a permission gate, so disabled-with-reason is
   correct here. Failure renders a scoped danger error on the form
   (0018 failure-copy pattern); the draft is untouched.
