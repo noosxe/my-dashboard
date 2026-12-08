@@ -153,7 +153,11 @@ links — plain `StyledText` (cheaper, no state).
   scroll is polish, revisit if real bodies demand it).
 - Blockquote: left border (theme border) + muted foreground, nested blocks.
 - Lists: per-item flex row — marker column (`•`/`1.`/task `☑`/`☐` glyphs in
-  theme foreground) + nested blocks; task markers read-only.
+  theme foreground) + nested blocks; task markers read-only. A marker never
+  wraps, and each list's marker column is as wide as its widest marker, so
+  the items' text shares one left edge. In a list that reaches two digits
+  the markers are right-aligned (periods line up) and ask for tabular
+  figures.
 - Tables: header row semibold on muted surface, body rows beneath, single
   `border` color between rows; wide tables wrap cells (no horizontal scroll
   v1 — CI tables are usually 3–5 columns).

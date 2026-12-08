@@ -78,6 +78,35 @@ let manifest = parse_manifest(input)?;
 See the [grammar notes](https://example.com/grammar) for the full list.
 """
 
+# Ordered lists past nine items (docs/0017 D4): one from 1 with a nested list
+# inside, one starting later that reaches three digits, then the short kinds.
+LONG_LIST_BODY = """## Corpus cases
+
+1. an empty manifest
+2. one entry
+3. one entry with a trailing comma
+4. two entries
+5. a nested list
+6. a comment line
+7. a quoted name
+8. an escaped quote
+9. a very large size
+10. a negative size, which the loader rejects:
+    - the error names the line
+    - the error names the column
+11. a repeated name
+12. a missing field
+
+The rejected inputs continue the numbering:
+
+98. a stray bracket
+99. a byte-order mark
+100. a tab inside a name
+
+- unordered item
+- [x] checked task
+"""
+
 PARSER_PATCH = """@@ -10,5 +10,6 @@ pub fn parse_manifest(input: &str) -> Result<Manifest> {
      let tokens = lex(input)?;
 -    let entries = strict(tokens)?;
@@ -651,6 +680,7 @@ class Timeline:
                 "pr": self.pull_request(
                     106,
                     "Tests: widen the manifest round-trip corpus",
+                    body=LONG_LIST_BODY,
                     statusCheckRollup=rollup(
                         "SUCCESS", [self.check_run("build", "COMPLETED", "SUCCESS", 1)]
                     ),

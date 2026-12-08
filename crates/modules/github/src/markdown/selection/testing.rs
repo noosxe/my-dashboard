@@ -111,3 +111,16 @@ pub(crate) fn selected(cx: &mut VisualTestContext) -> String {
 pub(crate) fn clipboard(cx: &mut VisualTestContext) -> Option<String> {
     cx.read_from_clipboard().and_then(|item| item.text())
 }
+
+impl super::state::BodySelection {
+    /// The left edge of each text the body laid out, in reading order.
+    pub(crate) fn text_lefts(&self) -> Vec<Pixels> {
+        self.state
+            .borrow()
+            .layouts
+            .iter()
+            .flatten()
+            .map(|layout| layout.bounds().left())
+            .collect()
+    }
+}

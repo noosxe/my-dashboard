@@ -20,7 +20,7 @@
     },
     "autoMergeRequest": null,
     "baseRefName": "main",
-    "body": "## Summary\n\nAccept trailing commas in the manifest parser, so hand-edited files stop\nfailing the load with an opaque error.\n\n- `parse_manifest` tolerates one trailing comma per list\n- the error now names the offending line\n\n```rust\nlet manifest = parse_manifest(input)?;\n```\n\nSee the [grammar notes](https://example.com/grammar) for the full list.\n",
+    "body": "## Corpus cases\n\n1. an empty manifest\n2. one entry\n3. one entry with a trailing comma\n4. two entries\n5. a nested list\n6. a comment line\n7. a quoted name\n8. an escaped quote\n9. a very large size\n10. a negative size, which the loader rejects:\n    - the error names the line\n    - the error names the column\n11. a repeated name\n12. a missing field\n\nThe rejected inputs continue the numbering:\n\n98. a stray bracket\n99. a byte-order mark\n100. a tab inside a name\n\n- unordered item\n- [x] checked task\n",
     "changedFiles": 3,
     "closedAt": null,
     "comments": {
