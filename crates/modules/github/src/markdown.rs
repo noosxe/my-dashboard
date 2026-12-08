@@ -3,6 +3,7 @@
 //! builds `StyledText` runs (highlights refine the ambient text style, so
 //! containers set size/weight) and `InteractiveText` for link ranges.
 
+mod list;
 mod selection;
 #[cfg(test)]
 pub(crate) use selection::testing as selection_testing;
@@ -739,34 +740,7 @@ pub(crate) fn render_block(block: &Block, leaves: &mut LeafBuilder, cx: &App) ->
             ordered,
             start,
             items,
-        } => v_flex()
-            .gap_1()
-            .children(items.iter().enumerate().map(|(ix, item)| {
-                let marker = match (ordered, item.task) {
-                    (_, Some(true)) => "✓".to_string(),
-                    (_, Some(false)) => " ".to_string(),
-                    (true, None) => format!("{}.", start + ix as u64),
-                    (false, None) => "•".to_string(),
-                };
-                let marker_div = div()
-                    .flex_none()
-                    .w_4()
-                    .text_color(cx.theme().muted_foreground)
-                    .child(marker);
-                h_flex()
-                    .items_start()
-                    .gap_2()
-                    .child(marker_div)
-                    .child(
-                        v_flex()
-                            .flex_1()
-                            .min_w_0()
-                            .gap_2()
-                            .children(item.blocks.iter().map(|b| render_block(b, leaves, cx))),
-                    )
-                    .into_any_element()
-            }))
-            .into_any_element(),
+        } => list::render_list(*ordered, *start, items, leaves, cx),
         Block::Table { head, rows } => {
             let header = leaves
                 .table_row(h_flex(), head.len())
