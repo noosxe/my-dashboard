@@ -872,7 +872,7 @@ adds a debug-build-only fixture mode:
   | 103 | Draft with nothing filled in |
   | 104 | Merged, squash only |
   | 105 | Closed with conflicts, read-only viewer |
-  | 106 | Open and clean, read-only viewer |
+  | 106 | Open and clean, read-only viewer; a description with ordered lists past nine items (docs/0017 D4) |
   | 107 | Edge cases: viewer's pending review, ghost author, duplicate check names |
   | 108 | Detail load error (200 with `errors` and a null PR) |
   | 109 | Open with no rollup and two fork-gated runs: the only CI is waiting for approval (#783) |
