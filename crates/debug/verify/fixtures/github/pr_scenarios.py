@@ -78,9 +78,10 @@ let manifest = parse_manifest(input)?;
 See the [grammar notes](https://example.com/grammar) for the full list.
 """
 
-# Ordered lists past nine items (docs/0017 D4): one from 1 with a nested list
+# The default body, then ordered lists past nine items (docs/0017 D4): one from 1 with a nested list
 # inside, one starting later that reaches three digits, then the short kinds.
-LONG_LIST_BODY = """## Corpus cases
+LONG_LIST_BODY = BODY + """
+## Corpus cases
 
 1. an empty manifest
 2. one entry

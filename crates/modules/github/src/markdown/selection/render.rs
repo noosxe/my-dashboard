@@ -23,6 +23,7 @@ pub(crate) struct LeafBuilder {
     id_prefix: SharedString,
     leaves: Rc<[Leaf]>,
     next: usize,
+    lists: usize,
     state: Option<Rc<RefCell<BodyState>>>,
 }
 
@@ -44,6 +45,14 @@ impl LeafBuilder {
     pub(crate) fn code_leaf(&mut self) -> LeafElement {
         let (id, index, text) = self.take();
         LeafElement::by_line(id, index, text, self.state.clone())
+    }
+
+    /// The body's id prefix and the number of the next list in it, which
+    /// together name that list.
+    pub(crate) fn next_list(&mut self) -> (SharedString, usize) {
+        let list = self.lists;
+        self.lists += 1;
+        (self.id_prefix.clone(), list)
     }
 
     /// The node id, number and text of the next leaf of the plan.
@@ -134,6 +143,7 @@ fn render_leaves(
         id_prefix: id_prefix.to_string().into(),
         leaves,
         next: 0,
+        lists: 0,
         state: selected.map(|selection| selection.state.clone()),
     };
     let child = build(&mut builder);
