@@ -9,6 +9,9 @@
 # is empty), the pinned clock, and a session named `repocrumb` at 1280x800:
 #   crates/debug/verify/repo-crumb-fixtures.sh /tmp/fixtures-crumb
 #   export DASHBOARD_GITHUB_FIXTURE=/tmp/fixtures-crumb
+# Both lines run inside the container: /tmp there is the container's own,
+# like /tmp/target, and the overlay is rebuilt on every run. Never build it
+# on the host.
 #   export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
 #   dashboard-debug session start --name repocrumb --size 1280x800 \
 #     --binary /tmp/target/debug/my-dashboard

@@ -377,7 +377,9 @@ view, Back returns to the PR with its crumb, and Back again is the home
 view. The committed fixtures' home search is empty (a row there would move
 the goldens that show the home view), so it runs over an overlay:
 `repo-crumb-fixtures.sh <dir>` copies the tree and makes the search return
-PR 101.
+PR 101. Like the notification overlay, it is built inside the container
+(`/tmp/fixtures-crumb` is a container path, rebuilt per run), never on the
+host.
 
 `issue-paused.txt` (session `issuepaused`, the committed fixtures, pinned clock) opens
 beacon's issue 201 under a GraphQL pause: the detail read is held (no
