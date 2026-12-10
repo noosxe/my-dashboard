@@ -180,6 +180,12 @@ mod xref;
 impl EventEmitter<IssuePageEvent> for IssueDetailPage {}
 
 impl IssueDetailPage {
+    /// `owner/repo` of the issue's repository: the shell's repo crumb
+    /// derives from it (docs/0020 D1).
+    pub(crate) fn repo(&self) -> &str {
+        &self.repo
+    }
+
     pub(crate) fn new(
         state: Entity<GithubState>,
         repo: String,

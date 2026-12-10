@@ -848,6 +848,12 @@ pub(crate) enum CommentAnchor {
 impl EventEmitter<PrPageEvent> for PrDetailPage {}
 
 impl PrDetailPage {
+    /// `owner/repo` of the PR's repository: the shell's repo crumb
+    /// derives from it (docs/0016 D1).
+    pub(crate) fn repo(&self) -> &str {
+        &self.repo
+    }
+
     pub(crate) fn new(
         state: Entity<GithubState>,
         repo: String,

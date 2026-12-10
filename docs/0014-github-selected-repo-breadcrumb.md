@@ -204,6 +204,9 @@ fn repo_crumb_label(
 Narrow slice parameters (not `&GithubState`) so tests need no client/store/cache
 fixtures.
 
+With a sub-page open, the crumb no longer comes from `selected`: D8 below
+replaces this derivation with one that resolves the open page's own repo.
+
 ### D3 — Prefix reconciliation (subpage-proof)
 
 The module owns a **prefix** of the crumb chain; future subpages own the suffix.
@@ -320,6 +323,38 @@ The shell stays dumb; the signal is core-owned and module-answered:
 - Re-entry with nothing open is a no-op; other modules are unaffected (no
   subscriber, no behavior change); `go(Home)`/`go(Settings)` on their own
   page emit to nobody.
+
+### D8 — The repo crumb names the open page's repo (amended 2026-12-11)
+
+A PR or issue page opened from the home view, or a cross-reference row that
+opens a PR of another repo, left `selected` empty or pointing at a different
+repo, so the chain read `GitHub > #n` or named the wrong repo. The repo crumb
+now names the repo of whatever the module shows:
+
+- **Which repo.** With a sub-page open (PR, issue, notification, issue or PR
+  creator), the sub-page's own repo. Otherwise the selected repo, as in D2.
+  Opening a sub-page never changes `selected`.
+- **Label.** A repo in the account's repo list shows its short `name` (Q1).
+  A sub-page's repo outside the list (a cross-reference into another
+  account) shows the full `owner/name`: its short name could collide with a
+  listed repo, and it is not a repo the list can show. On the repo view, a
+  selected repo outside the list is still no crumb (D2).
+- **Click.** The repo crumb is clickable while a sub-page is open and its
+  repo is in the list. The click closes the sub-page and opens that repo's
+  view as a normal forward visit (docs/0048 D4): the repo is selected first
+  if it isn't already (landing on Open PRs, docs/0077 D1); the same repo
+  keeps its active tab. Nothing is inserted behind the sub-page, so Back
+  from the repo view returns to the sub-page, and Back from the sub-page
+  returns to wherever it was opened from (the home view, for a PR opened
+  there). A repo outside the list has no repo view to open, so its crumb is
+  a plain label.
+- **Never from history.** The chain is derived from the open page and
+  state only; the history trail plays no part (docs/0048).
+
+The derivation is `repo_crumb(repo, repos, connected, sub_page)` in
+`page/crumbs.rs`, which returns the listed short name, the unlisted
+`owner/name`, or no crumb. The reconcile (D3) compares labels; because the two
+label forms differ, clickability never changes under an unchanged label.
 
 ## 6. Implementation plan
 
