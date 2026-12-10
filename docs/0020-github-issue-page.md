@@ -58,7 +58,10 @@ In:
 - **Data:** one GraphQL detail query on open + refetch after every mutation
   and on manual refresh; no cache; tracked fetches (0013). New mutations:
   `closeIssue { issueId stateReason }`, `reopenIssue { issueId }`.
-- Crumbs `Home > GitHub > <repo> > #<number>`; the repo crumb goes back;
+- Crumbs `Home > GitHub > <repo> > #<number>`, `<repo>` being the issue's
+  own repo wherever the page was opened from (0014 D8); the repo crumb
+  opens that repo's view as a new visit (a repo outside the account's repo
+  list is a plain `owner/name` label);
   module-crumb re-entry closes the issue page too (#100 pattern). Escape
   never closes the page (0022 §11).
 - Doc + README index row (this PR); implementation lands as one PR (§6).
@@ -175,12 +178,14 @@ pub struct GithubPage {
   whichever is `Some` replaces the module content (same unmount/remount
   semantics as 0016 D1; repo selection survives, per #100).
 - Close paths mirror 0016: the repo crumb `on_click`
-  (back to repo root, selection survives) calls both closers;
+  (opens the issue's repo view as a new visit, 0014 D8; from an issue
+  opened on that repo's view the selection survives) calls both closers;
   `return_to_root` (module crumb) also closes the issue page; sign-out
   auto-closes (the connect panel owns the module).
 - Crumbs: `sync_repo_crumb` extends its derivation to
   `pr_number.or(issue_number)` — entering appends `#<number>` (Q5), leaving
-  clears it. 0014 D3's prefix rule keeps this stable under background ticks.
+  clears it. The repo label is the issue's own repo, not the selection
+  (0014 D8). 0014 D3's prefix rule keeps this stable under background ticks.
 
 ### D2 — Data: one detail query, shared wire structs, no cache
 

@@ -80,8 +80,10 @@ In:
   that names the PR; the write-to-lane map is `pr_page/freshness/write_lanes.rs`); one lazy REST fetch for file patches. Mutations:
   `addComment`, `addPullRequestReview`, `updateIssue` (body), `mergePullRequest`,
   `closePullRequest`.
-- Crumbs `Home > GitHub > <repo> > #<number>`; repo crumb becomes clickable
-  (back to repo root). Escape never closes the page (0043 D7).
+- Crumbs `Home > GitHub > <repo> > #<number>`, where `<repo>` is the PR's
+  own repo wherever the page was opened from (home view, repo view,
+  notification, cross-reference, history restore; 0014 D8). The repo crumb
+  becomes clickable and opens that repo's view as a new visit. Escape never closes the page (0043 D7).
 - Doc + README index row (this PR); implementation lands as staged PRs (§6).
 
 Out (non-goals):
@@ -250,10 +252,19 @@ pub struct GithubPage {
   unsent review drafts would be lost; an auth loss drops them with a
   toast (0043 D7, #744, #841).
 - Crumbs: entering appends the `#<number>` suffix via the existing
-  `sync_repo_crumb` path — `Home > GitHub > <repo> > #482`. The repo crumb
-  gets `on_click` = back-to-repo-root; the `#n` crumb is current-location
-  (non-clickable, breadcrumb convention). 0014 D3's prefix rule keeps this
-  stable under background ticks; leaving clears the suffix.
+  `sync_repo_crumb` path — `Home > GitHub > <repo> > #482`. `<repo>` is the
+  PR's own repo, never the selection or the history trail (0014 D8): a PR
+  opened from the home view reads the same as one opened from its repo
+  view. The repo crumb gets `on_click` = open that repo's view, as a normal
+  forward visit (docs/0048 D4): from a PR opened on its repo view this is
+  the old back-to-repo-root; from a PR opened on the home view it selects
+  the repo and lands on its view, and Back returns to the PR. Nothing is
+  inserted behind the PR, so Back from the PR still returns home. A PR
+  whose repo is not in the account's repo list shows `owner/name` as a
+  plain, non-clickable crumb: the module has no repo view for it. The `#n`
+  crumb is current-location (non-clickable, breadcrumb convention). 0014
+  D3's reconcile keeps this stable under background ticks; leaving clears
+  the suffix.
 
 ### D2 — Data: one detail query, one lazy patch fetch, no cache
 
@@ -840,6 +851,10 @@ With the app running, a repo selected, an open PR present:
       expand a file card, switch tabs away and back (scroll kept).
 - [ ] The repo crumb returns to the repo view with selection intact;
       Escape leaves the page open.
+- [ ] A PR opened from the module home view reads
+      `Home > GitHub > <repo> > #<number>`; its repo crumb opens that
+      repo's view, Back returns to the PR, and Back again returns home
+      (0014 D8).
 
 ## 11. Follow-ups (GitHub issues, not this PR)
 

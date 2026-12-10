@@ -107,7 +107,10 @@ splits naturally:
   evaporates by construction.
 
 No tree data structure is maintained; breadcrumbs stay module-reported
-exactly as today (`sync_repo_crumb` is untouched).
+exactly as today (`sync_repo_crumb` is untouched). Crumbs never come from
+the history trail: a module derives them from what it shows (docs/0014
+D8), and a crumb click is a normal visit (D4) that pushes onto the trail
+like any other place change, never a Back.
 
 ### D3 — Module contract: `ModuleNav`
 

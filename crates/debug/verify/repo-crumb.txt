@@ -1,0 +1,49 @@
+# repo-crumb.txt — a PR opened from the module's home view names its own
+# repo in the breadcrumb (docs/0014 D8): `GitHub > beacon > #101`, the
+# same chain as from beacon's repo view. The repo crumb opens beacon's
+# view as a new visit; Back returns to the PR (restored with its crumb),
+# and Back again returns home: nothing was inserted behind the PR.
+#
+# Prerequisites: the containerized env (docs/0071), the fixture overlay
+# that puts PR 101 on the home view (the committed fixtures' home search
+# is empty), the pinned clock, and a session named `repocrumb` at 1280x800:
+#   crates/debug/verify/repo-crumb-fixtures.sh /tmp/fixtures-crumb
+#   export DASHBOARD_GITHUB_FIXTURE=/tmp/fixtures-crumb
+#   export DASHBOARD_FIXED_NOW=2026-10-23T12:00:00Z
+#   dashboard-debug session start --name repocrumb --size 1280x800 \
+#     --binary /tmp/target/debug/my-dashboard
+# Run (in-container): dashboard-debug run crates/debug/verify/repo-crumb.txt
+
+--session repocrumb
+
+# Home → GitHub: the module's home view lists PR 101 across the account.
+assert-label "Open GitHub module"
+click 11447690740305500471 --wait-frame
+wait-label "PR #101: Parser: accept trailing commas in manifest lists"
+
+# Open it from home: the crumb names beacon and is a link.
+click-label "PR #101: Parser: accept trailing commas in manifest lists" --role ListItem
+wait-label "Conversation"
+wait-label "beacon"
+snapshot repo-crumb-home-pr
+audit
+tab-stops
+critique repo-crumb-home-pr
+
+# The repo crumb opens beacon's repo view (its tabs exist only there).
+click-label "beacon" --exact --role Link
+wait-label "Open issues"
+assert-no-label "Conversation"
+snapshot repo-crumb-repo-view
+
+# Back returns to the PR, which restores with its repo crumb.
+click-label "Back" --exact --role Button
+wait-label "Conversation"
+wait-label "beacon"
+snapshot repo-crumb-restored-pr
+
+# Back again is the home view, not beacon's: nothing behind the PR.
+click-label "Back" --exact --role Button
+wait-label "PR #101: Parser: accept trailing commas in manifest lists"
+assert-no-label "Open issues"
+assert-no-label "Conversation"

@@ -370,6 +370,15 @@ copy. `pr-paused-note.txt` (session `prpaused`, the committed fixtures with
 GraphQL pause: the detail read is held and the page names the pause beside
 Refresh (#721, #751), with `audit` and `tab-stops`.
 
+`repo-crumb.txt` (session `repocrumb`, 1280x800, same clock) opens
+beacon's PR 101 from the module home view and checks the breadcrumb
+names beacon (docs/0014 D8): the repo crumb is a link to beacon's repo
+view, Back returns to the PR with its crumb, and Back again is the home
+view. The committed fixtures' home search is empty (a row there would move
+the goldens that show the home view), so it runs over an overlay:
+`repo-crumb-fixtures.sh <dir>` copies the tree and makes the search return
+PR 101.
+
 `issue-paused.txt` (session `issuepaused`, the committed fixtures, pinned clock) opens
 beacon's issue 201 under a GraphQL pause: the detail read is held (no
 `IssueDetail` request in `requests`) and the page says so instead of a

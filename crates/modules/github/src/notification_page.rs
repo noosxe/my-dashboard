@@ -125,6 +125,12 @@ impl Focusable for NotificationDetailPage {
 impl EventEmitter<NotificationPageEvent> for NotificationDetailPage {}
 
 impl NotificationDetailPage {
+    /// `owner/repo` of the thread's repository: the shell's repo crumb
+    /// derives from it (docs/0026 D1).
+    pub(crate) fn repo(&self) -> &str {
+        &self.seed.repository.full_name
+    }
+
     pub(crate) fn new(
         state: Entity<GithubState>,
         seed: api::Notification,

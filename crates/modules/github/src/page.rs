@@ -98,7 +98,7 @@ impl RepoTab {
     }
 }
 use dashboard_core::module::{LeaveResume, ModuleNav};
-use dashboard_core::nav::{Crumb, NavEvent, Navigator, Page, Route};
+use dashboard_core::nav::{NavEvent, Navigator, Page, Route};
 
 use crate::api;
 use crate::card::{REPO_LOCK, github_mark};
@@ -1004,98 +1004,6 @@ impl GithubPage {
         .detach();
     }
 
-    /// Derive the module's full crumb chain from state + the open PR
-    /// sub-page, and reconcile it against the navigator (docs/0014 D1,
-    /// amended by 0016 D1: the derivation now owns the sub-page suffix
-    /// too, so the chain is `[repo]` or `[repo, #number]`). Called on
-    /// data changes (end of `sync_from_state_in`), on page
-    /// (re)activation (the nav observer), and on PR open/close;
-    /// compare-first, so idle ticks write nothing.
-    fn sync_repo_crumb(&mut self, cx: &mut Context<Self>) {
-        // Gate: never touch crumbs while another page owns the chrome
-        // ("github" literal — card.rs:36 precedent).
-        let active = matches!(
-            self.nav.read(cx).page,
-            Page::Module(ref id) if id.as_ref() == "github"
-        );
-        if !active {
-            return;
-        }
-        let repo_label = {
-            let s = self.state.read(cx);
-            repo_crumb_label(s.selected.as_deref(), &s.repos, s.auth.connected())
-        };
-        // Only one sub-page is ever open (docs/0020 D1) — either way the
-        // crumb gains the same `#number` suffix.
-        let pr_number = self
-            .pr
-            .as_ref()
-            .map(|p| p.read(cx).number)
-            .or(self.issue.as_ref().map(|p| p.read(cx).number));
-        let mut derived: Vec<SharedString> = Vec::new();
-        if let Some(label) = repo_label {
-            derived.push(label);
-        }
-        if self.notification.is_some() {
-            // docs/0026 D1: no number — thread ids are huge REST ids,
-            // not human labels.
-            derived.push("· notification".into());
-        } else if let Some(number) = pr_number {
-            derived.push(format!("#{number}").into());
-        } else if self.creator_open && self.creator.is_some() {
-            // The creator's suffix (docs/0024 D3) — no number yet.
-            derived.push("#new".into());
-        } else if self.creator_pr_open && self.creator_pr.is_some() {
-            // The PR creator's suffix (docs/0044 D3) — no number yet.
-            derived.push("#new-pr".into());
-        }
-        let current: Vec<SharedString> = self
-            .nav
-            .read(cx)
-            .crumbs()
-            .iter()
-            .map(|c| c.label.clone())
-            .collect();
-        if let Some(labels) = reconcile_repo_crumb(&derived, &current) {
-            log::debug!("repo crumb synced: {current:?} -> {labels:?}");
-            // With a sub-page open (PR/issue/creator/notification), the repo
-            // crumb becomes the back-nav anchor: whichever page is open
-            // yields to the repo view on click. The `#number` /
-            // `· notification` crumb is current-location, non-clickable
-            // (docs/0014 deferred the `on_click` to the sub-pages docs).
-            let sub_page_open = pr_number.is_some()
-                || self.creator_open
-                || self.creator_pr_open
-                || self.notification.is_some();
-            let page = cx.entity();
-            let crumbs: Vec<Crumb> = labels
-                .into_iter()
-                .enumerate()
-                .map(|(ix, label)| {
-                    if ix == 0 && sub_page_open {
-                        let page = page.clone();
-                        Crumb::action(
-                            label,
-                            Arc::new(move |window, cx| {
-                                page.update(cx, |this, cx| {
-                                    // #744: unsent review drafts ask first.
-                                    if this.pr_may_leave(LeaveIntent::RepoCrumb, window, cx) {
-                                        this.show_repo_view(cx);
-                                    }
-                                });
-                            }),
-                        )
-                    } else {
-                        Crumb::label(label)
-                    }
-                })
-                .collect();
-            self.nav.update(cx, |nav, cx| {
-                nav.set_crumbs(crumbs, cx);
-            });
-        }
-    }
-
     /// Compare-first sync of the Select/List entities from the state
     /// (0009 D6). The `synced_*` guards are committed only AFTER the
     /// entity updates ran — a sync that never reached a window is not
@@ -1587,22 +1495,6 @@ impl GithubPage {
         match self.pr.clone() {
             Some(page) => page.update(cx, |p, cx| p.guard_leave(intent, window, cx)),
             None => true,
-        }
-    }
-
-    /// The repo crumb's body: whichever sub-page is open yields to the
-    /// repo view (close_* no-op when absent).
-    fn show_repo_view(&mut self, cx: &mut Context<Self>) {
-        self.close_pr(cx);
-        self.close_issue(cx);
-        self.close_notification(cx);
-        self.close_creator(cx);
-        self.close_creator_pr(cx);
-        // A user place-change (docs/0048 D4): the crumb click is "show
-        // the repo view", so the trail records it — at the active tab
-        // (docs/0077 D1 amended).
-        if let Some(name) = self.state.read(cx).selected.clone() {
-            self.record_place(GithubPlace::Repo(name.to_string(), self.tab), cx);
         }
     }
 
@@ -2593,25 +2485,6 @@ pub(crate) fn create_allowed(repo: &gql::Repo, connected: bool) -> bool {
 /// or an empty head select, never a silent post. Pure — table-tested.
 pub(crate) fn create_pr_allowed(repo: &gql::Repo, connected: bool) -> bool {
     connected && repo.node_id.is_some() && !repo.is_archived
-}
-
-/// The module-level crumb label: the short `name` of the selected repo
-/// (docs/0014 Q1/D2), resolved with the same lookup the right column
-/// uses — a selected repo that no longer exists in the snapshot is *not*
-/// a crumb (the pane beside it shows "Select a repository"; the chrome
-/// agrees). Disconnected states never carry a repo crumb. Pure —
-/// table-tested.
-fn repo_crumb_label(
-    selected: Option<&str>,
-    repos: &[gql::Repo],
-    connected: bool,
-) -> Option<SharedString> {
-    if !connected {
-        return None;
-    }
-    selected
-        .and_then(|f| repos.iter().find(|r| r.full_name == f))
-        .map(|r| r.name.clone().into())
 }
 
 /// Decide whether the navigator's crumbs must be rewritten (docs/0014 D3,
@@ -4674,6 +4547,9 @@ pub(crate) fn stale_chip_label(
 }
 
 #[cfg(test)]
+mod crumb_tests;
+mod crumbs;
+#[cfg(test)]
 mod escape_tests;
 mod filter_menu;
 mod shell_leave;
@@ -4693,7 +4569,6 @@ mod tests {
     use super::{
         GithubPage, IndexPath, RepoListDelegate, RepoTab, create_allowed, create_pr_allowed,
         home_prs_hint, more_hint_count, next_org_selection, notification_url, reconcile_repo_crumb,
-        repo_crumb_label,
     };
     use crate::api;
     use crate::gql;
@@ -6947,21 +6822,6 @@ mod tests {
     // --- Breadcrumb sync (docs/0014) — pure fns, table-tested ---------
 
     #[test]
-    fn repo_crumb_label_resolves_selected_repo_short_name() {
-        let repos = vec![repo("acme/widget", None), repo("acme/gadget", None)];
-        assert_eq!(
-            repo_crumb_label(Some("acme/widget"), &repos, true),
-            Some(SharedString::from("widget"))
-        );
-    }
-
-    #[test]
-    fn repo_crumb_label_none_without_selection() {
-        let repos = vec![repo("acme/widget", None)];
-        assert_eq!(repo_crumb_label(None, &repos, true), None);
-    }
-
-    #[test]
     fn create_gate_hides_until_every_condition_holds() {
         // docs/0024 D2: connected ∧ issues-enabled ∧ node id known —
         // any miss hides the button (hidden-not-disabled). No
@@ -7025,21 +6885,6 @@ mod tests {
         assert_eq!(more_hint_count(100, 100), None);
         assert_eq!(more_hint_count(5, 100), None);
         assert_eq!(more_hint_count(0, 0), None);
-    }
-
-    #[test]
-    fn repo_crumb_label_none_when_repo_missing_from_snapshot() {
-        // Same lookup predicate as the right column (docs/0014 D2): a
-        // dropped repo is "Select a repository" in the pane and no crumb
-        // in the chrome.
-        let repos = vec![repo("acme/widget", None)];
-        assert_eq!(repo_crumb_label(Some("acme/ghost"), &repos, true), None);
-    }
-
-    #[test]
-    fn repo_crumb_label_none_when_disconnected() {
-        let repos = vec![repo("acme/widget", None)];
-        assert_eq!(repo_crumb_label(Some("acme/widget"), &repos, false), None);
     }
 
     #[test]

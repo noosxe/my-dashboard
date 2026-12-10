@@ -74,7 +74,8 @@ n, window, cx)`, subscribes for its events, enforces
 the single-sub-page rule (docs/0020 D1) across the now-quad family
 {pr, issue, notification} + creator hidden, moves focus, `cx.notify()`.
 The repo crumb gains the suffix `· notification` (0014 chain; no number —
-thread ids are huge REST ids, not human labels).
+thread ids are huge REST ids, not human labels). The repo crumb names the
+thread's own repo (0014 D8).
 
 The row click handler (`render_notification_row`) swaps `cx.open_url` for
 `self.open_notification(n.clone())`. Nothing else about the row changes
