@@ -180,6 +180,10 @@ Properties:
 
 ### D2 — Derivation (pure, testable)
 
+*Superseded by D8:* `repo_crumb_label` below is the original derivation and
+no longer exists; D8's `repo_crumb` replaces it. The selected-repo lookup it
+describes still holds on the repo view.
+
 ```rust
 /// The module-level crumb label: the short `name` of the selected repo
 /// (Q1), resolved with the same lookup the right column uses — a
@@ -203,9 +207,6 @@ fn repo_crumb_label(
 
 Narrow slice parameters (not `&GithubState`) so tests need no client/store/cache
 fixtures.
-
-With a sub-page open, the crumb no longer comes from `selected`: D8 below
-replaces this derivation with one that resolves the open page's own repo.
 
 ### D3 — Prefix reconciliation (subpage-proof)
 
@@ -333,7 +334,10 @@ now names the repo of whatever the module shows:
 
 - **Which repo.** With a sub-page open (PR, issue, notification, issue or PR
   creator), the sub-page's own repo. Otherwise the selected repo, as in D2.
-  Opening a sub-page never changes `selected`.
+  Opening a sub-page live (a row, a notification hand-off, a
+  cross-reference) never changes `selected`. A history restore does: it
+  re-selects the place's repo before reopening the sub-page (docs/0048 D5),
+  even a repo no longer in the list; the crumb is the same either way.
 - **Label.** A repo in the account's repo list shows its short `name` (Q1).
   A sub-page's repo outside the list (a cross-reference into another
   account) shows the full `owner/name`: its short name could collide with a

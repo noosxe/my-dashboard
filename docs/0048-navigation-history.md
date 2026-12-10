@@ -106,8 +106,8 @@ splits naturally:
   the "pop to common ancestor" costs nothing; the abandoned deep state
   evaporates by construction.
 
-No tree data structure is maintained; breadcrumbs stay module-reported
-exactly as today (`sync_repo_crumb` is untouched). Crumbs never come from
+No tree data structure is maintained; breadcrumbs stay module-reported,
+and this design adds nothing to how a module derives them. Crumbs never come from
 the history trail: a module derives them from what it shows (docs/0014
 D8), and a crumb click is a normal visit (D4) that pushes onto the trail
 like any other place change, never a Back.

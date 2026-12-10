@@ -6,6 +6,8 @@
 # view. This copies the tree to $1 and makes the search return beacon's
 # PR 101 (the node the Open PRs lane lists, plus its repository).
 #
+# In the container (docs/0071), where /tmp is the container's own and the
+# overlay is rebuilt per run; never on the host:
 #   crates/debug/verify/repo-crumb-fixtures.sh /tmp/fixtures-crumb
 #   export DASHBOARD_GITHUB_FIXTURE=/tmp/fixtures-crumb
 set -eu
