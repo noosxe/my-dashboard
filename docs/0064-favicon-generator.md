@@ -65,8 +65,9 @@ and home-grid order follow registration order (registry.rs).
 
 `DesignSpec` (D3) is the model; `render.rs` emits the canonical SVG
 string from it, and **every raster frame is resvg's rendering of that
-exact emitted SVG** (`resvg::Tree::from_str` → `render` → pixmap →
-`image` PNG encode). The on-screen preview shows the raster frames, not
+exact emitted SVG** (the shared `parse_tree` helper, which parses with a
+`usvg::FontdbResolver` over the shared font database → `resvg::render` →
+pixmap → `image` PNG encode). The on-screen preview shows the raster frames, not
 a parallel gpui draw path — preview and export can never drift. Raster
 work runs off the UI thread (background executor), debounced ~150 ms on
 spec edits; a 512 px raster of this scene is sub-10 ms.
