@@ -205,6 +205,23 @@ impl std::fmt::Display for RenderError {
     }
 }
 
+/// Parse `markup` with the shared font database: usvg no longer holds
+/// the database in `Options`, text fonts come from a `FontResolver`
+/// passed at parse time.
+fn parse_tree(
+    markup: &str,
+    db: &Arc<resvg::usvg::fontdb::Database>,
+) -> Result<resvg::usvg::Tree, RenderError> {
+    let db = db.clone();
+    let font = resvg::usvg::FontdbResolver::new(move || db);
+    let resolvers = resvg::usvg::Resolvers {
+        font: &font,
+        ..Default::default()
+    };
+    resvg::usvg::Tree::from_str(markup, &resvg::usvg::Options::default(), &resolvers)
+        .map_err(|e| RenderError::Parse(e.to_string()))
+}
+
 /// Rasterize the **emitted** SVG at `size`×`size` (D2). The scale is a
 /// plain multiple of the 512 viewBox — no re-emission, no second
 /// layout.
@@ -213,12 +230,7 @@ pub fn rasterize(
     size: u32,
     db: &Arc<resvg::usvg::fontdb::Database>,
 ) -> Result<resvg::tiny_skia::Pixmap, RenderError> {
-    let options = resvg::usvg::Options {
-        fontdb: db.clone(),
-        ..Default::default()
-    };
-    let tree = resvg::usvg::Tree::from_str(svg, &options)
-        .map_err(|e| RenderError::Parse(e.to_string()))?;
+    let tree = parse_tree(svg, db)?;
     let mut pixmap = resvg::tiny_skia::Pixmap::new(size, size).ok_or(RenderError::ZeroSize)?;
     let s = size as f32 / VIEW;
     resvg::render(
@@ -320,12 +332,7 @@ pub fn validate_svg(
     markup: &str,
     db: &Arc<resvg::usvg::fontdb::Database>,
 ) -> Result<(f32, f32), RenderError> {
-    let options = resvg::usvg::Options {
-        fontdb: db.clone(),
-        ..Default::default()
-    };
-    let tree = resvg::usvg::Tree::from_str(markup, &options)
-        .map_err(|e| RenderError::Parse(e.to_string()))?;
+    let tree = parse_tree(markup, db)?;
     let size = tree.size();
     Ok((size.width(), size.height()))
 }
