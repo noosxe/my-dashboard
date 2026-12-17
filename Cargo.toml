@@ -127,11 +127,10 @@ linkify = "0.12"
 dirs = "7"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-# Favicon raster pipeline (docs/0064 D2): resvg 0.46 is the exact copy
-# gpui-pre 0.3.7 already compiles into the workspace (the lockfile's
-# 0.45.1 copy is platform-gated dead weight) — a direct edge adds no
-# second compile. `image` 0.25 unifies with gpui's own copy too: preview
-# frames are built as image::Frame.
+# Favicon raster pipeline (docs/0064 D2): resvg is a direct edge; gpui
+# carries its own, older copies, so the lockfile holds several resvg
+# versions. `image` 0.25 unifies with gpui's own copy: preview frames
+# are built as image::Frame.
 resvg = "0.51"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
 # Native folder/file picker (docs/0064 D7). default-features off drops
