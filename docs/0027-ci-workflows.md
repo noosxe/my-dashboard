@@ -616,6 +616,61 @@ a required check. So no job can be required itself. Layout:
   ruleset again. Migration note: check names changed from `lint`/`test`/…
   to `CI / …`; the old names were never required.
 
+### D14 — Linker: wild where it speeds up builds, not in CI
+
+[wild](https://github.com/wild-linker/wild) replaces the default linker only
+where it measurably shortens builds:
+
+| Where | Linker | Why |
+|---|---|---|
+| Linux dev shell (`flake.nix`) | wild | Relinks after an edit are shorter |
+| Verification image (`docker/Dockerfile`) | wild | Same (docs/0071 D11 has the numbers) |
+| CI test job | rust-lld (default) | No clear gain (below) |
+| `nix build` package and release builds | rust-lld (default) | They produce the installed app and relink rarely; release links were not measured here |
+| macOS | Apple's linker | wild's Mach-O support isn't ready |
+
+**Dev shell.** `pkgs.wild` is on the Linux shell's `PATH`, and the shell sets
+`CARGO_TARGET_<triple>_RUSTFLAGS="-C link-arg=-fuse-ld=wild"` for the host
+triple (x86_64 and aarch64; aarch64 is untested). A per-target variable
+replaces `build.rustflags`; the repository sets none. `RUSTFLAGS`, when set,
+replaces both. Off switch: `env -u
+CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS <cmd>`. `readelf -p .comment
+<binary>` names the linker. wild keeps `libfreetype` as a direct dependency
+of the app binary where lld drops it; the shell's library path covers it.
+`-fuse-ld=wild` needs a GCC that knows the name: the shell's nixpkgs GCC
+(16.2) accepts it, the verification image's 14.2 does not (docs/0071 D11).
+Doctests keep the default linker, because rustdoc reads `RUSTDOCFLAGS`, not
+these flags.
+
+Measured on x86_64, 16 threads, rustc 1.100.1, dev profile, wild 0.11.0
+against the bundled rust-lld 23.1.5 (medians, seconds):
+
+| Case | rust-lld | wild |
+|---|---|---|
+| link of the app binary alone | 0.86 | 0.26 |
+| edit in the app, build | 1.65 | 1.21 |
+| edit in the GitHub module, build | 3.35 | 2.94 |
+| edit in core, build | 10.6 | 9.9 |
+| edit in the GitHub module, build its tests | 6.84 | 6.67 |
+| edit in core, `cargo test --workspace --no-run` | 8.65 | 7.57 |
+| clean build of all targets (very noisy) | 89 | 74 |
+
+mold 3.0.0 had no clear advantage over wild.
+
+**CI.** Only the test job's `cargo test --workspace` links the workspace.
+Measured on two `ubuntu-24.04` runners, each building with both linkers
+(upstream wild 0.11.0, which gcc 13 needs as `ld` in a `-B` directory),
+`cargo test --workspace --no-run` in seconds:
+
+| Case | Runner 1, rust-lld / wild | Runner 2, rust-lld / wild |
+|---|---|---|
+| cold | 324.7 / 326.0 | 259.6 / 256.1 |
+| dependencies built, workspace crates cleaned (median of 5) | 42.2 / 40.9 | 35.1 / 33.8 |
+
+About 1.3 s of a warm step (3 to 4 %), while the two runners differ by about
+7 s with the same linker, and nothing on a cold build. Not worth a second
+pinned download and a flag that differs from the dev shell's.
+
 ## 4. Decisions (2026-09-07)
 
 - **No Nix on CI** — D1/D6 reworked from the original nix-based proposal

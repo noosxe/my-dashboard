@@ -158,6 +158,17 @@ On macOS the same dev shell evaluates (`nix develop` gives the pinned
 toolchain); the GUI runtime above — gpui's dylibs, AT-SPI, hermetic fonts —
 is Linux-only (the macOS backend is Cocoa/Metal and needs none of it).
 
+On Linux the shell also links with [wild](https://github.com/wild-linker/wild),
+which shortens relinks after an edit ([docs/0027](docs/0027-ci-workflows.md)
+D14). It does so through cargo's per-target variable
+`CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS` (`AARCH64` on aarch64), which
+replaces any `build.rustflags` you set yourself. To link with the default
+linker instead:
+
+```bash
+env -u CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS cargo build
+```
+
 The debug bridge works on macOS in attach mode without that stack
 (`logs`, `key`/`type`/`mouse`, `doctor`); tree-backed verbs (`tree`,
 `wait-frame`, `click`/`focus <id>`) are gated there with a console
