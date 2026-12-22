@@ -54,7 +54,7 @@
         # toolchain under CI. Lockstep with RUST_TOOLCHAIN (ci-jobs.yml),
         # docker/Dockerfile and `rust-version` (Cargo.toml) — checked by
         # scripts/check-toolchain-pins.sh (docs/0027 D4).
-        rustToolchain = pkgs.rust-bin.stable."1.98.0".default.override {
+        rustToolchain = pkgs.rust-bin.stable."1.100.1".default.override {
           extensions = [ "rust-src" ];
         };
 
