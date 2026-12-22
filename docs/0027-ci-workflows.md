@@ -705,10 +705,10 @@ concurrency:
   cancel-in-progress: true
 
 # Pinned in lockstep with the dev shell's toolchain (flake.lock freezes
-# rust-bin.stable.latest; 1.100.1 today). Bump both together, deliberately
+# rust-bin.stable.latest; 1.98.0 today). Bump both together, deliberately
 # (docs/0027 D4).
 env:
-  RUST_TOOLCHAIN: "1.100.1"
+  RUST_TOOLCHAIN: "1.98.0"
 
 jobs:
   lint:
