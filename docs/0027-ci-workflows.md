@@ -70,7 +70,7 @@ written).
   install plus the parity contract below (all three gaps were on the
   retired self-hosted platform — §4).
 - **Dev-shell parity**: locally the gates run inside `nix develop` (toolchain
-  named explicitly in `flake.nix`, 1.98.0 — D4; gpui dynamic libs on `LD_LIBRARY_PATH`,
+  named explicitly in `flake.nix`, 1.100.1 — D4; gpui dynamic libs on `LD_LIBRARY_PATH`,
   hermetic IBM Plex via `FONTCONFIG_FILE`). CI cannot replicate the nix parts —
   parity is therefore *approximate* (D1, D4) and the drift surface is recorded
   here deliberately.
@@ -166,9 +166,9 @@ kills superseded runs. `timeout-minutes` (30/45, `release-check` 30) bounds a hu
 ### D4 — Toolchain pinned, in lockstep with the flake
 
 The dev-shell flake is the reference toolchain and **names its release
-explicitly** (`rust-bin.stable."1.98.0"`), so a `nix flake update` can
+explicitly** (`rust-bin.stable."1.100.1"`), so a `nix flake update` can
 never move it. CI stays nix-free (§4) and pins the same release as a
-single workflow-level env, `RUST_TOOLCHAIN: "1.98.0"`. A floating `stable`
+single workflow-level env, `RUST_TOOLCHAIN: "1.100.1"`. A floating `stable`
 on either side would let it diverge from the local gates and fail
 green-local PRs mid-flight.
 
@@ -705,10 +705,10 @@ concurrency:
   cancel-in-progress: true
 
 # Pinned in lockstep with the dev shell's toolchain (flake.lock freezes
-# rust-bin.stable.latest; 1.98.0 today). Bump both together, deliberately
+# rust-bin.stable.latest; 1.100.1 today). Bump both together, deliberately
 # (docs/0027 D4).
 env:
-  RUST_TOOLCHAIN: "1.98.0"
+  RUST_TOOLCHAIN: "1.100.1"
 
 jobs:
   lint:

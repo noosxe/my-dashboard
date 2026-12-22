@@ -34,7 +34,7 @@ per change. Consequence: the image changes rarely (D2/D3 only), and
 
 ### D2 — Base pinned by digest, bumped in lockstep
 
-`FROM rust:1.98.0@sha256:620dbcd1…` — tag *and* digest, matching
+`FROM rust:1.100.1@sha256:d8efef41…` — tag *and* digest, matching
 the dev-shell flake's explicit release, `RUST_TOOLCHAIN` in
 `.github/workflows/ci-jobs.yml` and `rust-version` in `Cargo.toml` (docs/0027
 D4's four-way lockstep, enforced by `scripts/check-toolchain-pins.sh`). The

@@ -34,7 +34,7 @@ permissions: {}
 # Bump all four together, deliberately; the lint job's pin check fails
 # otherwise (docs/0027 D4).
 env:
-  RUST_TOOLCHAIN: "1.98.0"
+  RUST_TOOLCHAIN: "1.100.1"
   # No debug info in CI builds (docs/0027 D10): nothing here runs a
   # debugger, and DWARF is most of the target/ cache's size, link time
   # and disk. The `test` profile inherits `dev`, so this covers

@@ -9,7 +9,7 @@
 # RUST_TOOLCHAIN in .github/workflows/ci-jobs.yml and Cargo.toml
 # `rust-version` (scripts/check-toolchain-pins.sh, docs/0027 D4) — and
 # recreate the cargo cache volume (docs/0071 D6) in the same change.
-FROM rust:1.98.0@sha256:620dbcd124499c59e2406d3741574b5c5838cf9eb9656f0c3a03948f79b02959 AS verify
+FROM rust:1.100.1@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f AS verify
 
 # GUI dev stack — keep in lockstep with the apt list in
 # .github/workflows/ci-jobs.yml (docs/0027 D1: only what the base image does
