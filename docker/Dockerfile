@@ -60,6 +60,30 @@ RUN mkdir -p /tmp/plex /usr/local/share/fonts/ibm-plex \
 RUN test -x /usr/libexec/at-spi-bus-launcher \
  && ln -sf /usr/libexec/at-spi-bus-launcher /usr/local/bin/at-spi-bus-launcher
 
+# wild (docs/0071 D11): the linker for this image's builds; relinks after
+# an edit are faster than with rust-lld on x86_64 (not measured on aarch64).
+# Upstream release, pinned by version and per-architecture sha256. It is
+# installed as `ld` in a directory of its own because this gcc has no
+# `-fuse-ld=wild`: `-B` makes gcc take `ld` from there.
+ARG WILD_VERSION=0.11.0
+RUN case "$(uname -m)" in \
+      x86_64) sha=25012a78de164686f552b7703b5d0223adab4829c79cd1fb351108221d61c7d8 ;; \
+      aarch64) sha=d8c77589f3024230bab58a7792abd4a3871cf097b2342004e1204850f1406071 ;; \
+      *) echo "no pinned wild release for $(uname -m)" >&2; exit 1 ;; \
+    esac \
+ && name="wild-linker-$WILD_VERSION-$(uname -m)-unknown-linux-gnu" \
+ && mkdir -p /tmp/wild /usr/local/lib/wild \
+ && curl -fsSL -o /tmp/wild/wild.tar.gz \
+      "https://github.com/wild-linker/wild/releases/download/$WILD_VERSION/$name.tar.gz" \
+ && echo "$sha  /tmp/wild/wild.tar.gz" | sha256sum -c - \
+ && tar -xzf /tmp/wild/wild.tar.gz -C /tmp/wild \
+ && install -m 0755 "/tmp/wild/$name/wild" /usr/local/lib/wild/ld \
+ && rm -rf /tmp/wild
+# On x86_64 rustc links with its bundled lld unless told not to; on aarch64
+# it already uses gcc's `ld`. Turn wild off with `env -u <variable> <cmd>`.
+ENV CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C linker-features=-lld -C link-arg=-B/usr/local/lib/wild" \
+    CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS="-C link-arg=-B/usr/local/lib/wild"
+
 # CARGO_TARGET_DIR keeps build output off the macOS bind mount (the
 # #523 runs paid a visible tax writing target/ through osxfs before the
 # named volume); /tmp/target is backed by the gpui-diff-target volume

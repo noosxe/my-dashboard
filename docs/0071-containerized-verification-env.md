@@ -230,11 +230,56 @@ between two builds in the same mode hold. Results depend on the driver
 version in the image and on whatever else uses the GPU. Don't mix
 numbers from the two modes.
 
+### D11 — wild links the image's builds
+
+The image links with [wild](https://github.com/wild-linker/wild) 0.11.0, so
+relinks after an edit are shorter (docs/0027 D14 lists where wild is used
+and where it isn't). The base is Debian, not Nix, so wild is the upstream
+release, pinned by version and by a sha256 for each architecture the image
+supports (x86_64 and aarch64, the latter for Apple Silicon hosts).
+
+The image's gcc (14) has no `-fuse-ld=wild`. The binary is installed as `ld`
+in `/usr/local/lib/wild`, and the image sets cargo's per-target variables:
+
+| Architecture | `CARGO_TARGET_<triple>_RUSTFLAGS` |
+|---|---|
+| x86_64 | `-C linker-features=-lld -C link-arg=-B/usr/local/lib/wild` |
+| aarch64 | `-C link-arg=-B/usr/local/lib/wild` |
+
+`linker-features=-lld` turns off rustc's bundled lld, its default on x86_64
+Linux only. `-B` makes gcc take `ld` from that directory. Doctests keep the
+default linker, because rustdoc reads `RUSTDOCFLAGS`, not these flags.
+
+A later wild version bump keeps the same flags and path, so cargo does not
+see it and may leave binaries in the target volume linked by the old one. To
+relink them, remove the target volume with `docker volume rm gpui-diff-target`
+(the next build starts from nothing).
+
+To link without wild: `scripts/verify.sh env -u
+CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS cargo build`, or
+`CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS` in an arm64 image. The
+flags are
+part of cargo's fingerprint, so switching, like the first build after this
+change, rebuilds the dependencies in the target volume. To see which linker
+made a binary: `readelf -p .comment <binary>`.
+
+Measured on x86_64, 16 threads, dev profile, medians of 5 interleaved runs
+(seconds):
+
+| After an edit | rust-lld | wild |
+|---|---|---|
+| in the app, `cargo build -p dashboard-app` | 1.40 | 0.83 |
+| in core, `cargo build -p dashboard-app` | 3.30 | 2.78 |
+| in core, `cargo test --workspace --no-run` | 5.14 | 4.41 |
+
+The two sets of runs do not overlap in any row. On aarch64 the gain is not
+measured; only that a small crate links with wild and runs, under emulation.
+
 ## 3. The pieces
 
 | File | Role |
 |---|---|
-| `docker/Dockerfile` | The environment: digest-pinned base, apt set (D3), shim (D4), env (D6); `verify-gpu` stage (D10) |
+| `docker/Dockerfile` | The environment: digest-pinned base, apt set (D3), shim (D4), env (D6); `verify-gpu` stage (D10); wild (D11) |
 | `docker/entrypoint.sh` | Session bootstrap (D5); `WLR_RENDERER` overridable (D10) |
 | `scripts/verify.sh` | Host-side canonical entry (D7): build-if-stale, run with mounts; `--gpu` (D10) |
 | `scripts/lib/verify-checkout.sh` | In-container, ahead of the command: rebuild trigger after a checkout switch (D6) |

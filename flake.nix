@@ -91,6 +91,15 @@
         # screenshots. No GPU, no real input stack needed.
         liveDebug = with pkgs; [ sway grim ];
 
+        # Linker for the Linux dev shell (docs/0027 D14): relinks after an
+        # edit are faster than with rustc's bundled rust-lld. Cargo's
+        # per-target variable, so it replaces any `build.rustflags`.
+        # Turn off with `env -u <name> <cmd>`. The installed package
+        # doesn't use it, and wild's Mach-O support isn't ready.
+        linuxTarget = lib.toUpper (
+          lib.replaceStrings [ "-" ] [ "_" ] pkgs.stdenv.hostPlatform.rust.rustcTarget
+        );
+
         # Workspace version stays the single source of truth.
         version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).workspace.package.version;
 
@@ -255,7 +264,7 @@
             packages =
               buildTools
               ++ dynamicLibraries
-              ++ lib.optionals isLinux ([ atSpi ] ++ liveDebug);
+              ++ lib.optionals isLinux ([ atSpi wild ] ++ liveDebug);
             env = {
               RUST_BACKTRACE = "1";
             }
@@ -263,6 +272,7 @@
             # a11y bridge. macOS has no equivalent (Cocoa/Metal), so
             # keep it out of the darwin shell entirely.
             // lib.optionalAttrs isLinux {
+              "CARGO_TARGET_${linuxTarget}_RUSTFLAGS" = "-C link-arg=-fuse-ld=wild";
               FONTCONFIG_FILE = fontsConf;
               LD_LIBRARY_PATH = lib.makeLibraryPath dynamicLibraries;
               # Lets a session bus started *inside* the shell DBus-activate
