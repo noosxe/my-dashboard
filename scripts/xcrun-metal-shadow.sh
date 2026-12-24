@@ -2,7 +2,7 @@
 # macOS dev-shell xcrun shadow (README "Development"; the flake shellHook
 # installs this as the first PATH entry on darwin).
 #
-# gpui-pre >= 0.3.7 compiles Metal shaders at build time via
+# GPUI compiles Metal shaders at build time via
 # `xcrun -sdk macosx metal`. Two constraints collide in the nix dev shell:
 #   - the dev shell's xcbuild `xcrun` shim cannot resolve Xcode's
 #     downloadable Metal Toolchain cryptex, so metal/metallib lookups must

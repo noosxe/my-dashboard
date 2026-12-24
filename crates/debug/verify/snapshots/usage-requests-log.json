@@ -12,1073 +12,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "32898095402259558",
-      "role": "Cell",
-      "label": "43",
-      "bounds": {
-        "x": 754.0,
-        "y": -64.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "34357468993341657",
-      "role": "Cell",
-      "label": "repo-commits",
-      "bounds": {
-        "x": 401.0,
-        "y": 378.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "73743605553055445",
-      "role": "ComboBox",
-      "label": "Status class",
-      "bounds": {
-        "x": 945.0,
-        "y": -854.0,
-        "w": 150.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "213922766595418845",
-      "role": "Cell",
-      "label": "15 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 588.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "256773516900050441",
-      "role": "Label",
-      "label": "Step chart of p90 duration per hourly bucket, 24 buckets; highest 2.3 s in HH:MM–HH:MM",
-      "bounds": {
-        "x": 288.0,
-        "y": -560.0,
-        "w": 955.0,
-        "h": 200.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "310778737857393938",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 558.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "327877049585212166",
-      "role": "ColumnHeader",
-      "label": "Status",
-      "bounds": {
-        "x": 817.0,
-        "y": 198.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "354727584058238997",
-      "role": "Cell",
-      "label": "fixture-user/atlas",
-      "bounds": {
-        "x": 522.0,
-        "y": 228.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "375983622173450781",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 258.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "435074663220665352",
-      "role": "Cell",
-      "label": "10 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 678.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "457998570384953713",
-      "role": "Button",
-      "label": "Sort by Trigger",
-      "bounds": {
-        "x": 795.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "617543281794288241",
-      "role": "Cell",
-      "label": "603 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 588.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "629119671841878349",
-      "role": "Cell",
-      "label": "653 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -64.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "666201945487554435",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 258.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "695859415297777204",
-      "role": "Cell",
-      "label": "notifications",
-      "bounds": {
-        "x": 401.0,
-        "y": 528.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "747661839226706243",
-      "role": "ColumnHeader",
-      "label": "Target",
-      "bounds": {
-        "x": 522.0,
-        "y": 198.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "759026987001590491",
-      "role": "Cell",
-      "label": "49",
-      "bounds": {
-        "x": 754.0,
-        "y": 56.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "775060619228989801",
-      "role": "Cell",
-      "label": "10 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -154.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "816287147153707548",
-      "role": "Cell",
-      "label": "1.5 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -184.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "829302691499418831",
-      "role": "Group",
-      "label": "Errors: 11, 4xx, 5xx and network",
-      "bounds": {
-        "x": 1083.0,
-        "y": -769.0,
-        "w": 159.0,
-        "h": 95.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "871001760475030756",
-      "role": "Cell",
-      "label": "pr-threads",
-      "bounds": {
-        "x": 289.0,
-        "y": -124.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "880654126755979529",
-      "role": "Cell",
-      "label": "pr-detail",
-      "bounds": {
-        "x": 401.0,
-        "y": 648.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "993584815835677561",
-      "role": "ColumnHeader",
-      "label": "Max",
-      "bounds": {
-        "x": 1030.0,
-        "y": -304.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1142065422701018031",
-      "role": "Button",
-      "label": "Sort by Duration",
-      "bounds": {
-        "x": 1082.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1186091064229425918",
-      "role": "Cell",
-      "label": "426 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -4.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1341231847092028006",
-      "role": "Cell",
-      "label": "23 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 498.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1347396008281337227",
-      "role": "Group",
-      "label": "local: —, no requests",
-      "bounds": {
-        "x": 765.0,
-        "y": -769.0,
-        "w": 159.0,
-        "h": 95.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1380220323883635469",
-      "role": "Cell",
-      "label": "fixture-user/atlas#3",
-      "bounds": {
-        "x": 522.0,
-        "y": 648.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1412315374492599189",
-      "role": "Cell",
-      "label": "1 point",
-      "bounds": {
-        "x": 937.0,
-        "y": 288.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1413369605477171638",
-      "role": "ColumnHeader",
-      "label": "Requests",
-      "bounds": {
-        "x": 754.0,
-        "y": -304.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1509558551481272920",
-      "role": "Cell",
-      "label": "10 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 258.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1524749606000418933",
-      "role": "Cell",
-      "label": "3.5 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": 56.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1559658505509987786",
-      "role": "Group",
-      "label": "auth: —, no requests",
-      "bounds": {
-        "x": 607.0,
-        "y": -769.0,
-        "w": 158.0,
-        "h": 95.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1641598747123200363",
-      "role": "Cell",
-      "label": "fixture-user/atlas",
-      "bounds": {
-        "x": 522.0,
-        "y": 288.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1681937685573237295",
-      "role": "Cell",
-      "label": "48",
-      "bounds": {
-        "x": 754.0,
-        "y": -124.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1727745662793428758",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 498.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1927651039266310765",
-      "role": "Row",
-      "label": "repo-commits-more, 23, 505 ms, 943 ms, 1.1 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": 26.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1971259976447032466",
-      "role": "TreeItem",
-      "label": "Favicon",
-      "bounds": {
-        "x": 29.0,
-        "y": 145.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2022591294191747790",
-      "role": "Cell",
-      "label": "repo-pulls",
-      "bounds": {
-        "x": 401.0,
-        "y": 318.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2255071138674738432",
-      "role": "ListItem",
-      "label": "Usage",
-      "bounds": {
-        "x": 438.0,
-        "y": 23.0,
-        "w": 39.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2327069946945400631",
-      "role": "Cell",
-      "label": "1.0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -94.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2340855344329103296",
-      "role": "Cell",
-      "label": "free (304)",
-      "bounds": {
-        "x": 937.0,
-        "y": 348.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2343695257156568016",
-      "role": "Cell",
-      "label": "930 ms",
-      "bounds": {
-        "x": 938.0,
-        "y": 56.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2347435828907804842",
-      "role": "Row",
-      "label": "issue-detail, 43, 653 ms, 1.1 s, 3.3 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -64.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2365614045922768780",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 348.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2371469878915841087",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 288.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2378294945217454370",
-      "role": "Cell",
-      "label": "30 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 648.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2507548409969184437",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 318.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2610712799916741011",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 258.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2738887262644243767",
-      "role": "Cell",
-      "label": "5.3%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -154.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2767220618549298919",
-      "role": "Row",
-      "label": "home-prs, 75, 669 ms, 1.5 s, 10 s, 5.3%",
-      "bounds": {
-        "x": 289.0,
-        "y": -154.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2771922397692560314",
-      "role": "Cell",
-      "label": "repo-pulls",
-      "bounds": {
-        "x": 289.0,
-        "y": -214.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2805381736712254223",
-      "role": "Cell",
-      "label": "8 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 468.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2808601364816273757",
-      "role": "Cell",
-      "label": "9 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 378.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2856867806118418593",
-      "role": "Cell",
-      "label": "24 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 378.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3029731342343127016",
-      "role": "Cell",
-      "label": "card-totals",
-      "bounds": {
-        "x": 401.0,
-        "y": 438.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3094493640063657204",
-      "role": "Cell",
-      "label": "6 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 558.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3187005408123684132",
-      "role": "Row",
-      "label": "pr-detail, 90, 1.0 s, 2.0 s, 4.1 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -244.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3209948051917763437",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 408.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3358318940287826542",
-      "role": "Cell",
-      "label": "542 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 318.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3580237972169652912",
-      "role": "Cell",
-      "label": "75",
-      "bounds": {
-        "x": 754.0,
-        "y": -154.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3625952918782745807",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 522.0,
-        "y": 438.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3686283507290466857",
-      "role": "Cell",
-      "label": "pr-page",
-      "bounds": {
-        "x": 644.0,
-        "y": 408.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3720433484188259437",
-      "role": "Cell",
-      "label": "3 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 528.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3813120394161683870",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 318.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3825686308863841930",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 468.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3846017331057466934",
-      "role": "Button",
-      "label": "Notifications, 0 unread",
-      "bounds": {
-        "x": 1227.0,
-        "y": 728.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4134901895912816400",
-      "role": "Tab",
-      "label": "Budget",
-      "bounds": {
-        "x": 292.0,
-        "y": 65.0,
-        "w": 70.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4150083374395915517",
-      "role": "Row",
-      "label": "HH:MM:SS, pr-detail, fixture-user/atlas#3, pr-page, view-shown, 200 OK, 8 points, 3.8 s, 30 ms, 34 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 648.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4163935226065186120",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 648.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4182924311170293376",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 498.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4214939823882095047",
-      "role": "Cell",
-      "label": "4.1 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -244.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4243659007902857185",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 408.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4306037311649726269",
-      "role": "Cell",
-      "label": "4 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 228.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4466124022166646098",
-      "role": "Cell",
-      "label": "22 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 678.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4505158147196198701",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -244.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4533877331205500807",
-      "role": "Cell",
-      "label": "pr-threads",
-      "bounds": {
-        "x": 401.0,
-        "y": 408.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4569868164037409594",
-      "role": "Row",
-      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 6 points, 482 ms, 18 ms, 31 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 558.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4578876172556971495",
-      "role": "Cell",
-      "label": "2 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 438.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4582070451028922880",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 378.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4602998836821200419",
-      "role": "TreeItem",
-      "label": "Usage",
-      "bounds": {
-        "x": 29.0,
-        "y": 173.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4603548257569942532",
-      "role": "Cell",
-      "label": "18 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 558.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4607331278092271314",
+      "accesskit_id": "41958271895677854",
       "role": "Cell",
       "label": "pr-detail",
       "bounds": {
@@ -1091,189 +25,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "4623391235660779055",
+      "accesskit_id": "42134523392473080",
       "role": "Cell",
-      "label": "paginate",
+      "label": "repo-pulls",
       "bounds": {
-        "x": 733.0,
-        "y": 288.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4689600463200976398",
-      "role": "Cell",
-      "label": "20 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 618.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4737036917336078699",
-      "role": "Cell",
-      "label": "3.3 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -64.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4836698857887620454",
-      "role": "Cell",
-      "label": "31 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 558.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4893609910759800434",
-      "role": "Cell",
-      "label": "943 ms",
-      "bounds": {
-        "x": 938.0,
-        "y": 26.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4989652953611794807",
-      "role": "Row",
-      "label": "HH:MM:SS, repo-pulls, fixture-user/atlas, repo-view, view-shown, 200 OK, 4 points, 1.6 s, 8 ms, 10 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 468.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5031803821701890747",
-      "role": "Group",
-      "label": "Slower than 1 s: 198, 18% of requests",
-      "bounds": {
-        "x": 924.0,
-        "y": -769.0,
-        "w": 159.0,
-        "h": 95.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5072909497659491458",
-      "role": "Cell",
-      "label": "1.1 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -64.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5113238719327131946",
-      "role": "Cell",
-      "label": "0.7%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -214.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5179252078246355505",
-      "role": "Cell",
-      "label": "136",
-      "bounds": {
-        "x": 754.0,
-        "y": -214.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5211163700976174813",
-      "role": "Cell",
-      "label": "fixture-user/beacon#12",
-      "bounds": {
-        "x": 522.0,
-        "y": 408.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5214469329059780310",
-      "role": "Cell",
-      "label": "58",
-      "bounds": {
-        "x": 754.0,
-        "y": -34.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5235736744095088653",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
+        "x": 401.0,
         "y": 588.0,
-        "w": 112.0,
+        "w": 121.0,
         "h": 29.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "5385271303060204483",
-      "role": "Cell",
-      "label": "check-log",
-      "bounds": {
-        "x": 289.0,
-        "y": -274.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5409437743253288884",
+      "accesskit_id": "169636467543921996",
       "role": "Row",
       "label": "HH:MM:SS, repo-commits, fixture-user/compass, repo-view, view-shown, 200 OK, 4 points, 949 ms, 24 ms, 9 KB",
       "bounds": {
@@ -1286,12 +51,38 @@
       "focused": false
     },
     {
-      "accesskit_id": "5415867303558388542",
+      "accesskit_id": "202142172968971665",
       "role": "Cell",
-      "label": "28 KB",
+      "label": "—",
+      "bounds": {
+        "x": 522.0,
+        "y": 438.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "221654726534275541",
+      "role": "Cell",
+      "label": "4.0 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -124.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "337549376302272717",
+      "role": "Cell",
+      "label": "—",
       "bounds": {
         "x": 1161.0,
-        "y": 228.0,
+        "y": 528.0,
         "w": 64.0,
         "h": 29.0
       },
@@ -1299,85 +90,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "5428042195347349588",
-      "role": "Group",
-      "label": "REST: p90 758 ms, 274 ms p50, 344 requests",
-      "bounds": {
-        "x": 289.0,
-        "y": -769.0,
-        "w": 159.0,
-        "h": 118.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5679055390445291716",
-      "role": "Cell",
-      "label": "342 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 498.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5683494787417373583",
-      "role": "Tab",
-      "label": "7d",
-      "bounds": {
-        "x": 1064.0,
-        "y": 65.0,
-        "w": 41.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5760718112880319661",
-      "role": "Button",
-      "label": "Sort by p50",
-      "bounds": {
-        "x": 916.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5766757001113757019",
-      "role": "Tab",
-      "label": "auth",
-      "bounds": {
-        "x": 546.0,
-        "y": -858.0,
-        "w": 53.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5794756643320544674",
-      "role": "ComboBox",
-      "label": "Then by",
-      "bounds": {
-        "x": 570.0,
-        "y": -818.0,
-        "w": 150.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5829222532894782961",
+      "accesskit_id": "589421257185416073",
       "role": "Row",
       "label": "HH:MM:SS, repo-commits-more, fixture-user/atlas, repo-view, paginate, 200 OK, 1 point, 356 ms, 6 ms, 9 KB",
       "bounds": {
@@ -1390,1064 +103,11 @@
       "focused": false
     },
     {
-      "accesskit_id": "5853899292495364951",
-      "role": "Button",
-      "label": "Sort by Target",
-      "bounds": {
-        "x": 622.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5871513390889775356",
+      "accesskit_id": "641439516175769618",
       "role": "Cell",
-      "label": "6 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 288.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5980950787960632280",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 588.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "5988658168753332754",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 678.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6126429359557861351",
-      "role": "Cell",
-      "label": "356 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 288.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6162430407426931837",
-      "role": "Cell",
-      "label": "module-home",
-      "bounds": {
-        "x": 644.0,
-        "y": 678.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6186541790755251096",
-      "role": "Tab",
-      "label": "All",
-      "bounds": {
-        "x": 361.0,
-        "y": -858.0,
-        "w": 41.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6196935214394066653",
-      "role": "ColumnHeader",
-      "label": "Duration",
-      "bounds": {
-        "x": 1021.0,
-        "y": 198.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6229650667608818518",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -124.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6274113986524038091",
-      "role": "Grid",
-      "label": null,
-      "bounds": {
-        "x": 288.0,
-        "y": -305.0,
-        "w": 955.0,
-        "h": 392.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6309718417894870794",
-      "role": "Cell",
-      "label": "7.0 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -274.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6395228042122155785",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 468.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6412424537370770340",
-      "role": "Cell",
-      "label": "fixture-user/beacon#47",
-      "bounds": {
-        "x": 522.0,
-        "y": 258.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6444784965196383979",
-      "role": "Button",
-      "label": "Sort by Error rate",
-      "bounds": {
-        "x": 1204.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6449669001625385277",
-      "role": "Cell",
-      "label": "pr-detail",
-      "bounds": {
-        "x": 289.0,
-        "y": -244.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6463094983510239537",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 558.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6517849930685692530",
-      "role": "Cell",
-      "label": "28 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 588.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6537966144878538133",
-      "role": "Button",
-      "label": "Sort by Status",
-      "bounds": {
-        "x": 915.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6616720004035560730",
-      "role": "ColumnHeader",
-      "label": "Trigger",
-      "bounds": {
-        "x": 733.0,
-        "y": 198.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6652704915305041877",
-      "role": "Row",
-      "label": null,
-      "bounds": {
-        "x": 289.0,
-        "y": 198.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6700175481448519005",
-      "role": "Row",
-      "label": null,
-      "bounds": {
-        "x": 289.0,
-        "y": -304.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6702642860667600422",
-      "role": "Cell",
-      "label": "pr-page",
-      "bounds": {
-        "x": 644.0,
-        "y": 258.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6823629734722241641",
-      "role": "Cell",
-      "label": "949 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 378.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "6832536959559556456",
-      "role": "Cell",
-      "label": "home-prs",
-      "bounds": {
-        "x": 289.0,
-        "y": -154.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7036504793677054807",
-      "role": "ColumnHeader",
-      "label": "Operation",
-      "bounds": {
-        "x": 401.0,
-        "y": 198.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7124659103195741453",
-      "role": "Button",
-      "label": "Toggle sidebar",
-      "bounds": {
-        "x": 280.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7282427770286026125",
-      "role": "ColumnHeader",
-      "label": "p90",
-      "bounds": {
-        "x": 938.0,
-        "y": -304.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7301878112660495482",
-      "role": "Cell",
-      "label": "4.0 s",
-      "bounds": {
-        "x": 1021.0,
-        "y": 408.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7319675156938724254",
-      "role": "Cell",
-      "label": "1.6 s",
-      "bounds": {
-        "x": 1021.0,
-        "y": 468.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7344028049545384654",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 1097.0,
-        "y": 318.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7663698972354347204",
-      "role": "Cell",
-      "label": "59",
+      "label": "48",
       "bounds": {
         "x": 754.0,
-        "y": -4.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7676870965554551113",
-      "role": "Cell",
-      "label": "10 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -94.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7702212559927520202",
-      "role": "ColumnHeader",
-      "label": "Operation",
-      "bounds": {
-        "x": 289.0,
-        "y": -304.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7733870164276946157",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 438.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7762855561242147616",
-      "role": "Cell",
-      "label": "684 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 618.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7821869612671537554",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 288.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7850237114911962049",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 468.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7890443157767776756",
-      "role": "Cell",
-      "label": "service-tick",
-      "bounds": {
-        "x": 644.0,
-        "y": 528.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7917616369610644917",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 468.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7949986205937635881",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 348.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7952110745202616603",
-      "role": "Cell",
-      "label": "22 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 228.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8069742744600358916",
-      "role": "Cell",
-      "label": "home-card",
-      "bounds": {
-        "x": 644.0,
-        "y": 438.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8112941199739465124",
-      "role": "Button",
-      "label": "Sort by Queue",
-      "bounds": {
-        "x": 1145.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8117569087046230949",
-      "role": "Cell",
-      "label": "4 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 438.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8139272506111096644",
-      "role": "Cell",
-      "label": "3 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 678.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8153206420994363397",
-      "role": "Cell",
-      "label": "1.2 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -94.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8214223955741485157",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": 26.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8216493993716659329",
-      "role": "Row",
-      "label": "repo-commits, 59, 426 ms, 949 ms, 1.6 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -4.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8400770581336706219",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 558.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8446287479800915580",
-      "role": "Cell",
-      "label": "90",
-      "bounds": {
-        "x": 754.0,
-        "y": -244.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8579282992371094589",
-      "role": "Cell",
-      "label": "7 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 408.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8636278783358153406",
-      "role": "Row",
-      "label": "repo-issues, 96, 587 ms, 1.2 s, 10 s, 1.0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -94.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8636430923388596035",
-      "role": "ComboBox",
-      "label": "Module",
-      "bounds": {
-        "x": 738.0,
-        "y": -854.0,
-        "w": 150.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8710581921539644861",
-      "role": "Cell",
-      "label": "repo-issues",
-      "bounds": {
-        "x": 289.0,
-        "y": -94.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8794148403086801300",
-      "role": "Cell",
-      "label": "pr-files",
-      "bounds": {
-        "x": 289.0,
-        "y": 56.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8899982848606065410",
-      "role": "ComboBox",
-      "label": "Measure",
-      "bounds": {
-        "x": 791.0,
-        "y": -818.0,
-        "w": 150.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8914344146420311866",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 378.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8947998265590078786",
-      "role": "Cell",
-      "label": "3 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 618.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9000800244842288483",
-      "role": "Cell",
-      "label": "96",
-      "bounds": {
-        "x": 754.0,
-        "y": -94.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9010071261929215351",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 228.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9040097202106838564",
-      "role": "Cell",
-      "label": "1.6 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -4.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9056063572999647483",
-      "role": "Row",
-      "label": "pr-mutation, 13, 1.1 s, 1.5 s, 2.3 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -184.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9097455701713521085",
-      "role": "Cell",
-      "label": "session-inventory",
-      "bounds": {
-        "x": 401.0,
-        "y": 678.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9107567354263008347",
-      "role": "Cell",
-      "label": "557 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -34.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9179695588772783719",
-      "role": "Cell",
-      "label": "505 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": 26.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9190857251181330969",
-      "role": "Cell",
-      "label": "19 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 258.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9270119884380342298",
-      "role": "Cell",
-      "label": "pr-page",
-      "bounds": {
-        "x": 644.0,
-        "y": 618.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9475848362574032696",
-      "role": "Row",
-      "label": "check-log, 22, 1.8 s, 3.0 s, 7.0 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -274.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9647650688875960211",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 678.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9678086614612962489",
-      "role": "Cell",
-      "label": "587 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -94.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9748636710933827375",
-      "role": "Group",
-      "label": "Diagnostics",
-      "bounds": {
-        "x": 288.0,
-        "y": 111.0,
-        "w": 955.0,
-        "h": 31.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9867933943083705301",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 618.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9934518376763881662",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 228.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "9985846274011392240",
-      "role": "Button",
-      "label": "Diagnostics",
-      "bounds": {
-        "x": 288.0,
-        "y": 111.0,
-        "w": 955.0,
-        "h": 31.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10163185934306109186",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 288.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10229199293225332745",
-      "role": "Cell",
-      "label": "repo-commits-more",
-      "bounds": {
-        "x": 401.0,
-        "y": 288.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10247838157648691065",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 588.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10251380739079414606",
-      "role": "Cell",
-      "label": "1.0 s",
-      "bounds": {
-        "x": 846.0,
-        "y": -244.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10438926328846264081",
-      "role": "Row",
-      "label": "HH:MM:SS, pr-threads, fixture-user/beacon#48, pr-page, view-shown, 200 OK, 8 points, 684 ms, 3 ms, 20 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 618.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10504040589855407073",
-      "role": "Group",
-      "label": null,
-      "bounds": {
-        "x": 0.0,
-        "y": 0.0,
-        "w": 1276.0,
-        "h": 773.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10541599062376244688",
-      "role": "Cell",
-      "label": "2.0 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -244.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10561924363000207504",
-      "role": "Cell",
-      "label": "4.0 s",
-      "bounds": {
-        "x": 1030.0,
         "y": -124.0,
         "w": 92.0,
         "h": 29.0
@@ -2456,254 +116,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "10653952588247371860",
-      "role": "Cell",
-      "label": "568 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 258.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10660532219362323526",
-      "role": "Cell",
-      "label": "repo-commits",
-      "bounds": {
-        "x": 401.0,
-        "y": 498.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10722401395414625880",
-      "role": "Cell",
-      "label": "repo-pulls",
-      "bounds": {
-        "x": 401.0,
-        "y": 558.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10779174501933609413",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 618.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10834513746264126060",
-      "role": "Link",
-      "label": "Home",
-      "bounds": {
-        "x": 374.0,
-        "y": 23.0,
-        "w": 38.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10858711118420649294",
-      "role": "Row",
-      "label": "HH:MM:SS, notifications, —, service-tick, poll, 304 Not modified, free (304), 225 ms, 3 ms, —",
-      "bounds": {
-        "x": 289.0,
-        "y": 528.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10912173805416947711",
-      "role": "Cell",
-      "label": "notification-page",
-      "bounds": {
-        "x": 644.0,
-        "y": 348.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10912235949752488042",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -64.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10922987408305467767",
-      "role": "Cell",
-      "label": "bootstrap",
-      "bounds": {
-        "x": 733.0,
-        "y": 678.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11025597101820987379",
-      "role": "Cell",
-      "label": "833 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 228.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11031043485236433163",
-      "role": "Cell",
-      "label": "482 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 558.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11132046153035552317",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 522.0,
-        "y": 678.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11150034995672968325",
-      "role": "Cell",
-      "label": "9 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 318.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11156618835057839763",
-      "role": "Button",
-      "label": "Sort by Operation",
-      "bounds": {
-        "x": 732.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11202508880349057160",
-      "role": "Cell",
-      "label": "22",
-      "bounds": {
-        "x": 754.0,
-        "y": -274.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11211057202682352615",
-      "role": "Cell",
-      "label": "304 Not modified",
-      "bounds": {
-        "x": 817.0,
-        "y": 528.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11227239128845540669",
-      "role": "Cell",
-      "label": "2.3 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -184.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11278495908062143371",
-      "role": "Row",
-      "label": "HH:MM:SS, card-totals, —, home-card, view-shown, 200 OK, 2 points, 496 ms, 4 ms, 2 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 438.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11282228881087553457",
-      "role": "Cell",
-      "label": "3.8 s",
-      "bounds": {
-        "x": 1021.0,
-        "y": 648.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11447690740305500471",
+      "accesskit_id": "701288646340426839",
       "role": "TreeItem",
       "label": "GitHub",
       "bounds": {
@@ -2716,258 +129,11 @@
       "focused": false
     },
     {
-      "accesskit_id": "11488124014480563186",
+      "accesskit_id": "708629760129661255",
       "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 558.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11546205333798591089",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 1161.0,
-        "y": 528.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11552552952226228070",
-      "role": "Tab",
-      "label": "90d",
-      "bounds": {
-        "x": 1158.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11590870970808598433",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 648.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11698280697703637448",
-      "role": "Row",
-      "label": "HH:MM:SS, thread-detail, fixture-user/compass, notification-page, view-shown, 304 Not modified, free (304), 291 ms, 29 ms, —",
-      "bounds": {
-        "x": 289.0,
-        "y": 348.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11825800225053740706",
-      "role": "Cell",
-      "label": "496 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 438.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11840685687373904081",
-      "role": "Button",
-      "label": "Sort by p90",
-      "bounds": {
-        "x": 1008.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11849513116544998237",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -274.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11972337741867722147",
-      "role": "Tab",
-      "label": "24h",
-      "bounds": {
-        "x": 1013.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12003133041823675510",
-      "role": "Cell",
-      "label": "1.1 s",
+      "label": "7.0 s",
       "bounds": {
         "x": 1030.0,
-        "y": 26.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12036930449047706022",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 498.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12053834786584490934",
-      "role": "Cell",
-      "label": "pr-threads",
-      "bounds": {
-        "x": 401.0,
-        "y": 618.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12055599955564105583",
-      "role": "Tab",
-      "label": "GraphQL",
-      "bounds": {
-        "x": 464.0,
-        "y": -858.0,
-        "w": 80.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12065993379202921140",
-      "role": "ColumnHeader",
-      "label": "Size",
-      "bounds": {
-        "x": 1161.0,
-        "y": 198.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12065996693561198529",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 618.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12118065487345131525",
-      "role": "Row",
-      "label": "HH:MM:SS, pr-detail, fixture-user/beacon#47, pr-page, view-shown, 200 OK, 10 points, 568 ms, 19 ms, 60 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 258.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12140708217217747726",
-      "role": "Button",
-      "label": "Sort by Time",
-      "bounds": {
-        "x": 379.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12176528835713651177",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 522.0,
-        "y": 528.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12249926617694398415",
-      "role": "Cell",
-      "label": "4 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 468.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12303663128738739857",
-      "role": "Cell",
-      "label": "3.0 s",
-      "bounds": {
-        "x": 938.0,
         "y": -274.0,
         "w": 92.0,
         "h": 29.0
@@ -2976,1112 +142,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "12307069665636712269",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 558.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12386398174582831218",
-      "role": "Cell",
-      "label": "291 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 348.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12416909119574423557",
-      "role": "Cell",
-      "label": "669 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -154.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12425647595349047049",
-      "role": "Cell",
-      "label": "2 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 408.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12461682225366707565",
-      "role": "Group",
-      "label": "At a glance",
-      "bounds": {
-        "x": 288.0,
-        "y": -770.0,
-        "w": 955.0,
-        "h": 120.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12485778168844415217",
-      "role": "ColumnHeader",
-      "label": "Cost",
-      "bounds": {
-        "x": 937.0,
-        "y": 198.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12549418164972651632",
-      "role": "Cell",
-      "label": "55 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 498.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12572306947224346918",
-      "role": "Cell",
-      "label": "pr-page",
-      "bounds": {
-        "x": 644.0,
-        "y": 648.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12646700180416047955",
-      "role": "Cell",
-      "label": "repo-commits",
-      "bounds": {
-        "x": 289.0,
-        "y": -4.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12705518551142985129",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -184.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12782369444481205663",
-      "role": "Button",
-      "label": "Back",
-      "bounds": {
-        "x": 312.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12824775069600920908",
-      "role": "Button",
-      "label": "Sort by Surface",
-      "bounds": {
-        "x": 711.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12901812050754698005",
-      "role": "Group",
-      "label": "GraphQL: p90 1.4 s, 619 ms p50, 727 requests",
-      "bounds": {
-        "x": 448.0,
-        "y": -769.0,
-        "w": 159.0,
-        "h": 118.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12905562958485909294",
-      "role": "ColumnHeader",
-      "label": "Surface",
-      "bounds": {
-        "x": 644.0,
-        "y": 198.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "12937022686088501566",
-      "role": "Cell",
-      "label": "1.7%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -34.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13146189939781343535",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": -4.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13151485935094880612",
-      "role": "ColumnHeader",
-      "label": "Error rate",
-      "bounds": {
-        "x": 1122.0,
-        "y": -304.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13227480726034488213",
-      "role": "Cell",
-      "label": "repo-pulls",
-      "bounds": {
-        "x": 401.0,
-        "y": 588.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13325347748127403371",
-      "role": "ColumnHeader",
-      "label": "Time",
-      "bounds": {
-        "x": 289.0,
-        "y": 198.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13379103068949530988",
-      "role": "Cell",
-      "label": "11 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 318.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13460365343519204478",
-      "role": "TreeItem",
-      "label": "Home",
-      "bounds": {
-        "x": 29.0,
-        "y": 89.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13508841921916985226",
-      "role": "Button",
-      "label": "Sort by Cost",
-      "bounds": {
-        "x": 999.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13571270724736374689",
-      "role": "ColumnHeader",
-      "label": "p50",
-      "bounds": {
-        "x": 846.0,
-        "y": -304.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13573312146739392893",
-      "role": "TreeItem",
-      "label": "Settings",
-      "bounds": {
-        "x": 29.0,
-        "y": 201.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13628144121908929144",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 588.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13819135869126476037",
-      "role": "Cell",
-      "label": "repo-commits-more",
-      "bounds": {
-        "x": 289.0,
-        "y": 26.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13841330106531118975",
-      "role": "Cell",
-      "label": "225 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 528.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13866278227838514174",
-      "role": "Cell",
-      "label": "10 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 468.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "13909069196693355500",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 438.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14015836306070292158",
-      "role": "Cell",
-      "label": "4 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 498.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14085552158525513816",
-      "role": "Row",
-      "label": "pr-files, 49, 486 ms, 930 ms, 3.5 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": 56.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14119895840315340942",
-      "role": "Cell",
-      "label": "333 ms",
-      "bounds": {
-        "x": 1021.0,
-        "y": 678.0,
-        "w": 76.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14192908774233049544",
-      "role": "Button",
-      "label": "Sort by Size",
-      "bounds": {
-        "x": 1203.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14224072375786408127",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 318.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14505336948167007893",
-      "role": "Row",
-      "label": "session-inventory, 58, 557 ms, 1.0 s, 1.7 s, 1.7%",
-      "bounds": {
-        "x": 289.0,
-        "y": -34.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14549877025544672289",
-      "role": "Cell",
-      "label": "repo-pulls",
-      "bounds": {
-        "x": 401.0,
-        "y": 468.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14696269597416184729",
-      "role": "Cell",
-      "label": "8 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 618.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14730651949851185392",
-      "role": "Cell",
-      "label": "60 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 258.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14754881779301753740",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 348.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14756009325488505035",
-      "role": "Cell",
-      "label": "fixture-user/compass",
-      "bounds": {
-        "x": 522.0,
-        "y": 378.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14827308839218068028",
-      "role": "Cell",
-      "label": "repo-issues",
-      "bounds": {
-        "x": 401.0,
-        "y": 228.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14893331967091843017",
-      "role": "Cell",
-      "label": "pr-mutation",
-      "bounds": {
-        "x": 289.0,
-        "y": -184.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14925121737808501970",
-      "role": "Row",
-      "label": "pr-threads, 48, 621 ms, 1.4 s, 4.0 s, 0%",
-      "bounds": {
-        "x": 289.0,
-        "y": -124.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14946464648739646899",
-      "role": "Cell",
-      "label": "486 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": 56.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14973093811896854826",
-      "role": "Cell",
-      "label": "issue-detail",
-      "bounds": {
-        "x": 289.0,
-        "y": -64.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14995225413956059771",
-      "role": "Cell",
-      "label": "29 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 348.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "14999966288764542968",
-      "role": "Cell",
-      "label": "poll",
-      "bounds": {
-        "x": 733.0,
-        "y": 528.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15038395605853774738",
-      "role": "Cell",
-      "label": "739 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -214.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15153469484377691344",
-      "role": "Status",
-      "label": "1,071 requests · as of MMM D, HH:MM · history from MMM D, HH:MM",
-      "bounds": {
-        "x": 288.0,
-        "y": 105.0,
-        "w": 955.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15176671698831670880",
-      "role": "Cell",
-      "label": "1.8 s",
-      "bounds": {
-        "x": 846.0,
-        "y": -274.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15285443737274974237",
-      "role": "Cell",
-      "label": "—",
-      "bounds": {
-        "x": 1161.0,
-        "y": 348.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15344906527382887183",
-      "role": "Row",
-      "label": "repo-pulls, 136, 739 ms, 1.6 s, 4.1 s, 0.7%",
-      "bounds": {
-        "x": 289.0,
-        "y": -214.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15379096719053735387",
-      "role": "Cell",
-      "label": "1.5 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -154.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15380129928879656113",
-      "role": "Button",
-      "label": "GitHub API: REST: no response yet; GraphQL: no response yet; session: N requests (N GraphQL, N REST, N auth)",
-      "bounds": {
-        "x": 1090.0,
-        "y": 730.0,
-        "w": 129.0,
-        "h": 20.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15474313075481117969",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 228.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15506564419346815421",
-      "role": "Cell",
-      "label": "1.0 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -34.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15515526474944752143",
-      "role": "Cell",
-      "label": "21 ms",
-      "bounds": {
-        "x": 1097.0,
-        "y": 408.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15604986220659775191",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 588.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15643533427356915413",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 498.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15702351798150961451",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 318.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15706862493938353981",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 288.0,
-        "y": 65.0,
-        "w": 163.0,
-        "h": 32.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15768266737646415462",
-      "role": "Cell",
-      "label": "1.6 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -214.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15886595837164326356",
-      "role": "Button",
-      "label": "Forward",
-      "bounds": {
-        "x": 338.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15903710379067218084",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 378.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "15928463087674859589",
-      "role": "Cell",
-      "label": "repo-view",
-      "bounds": {
-        "x": 644.0,
-        "y": 228.0,
-        "w": 89.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16111330245795627196",
-      "role": "Cell",
-      "label": "34 KB",
-      "bounds": {
-        "x": 1161.0,
-        "y": 648.0,
-        "w": 64.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16143023186722210993",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 498.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16145770242066461361",
-      "role": "Cell",
-      "label": "23",
-      "bounds": {
-        "x": 754.0,
-        "y": 26.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16292803015172019451",
-      "role": "Tab",
-      "label": "Requests",
-      "bounds": {
-        "x": 364.0,
-        "y": 65.0,
-        "w": 83.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": true
-    },
-    {
-      "accesskit_id": "16306891106951055706",
-      "role": "Cell",
-      "label": "200 OK",
-      "bounds": {
-        "x": 817.0,
-        "y": 408.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16307984493655118568",
-      "role": "Row",
-      "label": "HH:MM:SS, session-inventory, —, module-home, bootstrap, 200 OK, 3 points, 333 ms, 10 ms, 22 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 678.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16344087468788565351",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 357.0,
-        "y": -858.0,
-        "w": 302.0,
-        "h": 32.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16375317871256541723",
-      "role": "Button",
-      "label": "Refresh",
-      "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16403589542068400673",
-      "role": "Cell",
-      "label": "621 ms",
-      "bounds": {
-        "x": 846.0,
-        "y": -124.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16551206616570024957",
-      "role": "Cell",
-      "label": "4 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 378.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16658681941857904658",
-      "role": "Group",
-      "label": "Request log",
-      "bounds": {
-        "x": 288.0,
-        "y": 166.0,
-        "w": 955.0,
-        "h": 541.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16697120585987766105",
-      "role": "Cell",
-      "label": "5 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 588.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16698708412780674693",
-      "role": "Group",
-      "label": "Usage view: Requests",
-      "bounds": {
-        "x": 288.0,
-        "y": 65.0,
-        "w": 163.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16718708422717007706",
-      "role": "Cell",
-      "label": "304 Not modified",
-      "bounds": {
-        "x": 817.0,
-        "y": 348.0,
-        "w": 120.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16727769283296612645",
-      "role": "Row",
-      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 5 points, 603 ms, 28 ms, 15 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 588.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16815969116067343495",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 528.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16884140246633222445",
-      "role": "Cell",
-      "label": "0%",
-      "bounds": {
-        "x": 1122.0,
-        "y": 56.0,
-        "w": 104.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "16961573492136621685",
-      "role": "Cell",
-      "label": "1.7 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -34.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17015075395504813461",
-      "role": "Group",
-      "label": "p90 duration over time",
-      "bounds": {
-        "x": 288.0,
-        "y": -626.0,
-        "w": 955.0,
-        "h": 266.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17028952746768195689",
-      "role": "Cell",
-      "label": "session-inventory",
-      "bounds": {
-        "x": 289.0,
-        "y": -34.0,
-        "w": 465.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17124611205854593922",
+      "accesskit_id": "757334165943766794",
       "role": "Cell",
       "label": "free (304)",
       "bounds": {
@@ -4094,228 +155,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "17147554072870997858",
-      "role": "Row",
-      "label": "HH:MM:SS, repo-commits, fixture-user/compass, repo-view, view-shown, 200 OK, 4 points, 342 ms, 55 ms, 23 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 498.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17177656489562112915",
+      "accesskit_id": "792698340201087788",
       "role": "Cell",
-      "label": "949 ms",
+      "label": "0%",
       "bounds": {
-        "x": 938.0,
-        "y": -4.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17236586409551424183",
-      "role": "Button",
-      "label": "Sort by Requests",
-      "bounds": {
-        "x": 824.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17241556415874069145",
-      "role": "Group",
-      "label": "By operation",
-      "bounds": {
-        "x": 288.0,
-        "y": -336.0,
-        "w": 955.0,
-        "h": 423.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17309405917288518455",
-      "role": "Cell",
-      "label": "8 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 648.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17385443968571232704",
-      "role": "Cell",
-      "label": "view-shown",
-      "bounds": {
-        "x": 733.0,
-        "y": 648.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17472502120960431947",
-      "role": "Cell",
-      "label": "13",
-      "bounds": {
-        "x": 754.0,
+        "x": 1122.0,
         "y": -184.0,
-        "w": 92.0,
+        "w": 104.0,
         "h": 29.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "17525270560045271050",
-      "role": "Cell",
-      "label": "2 points",
-      "bounds": {
-        "x": 937.0,
-        "y": 438.0,
-        "w": 84.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17551290595647113722",
-      "role": "Cell",
-      "label": "1.4 s",
-      "bounds": {
-        "x": 938.0,
-        "y": -124.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17560059132175307987",
-      "role": "Cell",
-      "label": "thread-detail",
-      "bounds": {
-        "x": 401.0,
-        "y": 348.0,
-        "w": 121.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17567338862512491935",
-      "role": "Row",
-      "label": "HH:MM:SS, pr-threads, fixture-user/beacon#12, pr-page, view-shown, 200 OK, 2 points, 4.0 s, 21 ms, 7 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 408.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17642666102125021607",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 966.0,
-        "y": 65.0,
-        "w": 245.0,
-        "h": 32.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17670165617604686733",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 378.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17841395906676576634",
-      "role": "Tab",
-      "label": "30d",
-      "bounds": {
-        "x": 1107.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17886640260443436423",
-      "role": "Group",
-      "label": "Transport: All",
-      "bounds": {
-        "x": 357.0,
-        "y": -858.0,
-        "w": 302.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17890165214099819339",
-      "role": "Cell",
-      "label": "HH:MM:SS",
-      "bounds": {
-        "x": 289.0,
-        "y": 318.0,
-        "w": 112.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17920653261867488501",
-      "role": "Button",
-      "label": "Sort by Max",
-      "bounds": {
-        "x": 1100.0,
-        "y": -298.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "17924658120372960070",
+      "accesskit_id": "874741075458606309",
       "role": "Tab",
       "label": "local",
       "bounds": {
@@ -4328,20 +181,59 @@
       "focused": false
     },
     {
-      "accesskit_id": "17951579293269599957",
-      "role": "Grid",
-      "label": null,
+      "accesskit_id": "917341815587374243",
+      "role": "Cell",
+      "label": "949 ms",
       "bounds": {
-        "x": 288.0,
-        "y": 197.0,
-        "w": 955.0,
-        "h": 510.0
+        "x": 1021.0,
+        "y": 378.0,
+        "w": 76.0,
+        "h": 29.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "17957459236737868594",
+      "accesskit_id": "1063805241039702554",
+      "role": "Group",
+      "label": "GraphQL: p90 1.4 s, 619 ms p50, 727 requests",
+      "bounds": {
+        "x": 448.0,
+        "y": -769.0,
+        "w": 159.0,
+        "h": 118.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1128414549771155332",
+      "role": "Cell",
+      "label": "22",
+      "bounds": {
+        "x": 754.0,
+        "y": -274.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1177118955585260871",
+      "role": "Cell",
+      "label": "service-tick",
+      "bounds": {
+        "x": 644.0,
+        "y": 528.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1212483129842581865",
       "role": "Cell",
       "label": "1.1 s",
       "bounds": {
@@ -4354,98 +246,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "17969927058837722284",
+      "accesskit_id": "1272746830152432025",
       "role": "Cell",
-      "label": "HH:MM:SS",
+      "label": "0%",
       "bounds": {
-        "x": 289.0,
-        "y": 438.0,
-        "w": 112.0,
+        "x": 1122.0,
+        "y": 56.0,
+        "w": 104.0,
         "h": 29.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "17987123652153986012",
-      "role": "Row",
-      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 11 points, 542 ms, —, 9 KB",
-      "bounds": {
-        "x": 289.0,
-        "y": 318.0,
-        "w": 953.0,
-        "h": 30.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18020188094391353430",
-      "role": "Cell",
-      "label": "4.1 s",
-      "bounds": {
-        "x": 1030.0,
-        "y": -214.0,
-        "w": 92.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18074687497992549444",
-      "role": "ComboBox",
-      "label": "Group by",
-      "bounds": {
-        "x": 354.0,
-        "y": -818.0,
-        "w": 150.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18220675791711332146",
-      "role": "Button",
-      "label": "Sort by Operation",
-      "bounds": {
-        "x": 500.0,
-        "y": 204.0,
-        "w": 16.0,
-        "h": 16.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18260341320899547408",
-      "role": "Cell",
-      "label": "fixture-user/beacon#48",
-      "bounds": {
-        "x": 522.0,
-        "y": 618.0,
-        "w": 122.0,
-        "h": 29.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18261180696318070711",
-      "role": "Tab",
-      "label": "1h",
-      "bounds": {
-        "x": 970.0,
-        "y": 65.0,
-        "w": 41.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "18344442910014454147",
+      "accesskit_id": "1294525865100100386",
       "role": "Tab",
       "label": "REST",
       "bounds": {
@@ -4458,12 +272,38 @@
       "focused": false
     },
     {
-      "accesskit_id": "18354836333653269704",
-      "role": "ColumnHeader",
-      "label": "Queue",
+      "accesskit_id": "1307378257007665109",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": 26.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1337126605161759456",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 378.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1488385429254186490",
+      "role": "Cell",
+      "label": "—",
       "bounds": {
         "x": 1097.0,
-        "y": 198.0,
+        "y": 318.0,
         "w": 64.0,
         "h": 29.0
       },
@@ -4471,25 +311,142 @@
       "focused": false
     },
     {
-      "accesskit_id": "18371451918428087409",
-      "role": "Group",
-      "label": "Range: 24h",
+      "accesskit_id": "1596903745226754948",
+      "role": "Cell",
+      "label": "HH:MM:SS",
       "bounds": {
-        "x": 966.0,
-        "y": 65.0,
-        "w": 245.0,
-        "h": 32.0
+        "x": 289.0,
+        "y": 528.0,
+        "w": 112.0,
+        "h": 29.0
       },
-      "focusable": true,
+      "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "18406908441795480089",
+      "accesskit_id": "1692531619793926102",
+      "role": "Cell",
+      "label": "486 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": 56.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1727163046649159186",
+      "role": "Cell",
+      "label": "505 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": 26.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1756911394803253533",
+      "role": "Cell",
+      "label": "repo-commits",
+      "bounds": {
+        "x": 401.0,
+        "y": 378.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1843057696484265226",
+      "role": "Cell",
+      "label": "333 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 678.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1908170218828571703",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 318.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "1971239276364193168",
+      "role": "Cell",
+      "label": "1.7 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -34.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2087133926132190344",
+      "role": "Cell",
+      "label": "20 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 618.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2186877875398838769",
+      "role": "Cell",
+      "label": "833 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 228.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2262842486058650439",
+      "role": "Cell",
+      "label": "bootstrap",
+      "bounds": {
+        "x": 733.0,
+        "y": 678.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2263017468086186172",
       "role": "Row",
-      "label": "HH:MM:SS, repo-issues, fixture-user/atlas, repo-view, view-shown, 200 OK, 4 points, 833 ms, 22 ms, 28 KB",
+      "label": "pr-files, 49, 486 ms, 930 ms, 3.5 s, 0%",
       "bounds": {
         "x": 289.0,
-        "y": 228.0,
+        "y": 56.0,
         "w": 953.0,
         "h": 30.0
       },
@@ -4497,7 +454,501 @@
       "focused": false
     },
     {
-      "accesskit_id": "18407249081023959305",
+      "accesskit_id": "2327955008470065780",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 318.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2391024066005687245",
+      "role": "Cell",
+      "label": "58",
+      "bounds": {
+        "x": 754.0,
+        "y": -34.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2475217966218909303",
+      "role": "Button",
+      "label": "Sort by Operation",
+      "bounds": {
+        "x": 732.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2506918715773684421",
+      "role": "Cell",
+      "label": "8 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 618.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2542282890031005415",
+      "role": "Cell",
+      "label": "1.0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -94.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2574108959727576058",
+      "role": "Cell",
+      "label": "10 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 468.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2606662665040332846",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 228.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2682627275700144516",
+      "role": "Cell",
+      "label": "session-inventory",
+      "bounds": {
+        "x": 401.0,
+        "y": 678.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2682802257727680249",
+      "role": "Row",
+      "label": "session-inventory, 58, 557 ms, 1.0 s, 1.7 s, 1.7%",
+      "bounds": {
+        "x": 289.0,
+        "y": -34.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2717646686352251980",
+      "role": "Button",
+      "label": "Sort by Time",
+      "bounds": {
+        "x": 379.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2774135849623346958",
+      "role": "Tab",
+      "label": "90d",
+      "bounds": {
+        "x": 1158.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2926703505415178498",
+      "role": "Cell",
+      "label": "pr-page",
+      "bounds": {
+        "x": 644.0,
+        "y": 618.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2962067679672499492",
+      "role": "Cell",
+      "label": "587 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -94.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "2993893749369070135",
+      "role": "Cell",
+      "label": "4 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 468.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3026447454681826923",
+      "role": "Cell",
+      "label": "repo-issues",
+      "bounds": {
+        "x": 401.0,
+        "y": 228.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3077962329440496668",
+      "role": "Cell",
+      "label": "482 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 558.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3102587047369174326",
+      "role": "Row",
+      "label": "pr-threads, 48, 621 ms, 1.4 s, 4.0 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -124.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3122075329248998077",
+      "role": "Cell",
+      "label": "2.0 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -244.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3159284818534973621",
+      "role": "Button",
+      "label": "Sort by p90",
+      "bounds": {
+        "x": 1008.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3193920639197732171",
+      "role": "Tab",
+      "label": "24h",
+      "bounds": {
+        "x": 1013.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3206143909320424610",
+      "role": "Cell",
+      "label": "10 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -154.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3237969979016995253",
+      "role": "Cell",
+      "label": "21 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 408.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3322038559088421786",
+      "role": "Cell",
+      "label": "23 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 498.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3346488295056672575",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 618.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3354672123601284969",
+      "role": "Row",
+      "label": null,
+      "bounds": {
+        "x": 289.0,
+        "y": -304.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3401713538735425162",
+      "role": "Button",
+      "label": "Sort by Surface",
+      "bounds": {
+        "x": 711.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3413678539010564212",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 468.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3497747119081990745",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 558.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3522371837010668403",
+      "role": "Row",
+      "label": "repo-pulls, 136, 739 ms, 1.6 s, 4.1 s, 0.7%",
+      "bounds": {
+        "x": 289.0,
+        "y": -214.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3541860118890492154",
+      "role": "Cell",
+      "label": "pr-detail",
+      "bounds": {
+        "x": 289.0,
+        "y": -244.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3625928698961918687",
+      "role": "Cell",
+      "label": "75",
+      "bounds": {
+        "x": 754.0,
+        "y": -154.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3657754768658489330",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 408.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3741823348729915863",
+      "role": "Cell",
+      "label": "4 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 498.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3833463328652058289",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 468.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3901830998373523312",
+      "role": "Cell",
+      "label": "291 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 348.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "3917531908723484822",
+      "role": "Cell",
+      "label": "repo-pulls",
+      "bounds": {
+        "x": 401.0,
+        "y": 558.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4077539558299983407",
+      "role": "Cell",
+      "label": "fixture-user/beacon#12",
+      "bounds": {
+        "x": 522.0,
+        "y": 408.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4085780391051489480",
+      "role": "Button",
+      "label": "Sort by Cost",
+      "bounds": {
+        "x": 999.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4145907228021448430",
       "role": "Cell",
       "label": "9 KB",
       "bounds": {
@@ -4510,13 +961,3562 @@
       "focused": false
     },
     {
-      "accesskit_id": "18442975050747900326",
+      "accesskit_id": "4152116067720596078",
+      "role": "ColumnHeader",
+      "label": "Error rate",
+      "bounds": {
+        "x": 1122.0,
+        "y": -304.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4161608138371409940",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 498.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4321615787947908525",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 348.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4565692017662942507",
+      "role": "Cell",
+      "label": "1 point",
+      "bounds": {
+        "x": 937.0,
+        "y": 288.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4571900857362090155",
+      "role": "ColumnHeader",
+      "label": "p50",
+      "bounds": {
+        "x": 846.0,
+        "y": -304.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4581392928012904017",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 498.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4633977059851356122",
+      "role": "ComboBox",
+      "label": "Then by",
+      "bounds": {
+        "x": 570.0,
+        "y": -818.0,
+        "w": 150.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4741400577589402602",
+      "role": "Cell",
+      "label": "thread-detail",
+      "bounds": {
+        "x": 401.0,
+        "y": 348.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4760913131154706478",
+      "role": "Cell",
+      "label": "1.6 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -214.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4769847243367553798",
+      "role": "Button",
+      "label": "Sort by Size",
+      "bounds": {
+        "x": 1203.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4827546879270414295",
+      "role": "Cell",
+      "label": "3.8 s",
+      "bounds": {
+        "x": 1021.0,
+        "y": 648.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4846969546111168594",
+      "role": "ColumnHeader",
+      "label": "Duration",
+      "bounds": {
+        "x": 1021.0,
+        "y": 198.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4985476807304436584",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 288.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5071446857421544187",
+      "role": "Cell",
+      "label": "60 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 258.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5071623108918339413",
+      "role": "Cell",
+      "label": "15 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 588.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5180697920796200555",
+      "role": "Cell",
+      "label": "repo-pulls",
+      "bounds": {
+        "x": 289.0,
+        "y": -214.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5182775642338676851",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -4.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5199125053136897193",
+      "role": "Row",
+      "label": "HH:MM:SS, pr-threads, fixture-user/beacon#48, pr-page, view-shown, 200 OK, 8 points, 684 ms, 3 ms, 20 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 618.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5247331668844799508",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 648.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5266754335752662671",
+      "role": "ColumnHeader",
+      "label": "Trigger",
+      "bounds": {
+        "x": 733.0,
+        "y": 198.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5405261596878821797",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 288.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5491231647063038264",
+      "role": "Cell",
+      "label": "10 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 258.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5491407898559833490",
+      "role": "Cell",
+      "label": "5 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 588.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5547435707092783068",
+      "role": "Tab",
+      "label": "Budget",
+      "bounds": {
+        "x": 292.0,
+        "y": 65.0,
+        "w": 70.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5602560431980170928",
+      "role": "Cell",
+      "label": "426 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -4.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5618909842778391270",
+      "role": "Row",
+      "label": "HH:MM:SS, notifications, —, service-tick, poll, 304 Not modified, free (304), 225 ms, 3 ms, —",
+      "bounds": {
+        "x": 289.0,
+        "y": 528.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5651415548136332075",
+      "role": "Cell",
+      "label": "496 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 438.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5667116458486293585",
+      "role": "Cell",
+      "label": "pr-detail",
+      "bounds": {
+        "x": 401.0,
+        "y": 648.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5686539125394156748",
+      "role": "ColumnHeader",
+      "label": "Operation",
+      "bounds": {
+        "x": 401.0,
+        "y": 198.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5784618430693637026",
+      "role": "Button",
+      "label": "Refresh",
+      "bounds": {
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5846636661695204910",
+      "role": "Cell",
+      "label": "3.3 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -64.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5911016436704532341",
+      "role": "Cell",
+      "label": "pr-page",
+      "bounds": {
+        "x": 644.0,
+        "y": 258.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5911192688201327567",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 588.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6038694632352776483",
+      "role": "Row",
+      "label": "HH:MM:SS, card-totals, —, home-card, view-shown, 200 OK, 2 points, 496 ms, 4 ms, 2 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 438.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6048633450728440972",
+      "role": "Group",
+      "label": "Transport: All",
+      "bounds": {
+        "x": 357.0,
+        "y": -858.0,
+        "w": 302.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6071200337777826152",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 438.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6187455335493452692",
+      "role": "TabList",
+      "label": null,
+      "bounds": {
+        "x": 288.0,
+        "y": 65.0,
+        "w": 163.0,
+        "h": 32.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6266421451336698987",
+      "role": "Cell",
+      "label": "43",
+      "bounds": {
+        "x": 754.0,
+        "y": -64.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6330801226346026418",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 258.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6330977477842821644",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 588.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6458479421994270560",
+      "role": "Row",
+      "label": "HH:MM:SS, thread-detail, fixture-user/compass, notification-page, view-shown, 304 Not modified, free (304), 291 ms, 29 ms, —",
+      "bounds": {
+        "x": 289.0,
+        "y": 348.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6490985127419320229",
+      "role": "Cell",
+      "label": "card-totals",
+      "bounds": {
+        "x": 401.0,
+        "y": 438.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6510497680984624105",
+      "role": "Cell",
+      "label": "1.4 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -124.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6626392330752621281",
+      "role": "Cell",
+      "label": "3 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 528.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6671075323698179766",
+      "role": "Button",
+      "label": "Toggle sidebar",
+      "bounds": {
+        "x": 280.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6786399980396228730",
+      "role": "Cell",
+      "label": "9 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 378.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6865510780827497741",
+      "role": "Label",
+      "label": "Step chart of p90 duration per hourly bucket, 24 buckets; highest 2.3 s in HH:MM–HH:MM",
+      "bounds": {
+        "x": 288.0,
+        "y": -560.0,
+        "w": 955.0,
+        "h": 200.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6878264211635764637",
+      "role": "Row",
+      "label": "HH:MM:SS, pr-detail, fixture-user/beacon#47, pr-page, view-shown, 200 OK, 10 points, 568 ms, 19 ms, 60 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 258.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6930282470626118182",
+      "role": "Cell",
+      "label": "pr-threads",
+      "bounds": {
+        "x": 289.0,
+        "y": -124.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6992480179402027671",
+      "role": "ListItem",
+      "label": "Usage",
+      "bounds": {
+        "x": 438.0,
+        "y": 23.0,
+        "w": 39.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "6997472714580009819",
+      "role": "Cell",
+      "label": "3.0 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -274.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7046177120394115358",
+      "role": "Cell",
+      "label": "304 Not modified",
+      "bounds": {
+        "x": 817.0,
+        "y": 528.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7081541294651436352",
+      "role": "Cell",
+      "label": "2.3 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -184.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7163584029908954873",
+      "role": "Tab",
+      "label": "auth",
+      "bounds": {
+        "x": 546.0,
+        "y": -858.0,
+        "w": 53.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7206184770037722807",
+      "role": "Cell",
+      "label": "4 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 378.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7417257504221503896",
+      "role": "Cell",
+      "label": "check-log",
+      "bounds": {
+        "x": 289.0,
+        "y": -274.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7438039955426866131",
+      "role": "Group",
+      "label": "Errors: 11, 4xx, 5xx and network",
+      "bounds": {
+        "x": 1083.0,
+        "y": -769.0,
+        "w": 159.0,
+        "h": 95.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7465961910035609435",
+      "role": "Cell",
+      "label": "—",
+      "bounds": {
+        "x": 522.0,
+        "y": 528.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7501326084292930429",
+      "role": "Cell",
+      "label": "13",
+      "bounds": {
+        "x": 754.0,
+        "y": -184.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7561589784602780589",
+      "role": "Cell",
+      "label": "3.5 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": 56.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7583368819550448950",
+      "role": "Tab",
+      "label": "All",
+      "bounds": {
+        "x": 361.0,
+        "y": -858.0,
+        "w": 41.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7596221211458013673",
+      "role": "Cell",
+      "label": "1.1 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": 26.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7625969559612108020",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 378.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7712115861293119713",
+      "role": "Cell",
+      "label": "22 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 678.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7777228383704535054",
+      "role": "Cell",
+      "label": "542 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 318.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7956133272275893391",
+      "role": "Group",
+      "label": "local: —, no requests",
+      "bounds": {
+        "x": 765.0,
+        "y": -769.0,
+        "w": 159.0,
+        "h": 95.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7963265209957631601",
+      "role": "Group",
+      "label": "Diagnostics",
+      "bounds": {
+        "x": 288.0,
+        "y": 111.0,
+        "w": 955.0,
+        "h": 31.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "7981374574244274666",
+      "role": "Cell",
+      "label": "49",
+      "bounds": {
+        "x": 754.0,
+        "y": 56.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8016006001099507750",
+      "role": "Cell",
+      "label": "23",
+      "bounds": {
+        "x": 754.0,
+        "y": 26.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8045754349253602097",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 378.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8055936040207693256",
+      "role": "Cell",
+      "label": "28 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 228.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8131900650934613790",
+      "role": "Cell",
+      "label": "3 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 678.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8168395769437435086",
+      "role": "Group",
+      "label": "auth: —, no requests",
+      "bounds": {
+        "x": 607.0,
+        "y": -769.0,
+        "w": 158.0,
+        "h": 95.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8197013173278920267",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 318.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8260082230814541732",
+      "role": "Cell",
+      "label": "1.0 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -34.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8375976880582538908",
+      "role": "Cell",
+      "label": "3 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 618.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8475720829849187333",
+      "role": "Cell",
+      "label": "4 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 228.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8551685440508999003",
+      "role": "Cell",
+      "label": "module-home",
+      "bounds": {
+        "x": 644.0,
+        "y": 678.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8551860422536534736",
+      "role": "Row",
+      "label": "repo-commits-more, 23, 505 ms, 943 ms, 1.1 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": 26.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8555185540712493723",
+      "role": "Button",
+      "label": "Sort by Requests",
+      "bounds": {
+        "x": 824.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8616797962920414344",
+      "role": "Cell",
+      "label": "repo-pulls",
+      "bounds": {
+        "x": 401.0,
+        "y": 318.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8679867020456035809",
+      "role": "Cell",
+      "label": "session-inventory",
+      "bounds": {
+        "x": 289.0,
+        "y": -34.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8699065515541274294",
+      "role": "Status",
+      "label": "1,071 requests · as of MMM D, HH:MM · history from MMM D, HH:MM",
+      "bounds": {
+        "x": 288.0,
+        "y": 105.0,
+        "w": 955.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8795761670224032985",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 618.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8797614260845836400",
+      "role": "Button",
+      "label": "Sort by Operation",
+      "bounds": {
+        "x": 500.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8831125844481353979",
+      "role": "Cell",
+      "label": "10 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -94.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8862951914177924622",
+      "role": "Cell",
+      "label": "8 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 468.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8895505619490681410",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 228.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8947020494249351155",
+      "role": "Cell",
+      "label": "31 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 558.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8971470230150493080",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 678.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8971645212178028813",
+      "role": "Row",
+      "label": "issue-detail, 43, 653 ms, 1.1 s, 3.3 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -64.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "8991133494057852564",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -244.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9062978804073695522",
+      "role": "Tab",
+      "label": "30d",
+      "bounds": {
+        "x": 1107.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9079797429690305066",
+      "role": "Button",
+      "label": "Notifications, 0 unread",
+      "bounds": {
+        "x": 1227.0,
+        "y": 728.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9215546459865527062",
+      "role": "Cell",
+      "label": "fixture-user/beacon#48",
+      "bounds": {
+        "x": 522.0,
+        "y": 618.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9239252393028558041",
+      "role": "Button",
+      "label": "Sort by Max",
+      "bounds": {
+        "x": 1100.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9250910634122848056",
+      "role": "Cell",
+      "label": "96",
+      "bounds": {
+        "x": 754.0,
+        "y": -94.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9282736703819418699",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 468.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9315290409132175487",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 228.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9366805283890845232",
+      "role": "Cell",
+      "label": "6 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 558.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9391430001819522890",
+      "role": "Row",
+      "label": "home-prs, 75, 669 ms, 1.5 s, 10 s, 5.3%",
+      "bounds": {
+        "x": 289.0,
+        "y": -154.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9410918283699346641",
+      "role": "Cell",
+      "label": "1.0 s",
+      "bounds": {
+        "x": 846.0,
+        "y": -244.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9450151753945705758",
+      "role": "ComboBox",
+      "label": "Group by",
+      "bounds": {
+        "x": 354.0,
+        "y": -818.0,
+        "w": 150.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9481681113229009582",
+      "role": "Button",
+      "label": "Sort by Trigger",
+      "bounds": {
+        "x": 795.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9482763593648080735",
+      "role": "Tab",
+      "label": "1h",
+      "bounds": {
+        "x": 970.0,
+        "y": 65.0,
+        "w": 41.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9494986863770773174",
+      "role": "Cell",
+      "label": "1.5 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -154.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9526812933467343817",
+      "role": "Cell",
+      "label": "4.0 s",
+      "bounds": {
+        "x": 1021.0,
+        "y": 408.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9610881513538770350",
+      "role": "Cell",
+      "label": "55 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 498.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9671601956258619313",
+      "role": "TreeItem",
+      "label": "Favicon",
+      "bounds": {
+        "x": 29.0,
+        "y": 145.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9702521493460912776",
       "role": "Cell",
       "label": "fixture-user/atlas",
       "bounds": {
         "x": 522.0,
         "y": 468.0,
         "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9770889163182377799",
+      "role": "Cell",
+      "label": "—",
+      "bounds": {
+        "x": 1161.0,
+        "y": 348.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9786590073532339309",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 558.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9811214791393908103",
+      "role": "Row",
+      "label": "pr-detail, 90, 1.0 s, 2.0 s, 4.1 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -244.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9914771653412267251",
+      "role": "Cell",
+      "label": "home-prs",
+      "bounds": {
+        "x": 289.0,
+        "y": -154.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9946597723108837894",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 408.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10026761596488907688",
+      "role": "Grid",
+      "label": null,
+      "bounds": {
+        "x": 288.0,
+        "y": -305.0,
+        "w": 955.0,
+        "h": 392.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10030666303180264427",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 498.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10165747965545073900",
+      "role": "Button",
+      "label": "Sort by Duration",
+      "bounds": {
+        "x": 1082.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10177719410131785980",
+      "role": "TreeItem",
+      "label": "Home",
+      "bounds": {
+        "x": 29.0,
+        "y": 89.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10190673952823871876",
+      "role": "Cell",
+      "label": "free (304)",
+      "bounds": {
+        "x": 937.0,
+        "y": 348.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10206374863173833386",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 558.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10244304443877148779",
+      "role": "Group",
+      "label": "Usage view: Requests",
+      "bounds": {
+        "x": 288.0,
+        "y": 65.0,
+        "w": 163.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10290666213351974395",
+      "role": "TreeItem",
+      "label": "Settings",
+      "bounds": {
+        "x": 29.0,
+        "y": 201.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10366382512750331971",
+      "role": "Cell",
+      "label": "pr-threads",
+      "bounds": {
+        "x": 401.0,
+        "y": 408.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10434750182471796994",
+      "role": "Cell",
+      "label": "6 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 288.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10440959022170944642",
+      "role": "ColumnHeader",
+      "label": "Max",
+      "bounds": {
+        "x": 1030.0,
+        "y": -304.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10450451092821758504",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 498.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10610458742398257089",
+      "role": "Cell",
+      "label": "notification-page",
+      "bounds": {
+        "x": 644.0,
+        "y": 348.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10629971295963560965",
+      "role": "Cell",
+      "label": "0.7%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -214.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10676310724390511791",
+      "role": "Group",
+      "label": "At a glance",
+      "bounds": {
+        "x": 288.0,
+        "y": -770.0,
+        "w": 955.0,
+        "h": 120.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10696605044079268782",
+      "role": "Cell",
+      "label": "34 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 648.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10716027710920023081",
+      "role": "ColumnHeader",
+      "label": "Size",
+      "bounds": {
+        "x": 1161.0,
+        "y": 198.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10854534972113291071",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 288.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10860743811812438719",
+      "role": "ColumnHeader",
+      "label": "Requests",
+      "bounds": {
+        "x": 754.0,
+        "y": -304.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11030243532039751166",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 348.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11049756085605055042",
+      "role": "Cell",
+      "label": "739 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -214.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11068183217945751680",
+      "role": "Row",
+      "label": "HH:MM:SS, session-inventory, —, module-home, bootstrap, 200 OK, 3 points, 333 ms, 10 ms, 22 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 678.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11116389833720762859",
+      "role": "Cell",
+      "label": "8 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 648.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11135812500561517158",
+      "role": "ColumnHeader",
+      "label": "Cost",
+      "bounds": {
+        "x": 937.0,
+        "y": 198.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11274319761754785148",
+      "role": "Cell",
+      "label": "fixture-user/atlas",
+      "bounds": {
+        "x": 522.0,
+        "y": 288.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11360289811871892751",
+      "role": "Cell",
+      "label": "19 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 258.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11360466063368687977",
+      "role": "Cell",
+      "label": "28 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 588.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11471618596789025415",
+      "role": "Cell",
+      "label": "1.6 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -4.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11487968007587245757",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 5 points, 603 ms, 28 ms, 15 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 588.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11520473712945186562",
+      "role": "Cell",
+      "label": "2 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 438.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11536174623295148072",
+      "role": "Cell",
+      "label": "pr-page",
+      "bounds": {
+        "x": 644.0,
+        "y": 648.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11555597290203011235",
+      "role": "ColumnHeader",
+      "label": "Surface",
+      "bounds": {
+        "x": 644.0,
+        "y": 198.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11640541085629338047",
+      "role": "Group",
+      "label": "Slower than 1 s: 198, 18% of requests",
+      "bounds": {
+        "x": 924.0,
+        "y": -769.0,
+        "w": 159.0,
+        "h": 95.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11780074601513386828",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 258.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11780250853010182054",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 588.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11891403386430519492",
+      "role": "Cell",
+      "label": "59",
+      "bounds": {
+        "x": 754.0,
+        "y": -4.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11907752797228739834",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-commits, fixture-user/compass, repo-view, view-shown, 200 OK, 4 points, 342 ms, 55 ms, 23 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 498.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11917047949591670359",
+      "role": "Group",
+      "label": "Range: 24h",
+      "bounds": {
+        "x": 966.0,
+        "y": 65.0,
+        "w": 245.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11940258502586680639",
+      "role": "Cell",
+      "label": "2 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 438.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11955959412936642149",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 648.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "11975382079844505312",
+      "role": "ColumnHeader",
+      "label": "Time",
+      "bounds": {
+        "x": 289.0,
+        "y": 198.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12036779459274796888",
+      "role": "Group",
+      "label": "REST: p90 758 ms, 274 ms p50, 344 requests",
+      "bounds": {
+        "x": 289.0,
+        "y": -769.0,
+        "w": 159.0,
+        "h": 118.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12135479616145553474",
+      "role": "Cell",
+      "label": "1.1 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -64.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12199859391154880905",
+      "role": "Cell",
+      "label": "fixture-user/beacon#47",
+      "bounds": {
+        "x": 522.0,
+        "y": 258.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12200035642651676131",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 588.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12303340816565678402",
+      "role": "TreeItem",
+      "label": "Usage",
+      "bounds": {
+        "x": 29.0,
+        "y": 173.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12327537586803125047",
+      "role": "Row",
+      "label": "HH:MM:SS, pr-threads, fixture-user/beacon#12, pr-page, view-shown, 200 OK, 2 points, 4.0 s, 21 ms, 7 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 408.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12360043292228174716",
+      "role": "Cell",
+      "label": "home-card",
+      "bounds": {
+        "x": 644.0,
+        "y": 438.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12379555845793478592",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -124.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12555264405719938687",
+      "role": "Cell",
+      "label": "issue-detail",
+      "bounds": {
+        "x": 289.0,
+        "y": -64.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12744580322257980616",
+      "role": "Button",
+      "label": "GitHub API: REST: no response yet; GraphQL: no response yet; session: N requests (N GraphQL, N REST, N auth)",
+      "bounds": {
+        "x": 1090.0,
+        "y": 730.0,
+        "w": 129.0,
+        "h": 20.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12747322376444619124",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 11 points, 542 ms, —, 9 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 318.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12779828081869668793",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 438.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12799340635434972669",
+      "role": "Cell",
+      "label": "621 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -124.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12866530879388864306",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -274.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12915235285202969845",
+      "role": "Cell",
+      "label": "225 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 528.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13075242934846577294",
+      "role": "Cell",
+      "label": "24 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 378.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13167107166086113201",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-issues, fixture-user/atlas, repo-view, view-shown, 200 OK, 4 points, 833 ms, 22 ms, 28 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 228.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13286315669030358383",
+      "role": "Cell",
+      "label": "1.8 s",
+      "bounds": {
+        "x": 846.0,
+        "y": -274.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13335020074844463922",
+      "role": "Cell",
+      "label": "poll",
+      "bounds": {
+        "x": 733.0,
+        "y": 528.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13370384249101784916",
+      "role": "Cell",
+      "label": "1.5 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -184.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13452426984359303437",
+      "role": "Tab",
+      "label": "GraphQL",
+      "bounds": {
+        "x": 464.0,
+        "y": -858.0,
+        "w": 80.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13495027724420962507",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 378.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13646286548513389541",
+      "role": "Cell",
+      "label": "9 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 318.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13754804864485957999",
+      "role": "Cell",
+      "label": "notifications",
+      "bounds": {
+        "x": 401.0,
+        "y": 528.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13790169038743278993",
+      "role": "Cell",
+      "label": "pr-mutation",
+      "bounds": {
+        "x": 289.0,
+        "y": -184.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13850432739053129153",
+      "role": "Cell",
+      "label": "930 ms",
+      "bounds": {
+        "x": 938.0,
+        "y": 56.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13885064165908362237",
+      "role": "Cell",
+      "label": "943 ms",
+      "bounds": {
+        "x": 938.0,
+        "y": 26.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "13914812514062456584",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 378.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14000958815743468277",
+      "role": "Cell",
+      "label": "10 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 678.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14066071338087774754",
+      "role": "Cell",
+      "label": "11 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 318.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14129140395623396219",
+      "role": "Cell",
+      "label": "1.7%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -34.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14270217528694623230",
+      "role": "Cell",
+      "label": "pr-files",
+      "bounds": {
+        "x": 289.0,
+        "y": 56.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14304848955549856314",
+      "role": "Cell",
+      "label": "repo-commits-more",
+      "bounds": {
+        "x": 289.0,
+        "y": 26.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14344778994658041820",
+      "role": "Cell",
+      "label": "22 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 228.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14420743605384962354",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 678.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14455251566140225255",
+      "role": "ComboBox",
+      "label": "Measure",
+      "bounds": {
+        "x": 791.0,
+        "y": -818.0,
+        "w": 150.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14485856127729268831",
+      "role": "Cell",
+      "label": "repo-view",
+      "bounds": {
+        "x": 644.0,
+        "y": 318.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14548895132763970375",
+      "role": "Button",
+      "label": "Back",
+      "bounds": {
+        "x": 312.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14548925185264890296",
+      "role": "Cell",
+      "label": "557 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -34.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14635153115206078143",
+      "role": "Button",
+      "label": "Sort by p50",
+      "bounds": {
+        "x": 916.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14664819835032887472",
+      "role": "Cell",
+      "label": "684 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 618.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14764563784299535897",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 228.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14840528394959347567",
+      "role": "Cell",
+      "label": "—",
+      "bounds": {
+        "x": 522.0,
+        "y": 678.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14840703376986883300",
+      "role": "Row",
+      "label": "repo-commits, 59, 426 ms, 949 ms, 1.6 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -4.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14873310440881708884",
+      "role": "Group",
+      "label": "Request log",
+      "bounds": {
+        "x": 288.0,
+        "y": 166.0,
+        "w": 955.0,
+        "h": 541.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14905640917370762908",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 318.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15084604624674381549",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 618.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15119968798931702543",
+      "role": "Cell",
+      "label": "1.2 s",
+      "bounds": {
+        "x": 938.0,
+        "y": -94.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15127140699014641716",
+      "role": "Group",
+      "label": null,
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1276.0,
+        "h": 773.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15151794868628273186",
+      "role": "Cell",
+      "label": "1.6 s",
+      "bounds": {
+        "x": 1021.0,
+        "y": 468.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15184348573941029974",
+      "role": "Cell",
+      "label": "fixture-user/atlas",
+      "bounds": {
+        "x": 522.0,
+        "y": 228.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15229703894528617687",
+      "role": "Group",
+      "label": "p90 duration over time",
+      "bounds": {
+        "x": 288.0,
+        "y": -626.0,
+        "w": 955.0,
+        "h": 266.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15235863448699699719",
+      "role": "Cell",
+      "label": "18 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 558.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15260488166628377377",
+      "role": "Row",
+      "label": "repo-issues, 96, 587 ms, 1.2 s, 10 s, 1.0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -94.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15279976448508201128",
+      "role": "Cell",
+      "label": "4.1 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -244.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15319219967522142461",
+      "role": "Button",
+      "label": "Sort by Error rate",
+      "bounds": {
+        "x": 1204.0,
+        "y": -298.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15351821758524044086",
+      "role": "Tab",
+      "label": "7d",
+      "bounds": {
+        "x": 1064.0,
+        "y": 65.0,
+        "w": 41.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15364045028579627661",
+      "role": "Cell",
+      "label": "5.3%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -154.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15395871098276198304",
+      "role": "Cell",
+      "label": "7 KB",
+      "bounds": {
+        "x": 1161.0,
+        "y": 408.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15456184914897873371",
+      "role": "Group",
+      "label": "By operation",
+      "bounds": {
+        "x": 288.0,
+        "y": -336.0,
+        "w": 955.0,
+        "h": 423.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15504389414315875626",
+      "role": "Cell",
+      "label": "pr-threads",
+      "bounds": {
+        "x": 401.0,
+        "y": 618.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15539753588506087756",
+      "role": "Cell",
+      "label": "repo-issues",
+      "bounds": {
+        "x": 289.0,
+        "y": -94.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15571579658269767263",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 468.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15571922787058524163",
+      "role": "Link",
+      "label": "Home",
+      "bounds": {
+        "x": 374.0,
+        "y": 23.0,
+        "w": 38.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15623635177949189601",
+      "role": "Row",
+      "label": null,
+      "bounds": {
+        "x": 289.0,
+        "y": 198.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15655648238341193796",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 558.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15680272956269871454",
+      "role": "Row",
+      "label": "pr-mutation, 13, 1.1 s, 1.5 s, 2.3 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -184.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15699761238149695205",
+      "role": "Cell",
+      "label": "90",
+      "bounds": {
+        "x": 754.0,
+        "y": -244.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15768490037884283493",
+      "role": "Button",
+      "label": "Sort by Target",
+      "bounds": {
+        "x": 622.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15783829818221121738",
+      "role": "Cell",
+      "label": "669 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -154.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15815655887917692381",
+      "role": "Cell",
+      "label": "2 points",
+      "bounds": {
+        "x": 937.0,
+        "y": 408.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15899724467989118914",
+      "role": "Cell",
+      "label": "342 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 498.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15991364447911261340",
+      "role": "Cell",
+      "label": "repo-pulls",
+      "bounds": {
+        "x": 401.0,
+        "y": 468.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16043091850226104668",
+      "role": "Grid",
+      "label": null,
+      "bounds": {
+        "x": 288.0,
+        "y": 197.0,
+        "w": 955.0,
+        "h": 510.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16059732117632726363",
+      "role": "Cell",
+      "label": "29 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 348.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16075433027982687873",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 558.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16100057745844256667",
+      "role": "Row",
+      "label": "check-log, 22, 1.8 s, 3.0 s, 7.0 s, 0%",
+      "bounds": {
+        "x": 289.0,
+        "y": -274.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16186714869649153371",
+      "role": "ComboBox",
+      "label": "Module",
+      "bounds": {
+        "x": 738.0,
+        "y": -854.0,
+        "w": 150.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16235440677559186458",
+      "role": "Cell",
+      "label": "pr-page",
+      "bounds": {
+        "x": 644.0,
+        "y": 408.0,
+        "w": 89.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16319509257630612991",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 498.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16452556890267456675",
+      "role": "Button",
+      "label": "Sort by Status",
+      "bounds": {
+        "x": 915.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16479516907207111576",
+      "role": "Cell",
+      "label": "304 Not modified",
+      "bounds": {
+        "x": 817.0,
+        "y": 348.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16594583538005948404",
+      "role": "Button",
+      "label": "Diagnostics",
+      "bounds": {
+        "x": 288.0,
+        "y": 111.0,
+        "w": 955.0,
+        "h": 31.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16655225467200680535",
+      "role": "Cell",
+      "label": "HH:MM:SS",
+      "bounds": {
+        "x": 289.0,
+        "y": 408.0,
+        "w": 112.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16723593136922145558",
+      "role": "Cell",
+      "label": "356 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 288.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16729801976621293206",
+      "role": "ColumnHeader",
+      "label": "p90",
+      "bounds": {
+        "x": 938.0,
+        "y": -304.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16739294047272107068",
+      "role": "Cell",
+      "label": "repo-commits",
+      "bounds": {
+        "x": 401.0,
+        "y": 498.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16899301696848605653",
+      "role": "Cell",
+      "label": "fixture-user/compass",
+      "bounds": {
+        "x": 522.0,
+        "y": 348.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16918814250413909529",
+      "role": "Cell",
+      "label": "4.1 s",
+      "bounds": {
+        "x": 1030.0,
+        "y": -214.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16985447998529617346",
+      "role": "Cell",
+      "label": "30 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 648.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17004870665370371645",
+      "role": "ColumnHeader",
+      "label": "Queue",
+      "bounds": {
+        "x": 1097.0,
+        "y": 198.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17136623742583520993",
+      "role": "Button",
+      "label": "Sort by Queue",
+      "bounds": {
+        "x": 1145.0,
+        "y": 204.0,
+        "w": 16.0,
+        "h": 16.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17143377926563639635",
+      "role": "Cell",
+      "label": "paginate",
+      "bounds": {
+        "x": 733.0,
+        "y": 288.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17149586766262787283",
+      "role": "ColumnHeader",
+      "label": "Operation",
+      "bounds": {
+        "x": 289.0,
+        "y": -304.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17338599040055403606",
+      "role": "Cell",
+      "label": "136",
+      "bounds": {
+        "x": 754.0,
+        "y": -214.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17357026172396100244",
+      "role": "Row",
+      "label": "HH:MM:SS, pr-detail, fixture-user/atlas#3, pr-page, view-shown, 200 OK, 8 points, 3.8 s, 30 ms, 34 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 648.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17359708095793418508",
+      "role": "ComboBox",
+      "label": "Status class",
+      "bounds": {
+        "x": 945.0,
+        "y": -854.0,
+        "w": 150.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17405232788171111423",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 648.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17424655455011865722",
+      "role": "ColumnHeader",
+      "label": "Status",
+      "bounds": {
+        "x": 817.0,
+        "y": 198.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17563162716205133712",
+      "role": "Cell",
+      "label": "repo-commits-more",
+      "bounds": {
+        "x": 401.0,
+        "y": 288.0,
+        "w": 121.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17649132766322241315",
+      "role": "Cell",
+      "label": "568 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 258.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17649309017819036541",
+      "role": "Cell",
+      "label": "603 ms",
+      "bounds": {
+        "x": 1021.0,
+        "y": 588.0,
+        "w": 76.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17653121525447091068",
+      "role": "Button",
+      "label": "Forward",
+      "bounds": {
+        "x": 338.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17705336826351986119",
+      "role": "Tab",
+      "label": "Requests",
+      "bounds": {
+        "x": 364.0,
+        "y": 65.0,
+        "w": 83.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": true
+    },
+    {
+      "accesskit_id": "17760461551239373979",
+      "role": "Cell",
+      "label": "949 ms",
+      "bounds": {
+        "x": 938.0,
+        "y": -4.0,
+        "w": 92.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17776810962037594321",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-pulls, fixture-user/compass, repo-view, view-shown, 200 OK, 6 points, 482 ms, 18 ms, 31 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 558.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17809316667395535126",
+      "role": "Cell",
+      "label": "4 ms",
+      "bounds": {
+        "x": 1097.0,
+        "y": 438.0,
+        "w": 64.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17825017577745496636",
+      "role": "Cell",
+      "label": "fixture-user/atlas#3",
+      "bounds": {
+        "x": 522.0,
+        "y": 648.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17844440244653359799",
+      "role": "ColumnHeader",
+      "label": "Target",
+      "bounds": {
+        "x": 522.0,
+        "y": 198.0,
+        "w": 122.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17933777602167210542",
+      "role": "TabList",
+      "label": null,
+      "bounds": {
+        "x": 966.0,
+        "y": 65.0,
+        "w": 245.0,
+        "h": 32.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18004537780954407961",
+      "role": "Cell",
+      "label": "0%",
+      "bounds": {
+        "x": 1122.0,
+        "y": -64.0,
+        "w": 104.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18068917555963735392",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 258.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18069093807460530618",
+      "role": "Cell",
+      "label": "view-shown",
+      "bounds": {
+        "x": 733.0,
+        "y": 588.0,
+        "w": 84.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18180246340880868056",
+      "role": "Cell",
+      "label": "repo-commits",
+      "bounds": {
+        "x": 289.0,
+        "y": -4.0,
+        "w": 465.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18196595751611979534",
+      "role": "Row",
+      "label": "HH:MM:SS, repo-pulls, fixture-user/atlas, repo-view, view-shown, 200 OK, 4 points, 1.6 s, 8 ms, 10 KB",
+      "bounds": {
+        "x": 289.0,
+        "y": 468.0,
+        "w": 953.0,
+        "h": 30.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18229101457037029203",
+      "role": "Cell",
+      "label": "200 OK",
+      "bounds": {
+        "x": 817.0,
+        "y": 438.0,
+        "w": 120.0,
+        "h": 29.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18262654492888429118",
+      "role": "TabList",
+      "label": null,
+      "bounds": {
+        "x": 357.0,
+        "y": -858.0,
+        "w": 302.0,
+        "h": 32.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "18424322570595902038",
+      "role": "Cell",
+      "label": "653 ms",
+      "bounds": {
+        "x": 846.0,
+        "y": -64.0,
+        "w": 92.0,
         "h": 29.0
       },
       "focusable": false,

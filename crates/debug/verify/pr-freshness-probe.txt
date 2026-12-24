@@ -28,9 +28,9 @@
 # Home → GitHub → beacon → PR 101 (generation 0: five comments and
 # reviews, "needs-review", one failed, one running and two waiting checks).
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -84,7 +84,7 @@ assert-request "PrDetail" count=2
 # The Usage page: probes are `watch` rows, the refetch they caused is a
 # `changed` row. (The Requests view reads the ledger on open; Refresh
 # until it has the latest flights.)
-click 15380129928879656113 --wait-frame
+click 12744580322257980616 --wait-frame
 click-label Requests --role Tab --exact
 wait-label "pr-detail, fixture-user/beacon#101, pr-page, changed, 200 OK" --timeout 30 --poke 17243532754655376339
 assert-label "pr-probe, fixture-user/beacon#101:pulls, pr-page, watch, 200 OK"

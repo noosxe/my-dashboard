@@ -23,9 +23,9 @@
 --session escape
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -84,7 +84,7 @@ sleep 1
 key escape
 sleep 1
 assert-label "Conversation (252)"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 assert-no-label "Conversation (252)"
 
@@ -116,7 +116,7 @@ key escape
 sleep 1
 assert-no-label "Discard 1 review draft?"
 assert-label "Files changed (3)"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "Discard 1 review draft?"
 assert-label "Keep editing"
 snapshot discard-confirm
@@ -125,7 +125,7 @@ key escape
 sleep 1
 assert-no-label "Discard 1 review draft?"
 assert-label "Submit review"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "Discard 1 review draft?"
 mouse down 336 236
 mouse up 336 236 --wait-frame
@@ -144,7 +144,7 @@ sleep 1
 assert-label "Close issue"
 snapshot issue-after-escape
 audit
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "Issue #201"
 
 # The creators: Escape leaves them up, Cancel hides them.

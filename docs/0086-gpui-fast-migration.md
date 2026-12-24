@@ -64,7 +64,7 @@ they apply to all new code:
    no reusable record, and a probe showed a `.cached(..)` child
    re-rendering after both `Window::refresh` and `App::refresh_windows`
    but not on an idle frame. The ban stands for the cost reason above.
-   The same code path is in 0.1.19 (§4.5).
+   The same code path is in 0.1.19 and 0.1.24 (§4.5).
 3. **A time-driven label needs its own render wake**: a timer that
    calls `cx.notify()` on the view at the label's granularity (the
    pattern the home card and module page already use, docs/0052 D6).
@@ -118,6 +118,7 @@ rebased on the then-current main and re-run:
 
 The `reqwest_client` dependency stays on `gpui-pre-reqwest-client`
 (it implements the http-client crate that gpui-fast also uses).
+*Changed at gpui-kit v1.1.0, §4.5.*
 
 ### 4.2 The 10 s service tick
 
@@ -156,21 +157,36 @@ restyle check from §3 lands here too.
 ### 4.5 Dependency pins
 
 The migration shipped on gpui-kit v0.10.0, which pins
-`gpui-fast =0.1.16`. Since the v0.11.0 bump the pins are:
+`gpui-fast =0.1.16`. Since the v1.1.0 bump the pins are:
 
 | Dependency | Pin |
 |---|---|
-| gpui-component, gpui-base, gpui-kit-assets | git rev `e97fe43` (v0.11.0) |
-| `gpui` (`gpui-fast`), `gpui_platform` (`gpui-fast-platform`) | `=0.1.19` |
-| `reqwest_client` (`gpui-pre-reqwest-client`) | `=0.3.14` |
+| gpui-component, gpui-base, gpui-kit-assets | git rev `69b14e8` (v1.1.0) |
+| `gpui` (`gpui-fast`), `gpui_platform` (`gpui-fast-platform`) | `=0.1.24` |
+| `reqwest_client` (`gpui-kit-native-http`) | git rev `69b14e8` (v1.1.0) |
 
-v0.11.0 asks for `gpui-fast` by caret (`0.1.19`). We keep an exact pin:
+v1.1.0 asks for `gpui-fast` by caret (`0.1.24`). We keep an exact pin:
 the rendering contract (§3) and the receipts are verified against one
 backend version, so it moves through a manifest change in a deliberate
 bump, not through a lockfile regeneration. Cargo allows one version per
 compatible range, so the exact pin also decides what gpui-component's
 caret resolves to. It does not reach `gpui-fast-macros`, which
 `gpui-fast` asks for by caret and only `Cargo.lock` holds.
+
+**Default features stay off** on every gpui-kit dependency. Upstream's
+default feature is named `gpui-pre` and, since v1.0.0, selects the
+official GPUI crates: one dependency that keeps its defaults compiles a
+second engine beside gpui-fast. `gpui-kit-assets` then needs `bundled`
+named for its icon data.
+
+**The HTTP client.** gpui-fast 0.1.24 takes the official
+`gpui_http_client`, which the `gpui-pre` reqwest client does not
+implement, and no reqwest client for it is published. The app uses
+`gpui-kit-native-http`, the transport upstream's native examples use,
+at the components' rev. It is `publish = false` upstream and not part of
+the Kit's semver surface, so a bump checks that it still exists. It
+serves the same purpose as before: remote images, in release builds
+only (docs/0088 D5).
 
 Bumps follow the checklist in the `Cargo.toml` comment block. No
 git-rev pin to get a backend release early (§6).
@@ -192,39 +208,51 @@ git-rev pin to get a backend release early (§6).
   PR adds a short *Amended* note, found by grepping `docs/` for
   `refresh()` and "every frame" at implementation time.
 
-## 5. gpui-pre stays in the graph
+## 5. gpui-pre is gone from the graph
 
-gpui-base, gpui-component and gpui-kit-assets depend on `gpui-pre`
-unconditionally (still so at v0.11.0), so it is compiled even though no
-first-party code reaches it (the http-client and util crates are shared
-by both families). It is also the one path that still brings in the
-unmaintained `chrono` (RUSTSEC-2026-0543, ignored in `deny.toml`). We
-migrate now and leave it. The cost is compile time
-and graph size; the alternative, patching or forking gpui-component to
-make it optional, is a maintenance burden larger than the cost.
+Up to gpui-kit v0.11.0, gpui-base, gpui-component and gpui-kit-assets
+depended on `gpui-pre` unconditionally, so it was compiled although no
+first-party code reached it. It was also the last path to the
+unmaintained `chrono` (RUSTSEC-2026-0543).
 
-Upstream tracked making it optional as item 1 of
-longbridge/gpui-kit#3863 and fixed it on main in
-longbridge/gpui-kit#4164, which ships in the release after v0.11.0:
-`gpui-pre` becomes a default feature of the same name, so a build with
-`default-features = false` and `gpui-fast` skips it.
-**Condition for dropping it:** a released gpui-kit with that change,
-confirmed by `cargo tree -i gpui-pre` finding nothing (shared support
-crates such as `gpui-pre-util` remain). At that bump, every dependency
-on the gpui-kit crates turns default features off (one left on brings
-`gpui-pre` back), and the `gpui-pre` entries in `[profile.dev.package]`,
-any leftover pins and the RUSTSEC-2026-0543 ignore go. Tracked in #947.
+*Dropped with the v1.1.0 bump* (#947; upstream longbridge/gpui-kit#4164
+made it a default feature). `gpui-pre`, its platform and support crates
+and `chrono` are out of the lockfile, and the `deny.toml` ignores that
+only they needed are deleted.
 
-Dropping gpui-pre also removes the cheap rollback path of §7 (flipping
-the feature off and returning to the pinned `gpui-pre` packages), so the
-drop waits until gpui-fast has shipped for a while.
+**One `gpui-pre-*` package remains: `gpui-pre-macros`.** gpui-base and
+gpui-component depend on it unconditionally on either backend, because
+upstream re-exports GPUI's macros from it. It is a proc-macro crate: it
+runs inside the compiler and puts no second engine in the binary. It
+goes only if upstream moves those macros.
+
+Shared support crates are now the official `gpui_*` ones (`gpui_util`,
+`gpui_http_client`, `gpui_sum_tree` and so on), which gpui-fast itself
+depends on.
+
+### 5.1 Known regression: Wayland without a Vulkan driver
+
+The backend that ships with the v1.1.0 bump uses wgpu 31. On Linux it
+still tries Vulkan first and OpenGL after it, but wgpu-hal 31.0.1 asks
+EGL for a config that can draw both to a window and off screen. Mesa's
+Wayland platform offers none on some versions (seen with 25.0.7), so the
+OpenGL backend does not start. There the app, which used to fall back to
+OpenGL, now fails to open a window. It needs both of these: a Wayland
+session and no Vulkan driver, not even Mesa's software one.
+
+It is an upstream bug (gfx-rs/wgpu#11459, fix proposed in
+gfx-rs/wgpu#11460, not released at the time of the bump), and the app
+carries no workaround; #1046 tracks it. Installing a Vulkan driver (`mesa-vulkan-drivers`
+on Debian) or running under X11 avoids it. The verification container is
+such a machine, so its image ships a software Vulkan driver (docs/0071
+D3).
 
 ## 6. Non-goals
 
 Each becomes a GitHub issue labelled `deferred` before the
 implementation merges (AGENTS.md).
 
-- Dropping `gpui-pre` from the graph (§5).
+- Dropping `gpui-pre` from the graph (§5). *Done since.*
 - A git-rev pin of gpui-kit to get `gpui-fast` 0.1.17 before its
   release (§4.5). *Moot since the v0.11.0 bump*, which carries a later
   backend (#948).
@@ -239,9 +267,13 @@ harmless under the old backend and may stay; the lint and the removed
 tick refresh are the only things that would need reverting with it.
 Because gpui-pre stays in the lockfile resolution graph, the revert
 needs no new dependency resolution beyond the lockfile restore.
-*After later bumps* (§4.5) the flip commit no longer reverts cleanly:
-roll back by hand, turning the feature off and pointing `gpui` and
-`gpui_platform` at the `gpui-pre` version the pinned gpui-kit uses.
+*After later bumps* (§4.5) the flip commit no longer reverts cleanly,
+and since the v1.1.0 bump the old engine is no longer in the lockfile
+(§5). Going back to an immediate-mode engine means turning the
+`gpui-fast` features off, turning upstream's default `gpui-pre` feature
+(official GPUI) on, pointing `gpui` and `gpui_platform` at the official
+crates the pinned gpui-kit uses, and choosing an HTTP client for them.
+That path is not verified.
 
 ## 8. Verification plan
 

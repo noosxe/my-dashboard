@@ -200,11 +200,8 @@ impl Rig {
     /// drops it. Executors don't run: its open read, if any, is flying.
     pub(super) fn open_droppable(&self, cx: &mut TestAppContext) -> WindowHandle<IssueDetailPage> {
         let state = self.state.clone();
-        cx.update(|cx| {
-            cx.open_window(gpui::WindowOptions::default(), |window, cx| {
-                cx.new(|cx| IssueDetailPage::new(state, REPO.into(), row(), None, window, cx))
-            })
-            .expect("the window opens")
+        cx.add_window(|window, cx| {
+            IssueDetailPage::new(state, REPO.into(), row(), None, window, cx)
         })
     }
 

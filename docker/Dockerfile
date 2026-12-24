@@ -21,7 +21,9 @@ FROM rust:1.100.1@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a
 # sessions, grim for docs/0065 critique screenshots, xvfb + cmake for
 # hosted-runner build-baseline parity (docs/0027 §2), dejavu as glyph
 # fallback coverage under the pixman renderer, fontconfig + unzip for
-# the Plex vendoring below.
+# the Plex vendoring below, mesa-vulkan-drivers for lavapipe: the app
+# renders through Vulkan on the CPU, and without a Vulkan driver it
+# cannot open a window here (docs/0071 D3).
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       pkg-config \
@@ -31,6 +33,7 @@ RUN apt-get update \
       fonts-dejavu-core \
       fontconfig unzip \
       sway dbus at-spi2-core grim \
+      mesa-vulkan-drivers \
       xvfb cmake \
       jq \
  && rm -rf /var/lib/apt/lists/*
@@ -101,12 +104,11 @@ CMD ["bash"]
 
 # Opt-in GPU stage (docs/0071 D10): the default stage above is what
 # scripts/verify.sh builds and runs; `verify.sh --gpu` builds this one
-# on top, so the default image stays byte-identical. Mesa's Vulkan
-# drivers (radv, intel, lvp ICDs) let a passed-in render node serve
-# GPUI's Vulkan; vulkan-tools gives `vulkaninfo` as the proof of which
-# device is in use.
+# on top. The default stage's Mesa Vulkan drivers (radv, intel, lvp
+# ICDs) let a passed-in render node serve GPUI's Vulkan; vulkan-tools
+# gives `vulkaninfo` as the proof of which device is in use.
 FROM verify AS verify-gpu
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      mesa-vulkan-drivers vulkan-tools \
+      vulkan-tools \
  && rm -rf /var/lib/apt/lists/*

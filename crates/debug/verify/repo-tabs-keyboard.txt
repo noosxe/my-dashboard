@@ -16,9 +16,9 @@
 --session repotabs
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 assert-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type atlas
 key down
 key enter
@@ -26,20 +26,20 @@ assert-label "Open repository fixture-user/atlas on GitHub"
 
 # The strip is one stop: Tab from the rows filter lands on the selected tab
 # (Open PRs), and the cycle closes through it.
-focus 10639940704989920401
+focus 13338688683328484542
 key tab
-assert-focus 6176446616852470581
+assert-focus 15100277302735935990
 assert-label "Reviews"
 
 # Right moves focus without selecting; Enter selects (Open issues has no
 # Reviews filter).
 key right
-assert-focus 18334347736111673632
+assert-focus 8811434348285587426
 assert-label "Reviews"
 key enter
 wait-frame
 assert-no-label "Reviews"
-assert-focus 18334347736111673632
+assert-focus 8811434348285587426
 
 # Left wraps back the other way and Enter returns to Open PRs.
 key left

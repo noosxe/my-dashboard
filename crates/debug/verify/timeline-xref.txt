@@ -32,9 +32,9 @@
 --session prxref
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -80,7 +80,7 @@ mouse up 326 36 --wait-frame
 wait-label "Conversation (5)"
 wait-label "Checks (9)"
 assert-label "octo-dev mentioned this pull request in WIP: loader cleanup #103"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # ---- The issue page (#923). The repo view is back; Open issues lists the
@@ -120,7 +120,7 @@ assert-no-label "will close this issue"
 
 # …and Back returns to the issue, not the repo view, with its draft: sent
 # from the restored box, the comment carries the text typed before leaving.
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "Leave a comment"
 assert-label "#201"
 assert-label "octo-dev linked a pull request that will close this issue"

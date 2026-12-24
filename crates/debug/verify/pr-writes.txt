@@ -40,9 +40,9 @@
 --session prwrites
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -93,7 +93,7 @@ assert-write PrClose input.pullRequestId=PR_107
 wait-label "More pull request actions"
 assert-no-label "Close without merging"
 snapshot close-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #109: CI: a fork PR whose only runs wait for approval"
 
 # 109: the only CI is gated. Approve the fork-gated run fork-ci (run 7003).
@@ -113,7 +113,7 @@ snapshot gated-after
 # 103: the metadata pickers (#857). A draft with nothing filled in: all four
 # Edit buttons. Every picker posts the complete replacement list, here the
 # one row chosen; the answer is static, so each section is back as it was.
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 414
 mouse up 900 414
@@ -182,7 +182,7 @@ mouse up 1083 334 --wait-frame
 assert-write PrReady input.pullRequestId=PR_103
 wait-label "Ready for review"
 snapshot ready-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 113: all three methods allowed, the viewer's last-used one is squash, so
@@ -222,7 +222,7 @@ assert-write PrConvertToDraft input.pullRequestId=PR_113
 assert-no-label "Convert to draft? Reviewers"
 wait-label "Squash and merge"
 snapshot convert-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #113: Docs: explain the manifest grammar"
 
 # 114: closed and reopenable, head branch present. Reopen (one click, no
@@ -261,7 +261,7 @@ mouse up 1019 355 --wait-frame
 assert-write PrDeleteBranch input.refId=REF_114
 assert-no-label "Delete branch `feature/trailing-commas`?"
 snapshot delete-branch-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 104: merged, head branch present: Delete branch alone fills the row.
 mouse down 700 149
@@ -284,7 +284,7 @@ wait-label "Delete branch `feature/trailing-commas`?"
 mouse down 1019 385
 mouse up 1019 385 --wait-frame
 assert-write PrDeleteBranch input.refId=REF_104
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 115: merged, head branch already deleted: no Delete branch.
 mouse down 700 149
@@ -297,7 +297,7 @@ mouse up 900 337
 wait-label "Conversation (0)"
 assert-label "Merged. This pull request was merged"
 assert-no-label "Delete branch"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 116: merged from a fork the viewer can only read: no Delete branch, though
 # the viewer administers the base repository.
@@ -318,7 +318,7 @@ assert-label "Branches: main ← fork-user:"
 # the repository allows auto-merge, three methods with squash preselected.
 # Enable auto-merge asks first (Escape backs out without a write), then the
 # caret's method rides along: rebase.
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 mouse down 700 149
 mouse up 700 149
 key ctrl-a
@@ -349,7 +349,7 @@ mouse up 1035 388 --wait-frame
 assert-write PrEnableAutoMerge input.pullRequestId=PR_117 input.mergeMethod=REBASE
 assert-no-label "Enable auto-merge with rebase? It merges once the requirements pass."
 snapshot automerge-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 118: auto-merge on (the sub-line "by octo-dev · squash" is not in the a11y
 # tree, so the screenshot frames carry it). Disable auto-merge is one
@@ -369,7 +369,7 @@ mouse down 1026 361
 mouse up 1026 361 --wait-frame
 assert-write PrDisableAutoMerge input.pullRequestId=PR_118
 snapshot automerge-disabled
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 119: the base has a merge queue and the PR passes the Merge gate: Merge
 # when ready, never the plain Merge, and no method caret (the queue sets
@@ -400,7 +400,7 @@ mouse up 1038 411 --wait-frame
 assert-write PrEnqueue input.pullRequestId=PR_119
 assert-no-label "Add feature/trailing-commas to the merge queue for main? It merges once the queue's checks pass."
 snapshot queue-sent
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 120: the same queue, blocked on a review: Enable auto-merge takes over,
 # without a caret, and its confirm says the PR joins the queue.
@@ -427,7 +427,7 @@ wait-label "Enable auto-merge? It joins the merge queue once the requirements pa
 mouse down 1038 388
 mouse up 1038 388 --wait-frame
 assert-write PrEnableAutoMerge input.pullRequestId=PR_120
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 
 # 121: queued (sub-line "Position 2 · awaiting checks", a named label). Remove from
 # queue is one click, no confirm, and the page offers no Merge.

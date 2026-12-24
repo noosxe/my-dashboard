@@ -28,80 +28,66 @@ rust-version = "1.100.1"
 
 [workspace.dependencies]
 anyhow = "1"
-# GPUI stack at gpui-kit v0.11.0 (gpui-fast 0.1.19 backend, gpui-pre 0.3.14
-# for the shared crates; v0.6.0
-# was the "GPUI Kit" rebrand:
-# upstream republished the zed gpui family to crates.io as gpui-pre-*
-# (gpui-component no longer builds against zed-git gpui, so our direct deps
-# moved with it; the package-rename aliases keep `use gpui::…` etc.
-# unchanged), renamed the assets crate to gpui-kit-assets, and added a
-# gpui-kit umbrella crate — we deliberately don't adopt it: explicit deps pin
-# the same versions with zero import churn (see PR for #114). 0.7.x keeps that
-# stance for startup too: our manual `cx.open_window` + `Root::new` wrap is
-# exactly what the umbrella's `gpui_kit::open_window` does internally, and
-# `Root::new`/`Root::update` remain public (base/src/root.rs :175/:211; still
-# public at v0.11.0), so no startup churn rides the bump. v0.11.0 made X11 a
-# default feature of the gpui-kit umbrella; we ask `gpui_platform` for `x11`
-# and `wayland` ourselves.
+# GPUI stack at gpui-kit v1.1.0 on the gpui-fast 0.1.24 backend (docs/0086).
+# The crate family: gpui-component, gpui-base, gpui-kit-assets and the
+# example HTTP transport gpui-kit-native-http, all at one rev. We don't adopt
+# the `gpui-kit` umbrella crate: explicit deps pin the same versions with no
+# import churn (PR for #114). That keeps our manual `cx.open_window` +
+# `Root::new` wrap, which is what the umbrella's `gpui_kit::open_window` does.
 #
-# Exact pins (=), not caret (#126): each gpui-pre release is a snapshot of a
-# DIFFERENT zed rev — "same-ish version" is not the same code, so a pin that
-# can drift under us isn't a pin (docs/0007: verify against pinned upstream,
-# never remembered details). The caret already bit at birth: #124's manifest
-# said 0.3.1 and its own lockfile resolved 0.3.3, and 0.3.4 (zed@6916400) is
-# published now — one lockfile regen away from a silent behavior change.
-# Upstream pins its own family the same way (=0.3.14 in its workspace
-# Cargo.toml at v0.11.0) and now pins the exact snapshot per release
-# (gpui-kit #3163). Bumps are deliberate PRs: move the gpui-component,
-# gpui-base and gpui-kit-assets rev (also in deny.toml `allow-git` and the
-# flake.nix `outputHashes`), the gpui-fast pair and `reqwest_client` to what
-# the release resolves, run the full gates, the #125 upstream-quirk
-# re-verification checklist, an app smoke, and re-sync the vendored
-# theme presets (cp themes/*.json minus aurora.json →
-# crates/core/assets/themes/presets/, docs/0074 D8).
+# Exact pins (=) and a git rev, not caret or tags (#126): a pin that can drift
+# under us isn't a pin (docs/0007: verify against pinned upstream, never
+# remembered details). Bumps are deliberate PRs: move the four gpui-kit revs
+# (also in deny.toml `allow-git` and the flake.nix `outputHashes`) and the
+# gpui-fast pair to what the release resolves, run the full gates, the #125
+# upstream-quirk re-verification checklist, an app smoke, and re-sync the
+# vendored themes (docs/0074 D8, docs/0078 D8): every themes/*.json →
+# crates/core/assets/themes/presets/, and the kit's
+# crates/component/src/theme/default-theme.json →
+# crates/core/assets/themes/kit-defaults.json.
 #
-# Backend (docs/0086): the retained-mode gpui-fast family. Our direct
-# `gpui`/`gpui_platform` deps are the gpui-fast packages (same library
-# names, so `use gpui::…` is unchanged), and gpui-component's `gpui-fast`
-# feature swaps its own `gpui` the same way, so every crate that speaks
-# `gpui` speaks the one implementation.
+# Backend (docs/0086): our direct `gpui`/`gpui_platform` deps are the
+# gpui-fast packages (same library names, so `use gpui::…` is unchanged), and
+# the gpui-kit crates' `gpui-fast` feature swaps their `gpui` the same way, so
+# every crate that speaks `gpui` speaks the one implementation. Every gpui-kit
+# dependency turns default features off: upstream's default `gpui-pre` feature
+# selects the official GPUI crates, and one dependency left on would compile a
+# second engine beside this one.
 #
-# =0.1.19 is what gpui-kit v0.11.0 was released with. Upstream asks for a
-# caret "0.1.19" there; we keep an exact pin so the render backend moves
-# only through a manifest change in a deliberate bump, never through a
-# lockfile regeneration: the rendering contract and the receipts are
-# verified against one version. Cargo allows one version per compatible
-# range, so this pin also decides what gpui-component's caret resolves to.
-# It does not reach every sibling: gpui-fast asks for gpui-fast-macros by
-# caret, which only Cargo.lock holds.
+# =0.1.24 is what gpui-kit v1.1.0 was released with. Upstream asks for a caret
+# "0.1.24"; we keep an exact pin so the render backend moves only through a
+# manifest change in a deliberate bump, never through a lockfile regeneration:
+# the rendering contract and the receipts are verified against one version.
+# Cargo allows one version per compatible range, so this pin also decides what
+# the gpui-kit carets resolve to. It does not reach every sibling: gpui-fast
+# asks for gpui-fast-macros by caret, which only Cargo.lock holds.
 #
-# gpui-component/base/assets still list gpui-pre as a non-optional
-# dependency at v0.11.0, so gpui-pre compiles but no first-party code reaches
-# it; the http-client and util crates are shared by both families, which
-# is why `reqwest_client` below stays on gpui-pre-reqwest-client. Drop
-# gpui-pre (and its `[profile.dev.package]` entries) once a released
-# gpui-kit compiles without it under the `gpui-fast` feature (docs/0086 §5,
-# #947; merged upstream, not yet released).
+# The one `gpui-pre-*` package left is the proc-macro crate gpui-pre-macros,
+# which gpui-base and gpui-component depend on unconditionally (upstream
+# re-exports GPUI's macros from it, whichever backend is on). It runs inside
+# the compiler only.
 # Rendering contract for this backend: docs/0086 §3 and AGENTS.md.
-gpui = { package = "gpui-fast", version = "=0.1.19" }
-gpui_platform = { package = "gpui-fast-platform", version = "=0.1.19", features = [
+gpui = { package = "gpui-fast", version = "=0.1.24" }
+gpui_platform = { package = "gpui-fast-platform", version = "=0.1.24", features = [
     "font-kit", "x11", "wayland",
 ] }
 # Concrete gpui HttpClient — serves remote avatar images (docs/0005 §6.3,
-# doc 0012 D1). Implements gpui-pre-http-client's HttpClient, the same crate
-# gpui-fast depends on; exact-pinned with it.
-reqwest_client = { package = "gpui-pre-reqwest-client", version = "=0.3.14" }
+# doc 0012 D1). There is no published reqwest client for the gpui-fast
+# http-client crate, so this is the one upstream's native examples use, at the
+# same rev as the components. It is `publish = false` upstream: check that it
+# still exists at each bump.
+reqwest_client = { package = "gpui-kit-native-http", git = "https://github.com/longbridge/gpui-component", rev = "69b14e8f8481e4e675b179c38dfff33e29b304f5", default-features = false, features = ["gpui-fast"] } # v1.1.0
 # Repo renamed longbridge/gpui-kit (release page); the old URL 301s — kept
 # for now to avoid re-resolving the whole family in one lockfile regen.
 # docs/0070 D2: tree-sitter syntax for the Diff component — runtime plus
 # the full grammar pack (35 languages, cc-built). Feature names upstream;
 # deliberate full-pack enable over cherry-picking. syntect retires in 0070
 # part 2.
-gpui-component = { git = "https://github.com/longbridge/gpui-component", rev = "e97fe438129c5e4ccab504f2e6fafd9a4e396bba", features = ["tree-sitter", "tree-sitter-languages", "gpui-fast"] } # v0.11.0
+gpui-component = { git = "https://github.com/longbridge/gpui-component", rev = "69b14e8f8481e4e675b179c38dfff33e29b304f5", default-features = false, features = ["tree-sitter", "tree-sitter-languages", "gpui-fast"] } # v1.1.0
 # The nav-history primitive (docs/0048 D1): gpui_base::History — same
 # pinned checkout as gpui-component, so the family stays on one rev.
-gpui_base = { package = "gpui-base", git = "https://github.com/longbridge/gpui-component", rev = "e97fe438129c5e4ccab504f2e6fafd9a4e396bba" }
-gpui-kit-assets = { git = "https://github.com/longbridge/gpui-component", rev = "e97fe438129c5e4ccab504f2e6fafd9a4e396bba" } # v0.11.0
+gpui_base = { package = "gpui-base", git = "https://github.com/longbridge/gpui-component", rev = "69b14e8f8481e4e675b179c38dfff33e29b304f5", default-features = false, features = ["gpui-fast"] }
+gpui-kit-assets = { git = "https://github.com/longbridge/gpui-component", rev = "69b14e8f8481e4e675b179c38dfff33e29b304f5", default-features = false, features = ["bundled", "gpui-fast"] } # v1.1.0
 dashboard-core = { path = "crates/core" }
 dashboard-agent = { path = "crates/agent" }
 dashboard-debug = { path = "crates/debug" }
@@ -164,13 +150,11 @@ debug = "limited"
 # own workspace tuning; makes dev builds render smoothly instead of stuttering.
 # Specs use the real package names (`gpui` is a package rename).
 [profile.dev.package]
-gpui-pre = { opt-level = 3 }
-gpui-pre-macros = { opt-level = 3 }
 gpui-fast = { opt-level = 3 }
 gpui-fast-platform = { opt-level = 3 }
 gpui-fast-macros = { opt-level = 3 }
 taffy = { opt-level = 3 }
-rustybuzz = { opt-level = 3 }
+harfrust = { opt-level = 3 }
 ttf-parser = { opt-level = 3 }
 resvg = { opt-level = 3 }
 smol = { opt-level = 3 }

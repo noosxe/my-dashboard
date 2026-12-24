@@ -10,6 +10,11 @@
 > **Amended by 0086:** the receipt recipes were re-verified on the gpui-fast
 > stack; behaviour is unchanged.
 
+> **Amended at the gpui-kit v1.1.0 bump** (D3, D10): the default image
+> ships Mesa's Vulkan drivers, and the app renders through lavapipe
+> instead of llvmpipe's OpenGL (docs/0086 §5.1). Receipt recipes are
+> unchanged.
+
 ## 1. Context
 
 docs/0065 receipts (audit, tab-stops, critique) require a Linux session:
@@ -57,6 +62,9 @@ The additions are exactly what the #523 runs proved necessary:
   the hosted image ships them by construction, the rust base does not);
 - `fonts-dejavu-core` — glyph fallback coverage under the pixman
   renderer;
+- `mesa-vulkan-drivers` — lavapipe, Vulkan on the CPU, which the app
+  renders through here. Without any Vulkan driver it cannot open a
+  window on the headless compositor (docs/0086 §5.1);
 - IBM Plex Sans + Mono — vendored from upstream `v6.4.0` (the version
   Ubuntu noble packages for CI) since trixie ships no equivalent
   package; both zips sha256-pinned in the Dockerfile, TTFs only,
@@ -177,8 +185,8 @@ gets a fixture extension, not a host capture.
 ### D10 — Opt-in GPU mode, for performance measurements only *(amendment)*
 
 The default container has no GPU: headless sway renders with pixman and
-GPUI's Vulkan has no hardware device, so any CPU figure measured there is
-dominated by software rasterization. To compare builds on hardware, run
+GPUI's Vulkan has only lavapipe, the software device, so any CPU figure
+measured there is dominated by software rasterization. To compare builds on hardware, run
 `scripts/verify.sh --gpu <render-node|auto> <cmd…>`:
 
 - `<render-node>` is a `/dev/dri/renderD*` path; `auto` picks the first
@@ -191,9 +199,9 @@ dominated by software rasterization. To compare builds on hardware, run
   import. The entrypoint honors a preset `WLR_RENDERER` and defaults to
   pixman otherwise.
 - The image comes from a second Dockerfile stage, `verify-gpu`, built on
-  top of the default one with `mesa-vulkan-drivers` and `vulkan-tools`
-  (tagged `my-dashboard-verify-gpu`). The default stage and the default
-  invocation are unchanged.
+  top of the default one with `vulkan-tools`
+  (tagged `my-dashboard-verify-gpu`); the Mesa Vulkan drivers already come
+  with the default stage (D3). The default invocation is unchanged.
 
 **Which build.** Measurements use the dev profile with
 `CARGO_PROFILE_DEV_OPT_LEVEL=3` (`scripts/verify.sh sh -c 'export

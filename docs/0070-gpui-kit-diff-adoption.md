@@ -335,10 +335,11 @@ bucket (docs/0030, #760).
 
 ### Scroll across a changed patch (#762) — approximate
 
-D4's "restore the offset" cannot be done exactly: `DiffState` exposes
-no read of the viewport's top row (`list` and `logical_scroll_top` are
-crate-private) and `set_files` resets the list to the top. The page
-instead remembers the last source line the pointer was over (hover or
+D4's "restore the offset" is not done exactly. `set_files` resets the
+list to the top, and at the time of #762 `DiffState` had no read of the
+viewport's top row. gpui-kit v0.13.0 added one
+(`DiffState::top_visible_line`), which the page does not use yet (#845).
+It instead remembers the last source line the pointer was over (hover or
 click, `pr_page/diff_anchor.rs`; leaving a line keeps the last one).
 When a changed patch for the **same file** swaps in, that line is
 scrolled back to with `scroll_to_line`. The restore falls back to the
@@ -351,9 +352,18 @@ file header (the old unconditional behaviour) when
   `scroll_to_line` ignores a missing line; nothing scrolls to another
   file).
 
-The restore puts the line at the top of the viewport, so the pane can
-shift by up to a viewport against the pre-refresh position — inside the
+The restore puts the line at the top of the viewport, just below the
+pinned file header (see below), so the pane can shift by up to a
+viewport against the pre-refresh position — inside the
 docs/0041 §10 bar. An unchanged patch is still a full no-op (the hash
 gate). The head-change refetch (docs/0072 D3) lands through the same
 `sync_diff`, so it keeps the position by the same path. The exact
 restore is tracked in #845.
+
+### Pinned file header (gpui-kit v0.12.0)
+
+While a file's content scrolls, `Diff` keeps that file's header pinned
+over the top of the list (upstream longbridge/gpui-kit#4142,
+`Diff::sticky_header`, on by default). The page leaves it on.
+`scroll_to_line` allows for it: a revealed line lands below the header,
+not under it.

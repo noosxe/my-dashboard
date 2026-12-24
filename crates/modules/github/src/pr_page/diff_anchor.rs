@@ -1,9 +1,10 @@
 //! Keeps the diff scroll position across a refresh that changes the
 //! patch (#762, docs/0070 D4).
 //!
-//! `DiffState::set_files` resets the list to the top, and upstream
-//! offers no read of the viewport's top row, so the page can't capture
-//! the scroll offset. It tracks the nearest public signal instead: the
+//! `DiffState::set_files` resets the list to the top, so the page has to
+//! restore the position itself. It doesn't capture the scroll offset
+//! yet (upstream reads the viewport's top row since gpui-kit v0.13.0,
+//! `DiffState::top_visible_line`; adopting it is #845). It tracks the
 //! last source line the pointer was over (hover or click). After a
 //! swap of the *same* file's patch the line is scrolled back into view
 //! when it still exists; otherwise the pane stays at the file header,

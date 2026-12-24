@@ -176,8 +176,8 @@ error until the platform populates its a11y tree upstream
 ([#401](https://github.com/noosxe/my-dashboard/issues/401)) —
 `DASHBOARD_DEBUG_A11Y=1` bypasses the gates.
 
-One macOS wrinkle since the gpui-pre 0.3.7 pin (#363): the stack
-compiles its Metal shaders **at build time**, which needs (a) Xcode's
+One macOS wrinkle (#363): the GPUI
+stack compiles its Metal shaders **at build time**, which needs (a) Xcode's
 downloadable Metal Toolchain —
 `/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -downloadComponent MetalToolchain`,
 run once per Xcode install (the dev shell's `xcodebuild` is a nix shim

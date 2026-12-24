@@ -20,9 +20,9 @@
 --session tabfocus
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -55,7 +55,7 @@ tab-stops
 # the "(focus on an element without an a11y node)" line the walk prints for a
 # stop with no node never appears. Its 100-line run came from a focus left on
 # the previous tab's unmounted content (#818), not from a Files element.
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 337
 mouse up 900 337
