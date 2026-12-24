@@ -219,12 +219,7 @@ impl Rig {
     /// drops it. Executors don't run: its open read, if any, is flying.
     fn open_droppable(&self, cx: &mut TestAppContext) -> WindowHandle<PrDetailPage> {
         let state = self.state.clone();
-        cx.update(|cx| {
-            cx.open_window(gpui::WindowOptions::default(), |window, cx| {
-                cx.new(|cx| PrDetailPage::new(state, REPO.into(), NUMBER, None, window, cx))
-            })
-            .expect("the window opens")
-        })
+        cx.add_window(|window, cx| PrDetailPage::new(state, REPO.into(), NUMBER, None, window, cx))
     }
 
     fn close(&self, cx: &mut TestAppContext, window: WindowHandle<PrDetailPage>) {

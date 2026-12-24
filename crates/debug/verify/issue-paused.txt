@@ -13,9 +13,9 @@
 --session issuepaused
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter

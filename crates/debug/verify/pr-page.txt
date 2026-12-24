@@ -33,9 +33,9 @@
 
 # Home → GitHub → beacon, through the list's own filter + keyboard.
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -80,7 +80,7 @@ wait-label "Diff for crates/manifest/src/parser.rs"
 assert-label "Review thread — reviewer-b · line 11"
 assert-label "Review thread — reviewer-b · lines 11–12"
 assert-label "Outdated conversations (1)"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 102: overflow stress. The checks tab counts the 137 total.
@@ -104,7 +104,7 @@ assert-label "View all 137 checks on GitHub"
 mouse down 690 184
 mouse up 690 184 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 103: draft with nothing filled in.
@@ -132,7 +132,7 @@ assert-no-label "View log"
 mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 104: merged, squash only.
@@ -158,7 +158,7 @@ wait-label "View log"
 mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 105: closed with conflicts, read-only viewer. (From here the clicked rows
@@ -186,7 +186,7 @@ assert-no-label "View log"
 mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 106: open and clean, read-only viewer.
@@ -210,7 +210,7 @@ wait-label "View log"
 mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 107: pending review, ghost author, duplicate check names.
@@ -274,7 +274,7 @@ wait-label "View log"
 mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 108: the detail read fails; the header stays from the row, every tab
@@ -293,7 +293,7 @@ assert-no-label "View log"
 mouse down 565 155
 mouse up 565 155 --wait-frame
 wait-label "Retry"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #109: CI: a fork PR whose only runs wait for approval"
 
 # 109: the only CI is gated (#783). The counter reads the waiting runs.
@@ -306,7 +306,7 @@ mouse up 535 155 --wait-frame
 wait-label "Approve gated workflow run fork-ci"
 assert-label "Approve gated workflow run fork-lint"
 assert-no-label "View log"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #113: Docs: explain the manifest grammar"
 
 # 113: ready to merge: a writer, clean, approved, passing, behind its base
@@ -329,7 +329,7 @@ assert-label "More pull request actions"
 assert-baseline github-pr-ready
 tab-stops
 audit
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #113: Docs: explain the manifest grammar"
 
 # 114: closed, not merged, the head branch still there (docs/0083 D6): who
@@ -356,7 +356,7 @@ assert-baseline github-pr-closed
 tab-stops
 audit
 
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 # 114's detail says closed, so its row has left the Open PRs lane (#873):
 # the lane's filter box is the sentinel that the list is back.
 wait-label "Filter rows"
@@ -377,7 +377,7 @@ assert-label "Enable auto-merge"
 assert-label "Choose merge method"
 assert-no-label "Merge pull request"
 assert-baseline github-pr-automerge
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #117: Docs: add the auto-merge walkthrough"
 
 # 118: auto-merge on (D2 row 5): the sub-line names who and how; Disable
@@ -396,7 +396,7 @@ assert-label "by octo-dev · squash"
 assert-label "Disable auto-merge"
 assert-no-label "Enable auto-merge"
 assert-baseline github-pr-automerge-on
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #118: Docs: reorder the install steps"
 
 # 119: the base has a merge queue and the PR passes the Merge gate (#775):
@@ -415,7 +415,7 @@ assert-label "Merge when ready"
 assert-no-label "Choose merge method"
 assert-no-label "Merge pull request"
 assert-baseline github-pr-queue
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #119: Docs: document the queue settings"
 
 # 121: queued (D2 row 4): the sub-line reads the position and entry state;
@@ -435,7 +435,7 @@ assert-label "Remove from queue"
 assert-no-label "Merge when ready"
 assert-no-label "Merge pull request"
 assert-baseline github-pr-queued
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #121: Docs: tidy the queue page"
 
 # No image request reached a real host (docs/0088 D5): the refusing client

@@ -17,9 +17,9 @@
 --session shellleave
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -27,7 +27,7 @@ wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 376
 mouse up 900 376 --wait-frame
 wait-label "Conversation (252)"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 mouse down 900 564
 mouse up 900 564 --wait-frame

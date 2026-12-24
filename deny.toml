@@ -28,20 +28,11 @@ unsound = "all"
 ignore = [
     # Unmaintained, no patched release, transitive via the upstream GPUI
     # stack — unfixable here without forking it. Tracked in #640.
-    { id = "RUSTSEC-2024-0384", reason = "instant: via gpui-base/gpui-component (#640)" },
-    { id = "RUSTSEC-2024-0436", reason = "paste: via gpui-component, metal, pulp (#640)" },
-    { id = "RUSTSEC-2025-0134", reason = "rustls-pemfile: via gpui-pre-reqwest (#640)" },
-    { id = "RUSTSEC-2026-0206", reason = "rustybuzz: via usvg (gpui-pre, resvg) (#640)" },
-    { id = "RUSTSEC-2026-0192", reason = "ttf-parser: via fontdb/rustybuzz/gpui-pre (#640)" },
+    { id = "RUSTSEC-2024-0436", reason = "paste: via gpui-component, pulp (#640)" },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser: via fontdb (gpui-fast, usvg) (#640)" },
     { id = "RUSTSEC-2026-0371", reason = "zbus_names: via zbus 5 (accesskit, atspi, ashpd) (#640)" },
     { id = "RUSTSEC-2026-0370", reason = "zvariant: via zbus 5, merged into zbus 6 (#640)" },
     { id = "RUSTSEC-2026-0372", reason = "zvariant_derive: via zbus 5 (#640)" },
-    # Unmaintained, no safe upgrade. This workspace moved to jiff in #937,
-    # gpui-base and gpui-component at gpui-kit v0.11.0, and flexi_logger no
-    # longer uses it either. The one path left is gpui-pre (and its
-    # gpui-pre-scheduler), compiled only because upstream still lists it as
-    # a non-optional dependency: delete this entry with it (#947).
-    { id = "RUSTSEC-2026-0543", reason = "chrono: via gpui-pre and gpui-pre-scheduler only (#640, #947)" },
 ]
 
 [licenses]
@@ -60,7 +51,6 @@ allow = [
     "CDLA-Permissive-2.0", # webpki-roots (Mozilla CA bundle data)
     "ISC",
     "MIT",
-    "MIT-0",
     "MPL-2.0", # file-level copyleft; option-ext (dirs) and cbindgen (build-dep)
     "Unicode-3.0",
     "Unlicense",
@@ -88,7 +78,8 @@ allow-wildcard-paths = true
 
 [sources]
 # Only crates.io, plus the single pinned gpui-component git rev declared
-# in the root Cargo.toml (gpui-component, gpui-base, gpui-kit-assets).
+# in the root Cargo.toml (gpui-component, gpui-base, gpui-kit-assets,
+# gpui-kit-native-http).
 # Bumping that rev means bumping it here too.
 unknown-registry = "deny"
 unknown-git = "deny"
@@ -97,5 +88,5 @@ unknown-git = "deny"
 required-git-spec = "rev"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = [
-    "https://github.com/longbridge/gpui-component?rev=e97fe438129c5e4ccab504f2e6fafd9a4e396bba",
+    "https://github.com/longbridge/gpui-component?rev=69b14e8f8481e4e675b179c38dfff33e29b304f5",
 ]

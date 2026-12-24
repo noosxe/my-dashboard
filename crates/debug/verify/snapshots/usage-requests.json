@@ -12,215 +12,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "1346929287555830644",
-      "role": "Tab",
-      "label": "90d",
-      "bounds": {
-        "x": 1158.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1766714077197324721",
-      "role": "Tab",
-      "label": "24h",
-      "bounds": {
-        "x": 1013.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": true
-    },
-    {
-      "accesskit_id": "1801496562209196579",
-      "role": "Button",
-      "label": "Refresh",
-      "bounds": {
-        "x": 1219.0,
-        "y": 69.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "1971259976447032466",
-      "role": "TreeItem",
-      "label": "Favicon",
-      "bounds": {
-        "x": 29.0,
-        "y": 145.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "2255071138674738432",
-      "role": "ListItem",
-      "label": "Usage",
-      "bounds": {
-        "x": 438.0,
-        "y": 23.0,
-        "w": 39.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3809028410101391667",
-      "role": "Tab",
-      "label": "Requests",
-      "bounds": {
-        "x": 364.0,
-        "y": 65.0,
-        "w": 83.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "3846017331057466934",
-      "role": "Button",
-      "label": "Notifications, 0 unread",
-      "bounds": {
-        "x": 1227.0,
-        "y": 728.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "4602998836821200419",
-      "role": "TreeItem",
-      "label": "Usage",
-      "bounds": {
-        "x": 29.0,
-        "y": 173.0,
-        "w": 230.0,
-        "h": 28.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7124659103195741453",
-      "role": "Button",
-      "label": "Toggle sidebar",
-      "bounds": {
-        "x": 280.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7241300358340616271",
-      "role": "TabList",
-      "label": null,
-      "bounds": {
-        "x": 288.0,
-        "y": 65.0,
-        "w": 163.0,
-        "h": 32.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "7635772242006179208",
-      "role": "Tab",
-      "label": "30d",
-      "bounds": {
-        "x": 1107.0,
-        "y": 65.0,
-        "w": 49.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "8055557031647673285",
-      "role": "Tab",
-      "label": "1h",
-      "bounds": {
-        "x": 970.0,
-        "y": 65.0,
-        "w": 41.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10097871364551740231",
-      "role": "Tab",
-      "label": "Budget",
-      "bounds": {
-        "x": 292.0,
-        "y": 65.0,
-        "w": 70.0,
-        "h": 32.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10319697172203310840",
-      "role": "Status",
-      "label": "0 requests · as of MMM D, HH:MM · no history yet",
-      "bounds": {
-        "x": 288.0,
-        "y": 105.0,
-        "w": 955.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10504040589855407073",
-      "role": "Group",
-      "label": null,
-      "bounds": {
-        "x": 0.0,
-        "y": 0.0,
-        "w": 1276.0,
-        "h": 773.0
-      },
-      "focusable": true,
-      "focused": false
-    },
-    {
-      "accesskit_id": "10834513746264126060",
-      "role": "Link",
-      "label": "Home",
-      "bounds": {
-        "x": 374.0,
-        "y": 23.0,
-        "w": 38.0,
-        "h": 23.0
-      },
-      "focusable": false,
-      "focused": false
-    },
-    {
-      "accesskit_id": "11447690740305500471",
+      "accesskit_id": "701288646340426839",
       "role": "TreeItem",
       "label": "GitHub",
       "bounds": {
@@ -233,7 +25,46 @@
       "focused": false
     },
     {
-      "accesskit_id": "11864936100606294189",
+      "accesskit_id": "3865293203366893790",
+      "role": "Status",
+      "label": "0 requests · as of MMM D, HH:MM · no history yet",
+      "bounds": {
+        "x": 288.0,
+        "y": 105.0,
+        "w": 955.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4513713791811035010",
+      "role": "Tab",
+      "label": "30d",
+      "bounds": {
+        "x": 1107.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "4933498581452529087",
+      "role": "Tab",
+      "label": "1h",
+      "bounds": {
+        "x": 970.0,
+        "y": 65.0,
+        "w": 41.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "5410532131769877139",
       "role": "Group",
       "label": "Usage view: Requests",
       "bounds": {
@@ -246,24 +77,24 @@
       "focused": false
     },
     {
-      "accesskit_id": "12735495845953789900",
-      "role": "Label",
-      "label": "No requests recorded yet. Open a GitHub page; latency, errors and the request log appear after the first request.",
+      "accesskit_id": "5904053122580104189",
+      "role": "Tab",
+      "label": "Requests",
       "bounds": {
-        "x": 288.0,
-        "y": 157.0,
-        "w": 955.0,
-        "h": 55.0
+        "x": 364.0,
+        "y": 65.0,
+        "w": 83.0,
+        "h": 32.0
       },
-      "focusable": false,
+      "focusable": true,
       "focused": false
     },
     {
-      "accesskit_id": "12782369444481205663",
+      "accesskit_id": "6671075323698179766",
       "role": "Button",
-      "label": "Back",
+      "label": "Toggle sidebar",
       "bounds": {
-        "x": 312.0,
+        "x": 280.0,
         "y": 22.0,
         "w": 24.0,
         "h": 24.0
@@ -272,20 +103,20 @@
       "focused": false
     },
     {
-      "accesskit_id": "13460365343519204478",
-      "role": "TreeItem",
-      "label": "Home",
+      "accesskit_id": "6992480179402027671",
+      "role": "ListItem",
+      "label": "Usage",
       "bounds": {
-        "x": 29.0,
-        "y": 89.0,
-        "w": 230.0,
-        "h": 28.0
+        "x": 438.0,
+        "y": 23.0,
+        "w": 39.0,
+        "h": 23.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "13537679606253706905",
+      "accesskit_id": "7083275637417289855",
       "role": "Group",
       "label": "Range: 24h",
       "bounds": {
@@ -298,7 +129,59 @@
       "focused": false
     },
     {
-      "accesskit_id": "13573312146739392893",
+      "accesskit_id": "8779719227534895960",
+      "role": "TabList",
+      "label": null,
+      "bounds": {
+        "x": 288.0,
+        "y": 65.0,
+        "w": 163.0,
+        "h": 32.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9079797429690305066",
+      "role": "Button",
+      "label": "Notifications, 0 unread",
+      "bounds": {
+        "x": 1227.0,
+        "y": 728.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "9671601956258619313",
+      "role": "TreeItem",
+      "label": "Favicon",
+      "bounds": {
+        "x": 29.0,
+        "y": 145.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10177719410131785980",
+      "role": "TreeItem",
+      "label": "Home",
+      "bounds": {
+        "x": 29.0,
+        "y": 89.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "10290666213351974395",
       "role": "TreeItem",
       "label": "Settings",
       "bounds": {
@@ -311,7 +194,7 @@
       "focused": false
     },
     {
-      "accesskit_id": "13924615196456527772",
+      "accesskit_id": "10802556746261383574",
       "role": "Tab",
       "label": "7d",
       "bounds": {
@@ -324,20 +207,98 @@
       "focused": false
     },
     {
-      "accesskit_id": "15886595837164326356",
-      "role": "Button",
-      "label": "Forward",
+      "accesskit_id": "11194519070618539863",
+      "role": "Label",
+      "label": "No requests recorded yet. Open a GitHub page; latency, errors and the request log appear after the first request.",
       "bounds": {
-        "x": 338.0,
-        "y": 22.0,
-        "w": 24.0,
-        "h": 24.0
+        "x": 288.0,
+        "y": 157.0,
+        "w": 955.0,
+        "h": 55.0
       },
       "focusable": false,
       "focused": false
     },
     {
-      "accesskit_id": "16085546388754848401",
+      "accesskit_id": "12192896077030452753",
+      "role": "Tab",
+      "label": "Budget",
+      "bounds": {
+        "x": 292.0,
+        "y": 65.0,
+        "w": 70.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "12303340816565678402",
+      "role": "TreeItem",
+      "label": "Usage",
+      "bounds": {
+        "x": 29.0,
+        "y": 173.0,
+        "w": 230.0,
+        "h": 28.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14548895132763970375",
+      "role": "Button",
+      "label": "Back",
+      "bounds": {
+        "x": 312.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "14570968388789901646",
+      "role": "Button",
+      "label": "Refresh",
+      "bounds": {
+        "x": 1219.0,
+        "y": 69.0,
+        "w": 24.0,
+        "h": 24.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15127140699014641716",
+      "role": "Group",
+      "label": null,
+      "bounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1276.0,
+        "h": 773.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15571922787058524163",
+      "role": "Link",
+      "label": "Home",
+      "bounds": {
+        "x": 374.0,
+        "y": 23.0,
+        "w": 38.0,
+        "h": 23.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "15628950029155621735",
       "role": "TabList",
       "label": null,
       "bounds": {
@@ -345,6 +306,45 @@
         "y": 65.0,
         "w": 245.0,
         "h": 32.0
+      },
+      "focusable": false,
+      "focused": false
+    },
+    {
+      "accesskit_id": "16671614911070238061",
+      "role": "Tab",
+      "label": "90d",
+      "bounds": {
+        "x": 1158.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": false
+    },
+    {
+      "accesskit_id": "17091399700711732138",
+      "role": "Tab",
+      "label": "24h",
+      "bounds": {
+        "x": 1013.0,
+        "y": 65.0,
+        "w": 49.0,
+        "h": 32.0
+      },
+      "focusable": true,
+      "focused": true
+    },
+    {
+      "accesskit_id": "17653121525447091068",
+      "role": "Button",
+      "label": "Forward",
+      "bounds": {
+        "x": 338.0,
+        "y": 22.0,
+        "w": 24.0,
+        "h": 24.0
       },
       "focusable": false,
       "focused": false

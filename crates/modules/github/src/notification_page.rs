@@ -892,6 +892,18 @@ mod tests {
         .unwrap()
     }
 
+    /// `mock.verbs()` with the page's two opening requests in one order.
+    /// The auto-mark PATCH and the thread GET are dispatched together and
+    /// run in parallel (docs/0026 §4.3), so which reaches the transport
+    /// first depends on the executor: the test scheduler picks by seed.
+    fn verbs_after_open(mock: &LaneMock) -> Vec<Verb> {
+        let mut verbs = mock.verbs();
+        if verbs.starts_with(&[Verb::Get, Verb::Patch]) {
+            verbs.swap(0, 1);
+        }
+        verbs
+    }
+
     fn lane_mock(
         patch_failures: usize,
         get_status: u16,
@@ -1049,7 +1061,7 @@ mod tests {
         let mock = lane_mock(0, 200, thread_payload("PullRequest", Some("u"), false));
         let (page, vcx) = probe_page(cx, probe_seed(true, "PullRequest", Some("u")), mock.clone());
         vcx.run_until_parked();
-        assert_eq!(mock.verbs(), vec![Verb::Patch, Verb::Get]);
+        assert_eq!(verbs_after_open(&mock), vec![Verb::Patch, Verb::Get]);
         let (read, mark) = vcx.read(|cx| {
             let p = page.read(cx);
             (p.read, p.mark)
@@ -1111,7 +1123,10 @@ mod tests {
         });
         assert!(read);
         assert_eq!(mark, MarkState::Idle);
-        assert_eq!(mock.verbs(), vec![Verb::Patch, Verb::Get, Verb::Patch]);
+        assert_eq!(
+            verbs_after_open(&mock),
+            vec![Verb::Patch, Verb::Get, Verb::Patch]
+        );
     }
 
     #[gpui::test]
@@ -1435,7 +1450,10 @@ mod tests {
         vcx.simulate_click(button.center(), gpui::Modifiers::default());
         vcx.run_until_parked();
         assert_eq!(settled.get(), 1, "one DoneSettled per settled DELETE");
-        assert_eq!(mock.verbs(), vec![Verb::Patch, Verb::Get, Verb::Delete]);
+        assert_eq!(
+            verbs_after_open(&mock),
+            vec![Verb::Patch, Verb::Get, Verb::Delete]
+        );
     }
 
     #[gpui::test]
@@ -1475,7 +1493,7 @@ mod tests {
         vcx.run_until_parked();
         assert_eq!(settled.get(), 1);
         assert_eq!(
-            mock.verbs(),
+            verbs_after_open(&mock),
             vec![Verb::Patch, Verb::Get, Verb::Delete, Verb::Delete]
         );
     }

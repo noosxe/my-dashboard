@@ -122,13 +122,14 @@
           src = lib.cleanSource ./.;
           cargoLock = {
             lockFile = ./Cargo.lock;
-            # 0.11.0 = gpui-component git rev e97fe438 in Cargo.lock (the
-            # gpui-kit v0.11.0 bump); hashes below are the vendored-tarball FODs.
+            # 1.1.0 = gpui-component git rev 69b14e8f in Cargo.lock (the
+            # gpui-kit v1.1.0 bump); hashes below are the vendored-tarball FODs.
             outputHashes = {
-              "gpui-base-0.11.0" = "sha256-3XuIUQA7cyyyWXlY+LhKbw1KUFUypaUj3gd0muXsCmA=";
-              "gpui-component-0.11.0" = "sha256-3XuIUQA7cyyyWXlY+LhKbw1KUFUypaUj3gd0muXsCmA=";
-              "gpui-component-macros-0.11.0" = "sha256-3XuIUQA7cyyyWXlY+LhKbw1KUFUypaUj3gd0muXsCmA=";
-              "gpui-kit-assets-0.11.0" = "sha256-3XuIUQA7cyyyWXlY+LhKbw1KUFUypaUj3gd0muXsCmA=";
+              "gpui-base-1.1.0" = "sha256-1GsZM4uTIoHYslU0PNOJYoR8+dhts7Uku22ZsCzMeH8=";
+              "gpui-component-1.1.0" = "sha256-1GsZM4uTIoHYslU0PNOJYoR8+dhts7Uku22ZsCzMeH8=";
+              "gpui-component-macros-1.1.0" = "sha256-1GsZM4uTIoHYslU0PNOJYoR8+dhts7Uku22ZsCzMeH8=";
+              "gpui-kit-assets-1.1.0" = "sha256-1GsZM4uTIoHYslU0PNOJYoR8+dhts7Uku22ZsCzMeH8=";
+              "gpui-kit-native-http-1.1.0" = "sha256-1GsZM4uTIoHYslU0PNOJYoR8+dhts7Uku22ZsCzMeH8=";
             };
           };
 
@@ -253,7 +254,7 @@
         # packaging. `nix flake check` deliberately skips legacyPackages.
         # Boundary (verified 2026-10-14): the cargo fetch/vendor FODs
         # build on darwin — that is what a hash refresh needs — but the
-        # full build stops at gpui-pre-apple Metal shader compilation,
+        # full build stops at the Metal shader compilation in GPUI's build,
         # which cannot see the host xcrun from inside the sandbox. Darwins
         # build the app via the dev shell, not nix (decision).
         legacyPackages.my-dashboard = my-dashboard;
@@ -295,7 +296,7 @@
               lib.optionalString isLinux ''
                 export PATH="${atSpi}/libexec:$PATH"
               ''
-              # gpui-pre >= 0.3.7 compiles Metal shaders at build time
+              # GPUI compiles Metal shaders at build time
               # (README "Development"): shadow xcrun with the delegating
               # wrapper so `metal`/`metallib` resolve Xcode's downloadable
               # Metal Toolchain while SDK queries stay on the stock shim

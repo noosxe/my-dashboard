@@ -94,7 +94,7 @@ fn main() {
         // keeps a macOS app alive with no windows. `LastWindowClosed`
         // calls `cx.quit()` once the single window is removed — the same
         // graceful path as Cmd+Q and the bridge's `app.quit`, so the
-        // `on_app_quit` flushes below still run (pinned gpui-pre
+        // `on_app_quit` flushes below still run (pinned gpui-fast
         // `app.rs`, `QuitMode`). Linux already behaved this way.
         .with_quit_mode(QuitMode::LastWindowClosed)
         // Avatar rows fetch remote images through gpui's asset loader
@@ -317,6 +317,7 @@ fn main() {
                     // Theme::change — see gpui-component root.rs render().
                     cx.new(|cx| Root::new(shell, window, cx))
                 })
+                .await
                 .expect("Failed to open window");
                 log::info!(target: "dashboard_app", "window opened");
             })

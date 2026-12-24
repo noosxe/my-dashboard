@@ -24,9 +24,9 @@
 
 # Home → GitHub → beacon; the Open PRs lane lists PR 101 under its old title.
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -62,6 +62,6 @@ assert-request "PrDetail" generation=1 status=200
 # the list answers generation 1 and the row carries the new title.
 sleep 33
 # The repo crumb.
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #101: Parser: accept trailing commas in manifest lists (v2)"
 assert-request "RepoPulls" generation=1 status=200

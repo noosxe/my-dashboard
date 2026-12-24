@@ -72,7 +72,9 @@ assert-baseline home
 # Re-keyed once more at the gpui-pre 0.3.12 bump (gpui-kit v0.9.1): the
 # framework changed how it hashes an element's id path, so every node id
 # in every receipt script moved. Structure and labels did not.
-click 4602998836821200419 --wait-frame
+# And again at the gpui-kit v1.1.0 bump (gpui-fast 0.1.24): ids moved,
+# roles, labels and bounds did not (old and new trees matched node by node).
+click 12303340816565678402 --wait-frame
 # The page reads its history off the UI thread (docs/0082 D11): settle
 # on the loaded honesty line, never the "Reading history" one.
 wait-label "requests · as of"
@@ -89,7 +91,7 @@ assert-baseline usage-budget
 # quota tab it replaced retired with #696). The view-switch segment's
 # id derives like the sidebar's: stable on this fresh-boot route. Over
 # the empty ledger both views show the page-level Empty (0082 D18).
-click 3809028410101391667 --wait-frame
+click 5904053122580104189 --wait-frame
 assert-label "No requests recorded yet"
 audit
 tab-stops
@@ -100,13 +102,13 @@ assert-baseline usage-requests
 # bounds-center fallback.
 # The hub golden pins the page beneath the popover too: it re-captured
 # with the Requests view underneath (#696).
-click 3846017331057466934 --wait-frame
+click 9079797429690305066 --wait-frame
 wait-label "Clear all"
 audit
 assert-baseline hub
 
 # Back home — the review's home state, re-visited after navigation.
-click 13460365343519204478 --wait-frame
+click 10177719410131785980 --wait-frame
 assert-label "Open GitHub module"
 audit
 assert-baseline home-return
@@ -116,7 +118,7 @@ assert-baseline home-return
 # only while signed in (docs/0082 D13), and signed out the page carries
 # no label of its own. So the hop asserts Home is gone and the golden
 # pins the rest (the `GitHub` breadcrumb).
-click 15776801031240449995 --wait-frame
+click 17595204381533423638 --wait-frame
 assert-no-label "Open GitHub module"
 audit
 assert-baseline github

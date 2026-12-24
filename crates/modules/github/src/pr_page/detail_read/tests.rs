@@ -120,14 +120,8 @@ impl Rig {
     /// holds the page entity: a held handle would keep it alive after a close.
     fn open(&self, cx: &mut TestAppContext) -> gpui::AnyWindowHandle {
         let state = self.state.clone();
-        cx.update(|cx| {
-            let window = cx
-                .open_window(gpui::WindowOptions::default(), |window, cx| {
-                    cx.new(|cx| PrDetailPage::new(state, REPO.into(), NUMBER, None, window, cx))
-                })
-                .expect("the window opens");
-            window.into()
-        })
+        cx.add_window(|window, cx| PrDetailPage::new(state, REPO.into(), NUMBER, None, window, cx))
+            .into()
     }
 
     fn close(&self, cx: &mut TestAppContext, handle: gpui::AnyWindowHandle) {

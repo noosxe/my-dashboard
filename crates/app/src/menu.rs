@@ -1,7 +1,7 @@
 //! App menu bar (docs/0002 D12): the macOS native menu bar via gpui's
 //! `App::set_menus`. Menu-item clicks arrive as dispatched actions —
 //! the platform routes them through `App::dispatch_action` (pinned
-//! gpui-pre `platform/app_menu.rs`, `on_app_menu_action`) — so every
+//! gpui-fast `platform/app_menu.rs`, `on_app_menu_action`) — so every
 //! item is backed by a plain `App::on_action` handler. Only the three
 //! window commands need plumbing, via the captured `AnyWindowHandle`.
 //! Linux installs nothing yet (the menu call and its bindings are

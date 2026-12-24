@@ -24,9 +24,9 @@
 --session prcaps
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -38,7 +38,7 @@ mouse down 900 376
 mouse up 900 376
 wait-label "Conversation (252)"
 assert-label "170 older on github.com"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 107: pending review as a notice, never a row.
@@ -49,7 +49,7 @@ assert-label "You have a pending review on GitHub"
 assert-label "Open on GitHub"
 assert-no-label "PENDING"
 assert-no-label "Delete"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 110: capped threads. The Files tab shows both cap rows.
@@ -62,7 +62,7 @@ mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
 wait-label "+128 more review threads on github.com"
 assert-label "+129 more comments on github.com"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 111: the failed threads read shows its retry row (the error text is a
@@ -75,5 +75,5 @@ mouse down 639 155
 mouse up 639 155 --wait-frame
 wait-label "Diff for crates/manifest/src/parser.rs"
 wait-label "Retry loading review threads"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"

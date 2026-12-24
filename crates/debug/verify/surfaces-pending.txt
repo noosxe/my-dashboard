@@ -16,13 +16,13 @@
 --session audit
 
 # → settings (sidebar TreeItem id; the sidebar is chrome on every page).
-click 13573312146739392893 --wait-frame
+click 10290666213351974395 --wait-frame
 assert-label "Appearance"
 audit
 assert-baseline settings
 
 # → favicon module (sidebar TreeItem id).
-click 1971259976447032466 --wait-frame
+click 9671601956258619313 --wait-frame
 assert-label "Emoji"
 audit
 assert-baseline favicon

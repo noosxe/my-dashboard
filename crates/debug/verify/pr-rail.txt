@@ -36,9 +36,9 @@
 --session prrail
 
 assert-label "Open GitHub module"
-click 11447690740305500471 --wait-frame
+click 701288646340426839 --wait-frame
 wait-label "Filter repositories"
-click 349678605523893363
+click 8480746617630203675
 type beacon
 key down
 key enter
@@ -97,7 +97,7 @@ mouse down 1053 631
 mouse up 1053 631 --wait-frame
 assert-no-label "Filter labels"
 wait-label "Edit labels"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 102: overflow stress. The rail scrolls: Edit milestone moves.
@@ -119,7 +119,7 @@ assert-diff-label rail-top rail-scrolled "Edit milestone"
 # (docs/0083 D1), and its Update button with it.
 assert-label "Out of date with main"
 assert-label "Choose how to update the branch"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 103: draft with nothing filled in.
@@ -131,7 +131,7 @@ assert-label "Edit reviewers"
 assert-label "Edit assignees"
 assert-label "Edit labels"
 assert-label "Edit milestone"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 104: merged. No Edit; the empty sections are left out.
@@ -144,7 +144,7 @@ assert-no-label "Edit assignees"
 assert-no-label "Edit labels"
 assert-no-label "Edit milestone"
 assert-no-label "None requested"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
 
 # 105: closed, read-only viewer.
@@ -155,5 +155,5 @@ assert-no-label "Edit reviewers"
 assert-no-label "Edit assignees"
 assert-no-label "Edit labels"
 assert-no-label "Edit milestone"
-click 12782369444481205663 --wait-frame
+click 14548895132763970375 --wait-frame
 wait-label "PR #108: Loader: a PR that fails its detail read"
