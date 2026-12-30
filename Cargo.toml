@@ -125,12 +125,12 @@ rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
 # Data-URI embeds for the emitted favicon.svg (docs/0064 D4) — lockfile
 # copy via gpui, no new compile.
 base64 = "0.23"
-smallvec = "1"
+smallvec = "2"
 # Debug bridge (docs/0010 D3): unbounded channel for socket-thread →
 # main-thread job marshalling.
 futures = "0.3"
 atspi = { version = "0.30", default-features = false, features = ["proxies"] }
-zbus = "5"
+zbus = "6"
 # Logging (docs/0008): emit through the `log` facade (gpui does too — its
 # diagnostics flow through our subscriber); flexi_logger 0.31 backend:
 # rotating file + stderr duplicate, RUST_LOG override.
