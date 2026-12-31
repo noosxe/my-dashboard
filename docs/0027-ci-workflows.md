@@ -178,7 +178,7 @@ Four pins, one release, bumped **deliberately, in one PR**:
 |---|---|
 | Dev shell | `flake.nix` — `rust-bin.stable."<x.y.z>"` |
 | CI | `.github/workflows/ci-jobs.yml` — `RUST_TOOLCHAIN` |
-| Verification image | `docker/Dockerfile` — `FROM rust:<x.y.z>@sha256:…` (docs/0071 D2, §5) |
+| Verification image | `docker/Dockerfile` — `FROM docker.io/library/rust:<x.y.z>@sha256:…` (docs/0071 D2, §5) |
 | Workspace | `Cargo.toml` — `[workspace.package] rust-version` |
 
 `scripts/check-toolchain-pins.sh` fails when they disagree; it is the
