@@ -407,9 +407,9 @@ gpui_platform = { git = "https://github.com/zed-industries/zed", features = ["fo
 gpui-component = { git = "https://github.com/longbridge/gpui-component" }
 gpui-component-assets = { git = "https://github.com/longbridge/gpui-component" }
 
-# Keep debug info cheap in dev builds.
+# Keep debug info cheap in dev builds (docs/0027 D15).
 [profile.dev]
-debug = "limited"
+debug = "line-tables-only"
 
 # Optimize hot-path crates even in dev builds — mirrors upstream gpui-component's
 # own workspace tuning; makes dev builds render smoothly instead of stuttering.

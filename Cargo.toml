@@ -142,9 +142,13 @@ flexi_logger = "0.32"
 ureq = { version = "2", default-features = false, features = ["tls", "json", "gzip"] }
 keyring = { version = "3", features = ["apple-native", "windows-native", "sync-secret-service"] }
 
-# Keep debug info cheap in dev builds.
+# Line tables only: backtraces keep file and line, at a much smaller binary and
+# target dir (docs/0027 D15). A debugger can't inspect variables; for one
+# session with full debug info, set CARGO_PROFILE_DEV_DEBUG=full (its first
+# build compiles everything again), with its own --target-dir: the large
+# artifacts can be deleted alone, and target/debug/my-dashboard stays as it is.
 [profile.dev]
-debug = "limited"
+debug = "line-tables-only"
 
 # Optimize hot-path crates even in dev builds — mirrors upstream gpui-component's
 # own workspace tuning; makes dev builds render smoothly instead of stuttering.

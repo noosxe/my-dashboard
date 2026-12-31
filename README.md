@@ -169,6 +169,17 @@ linker instead:
 env -u CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS cargo build
 ```
 
+Dev and test builds carry line tables only: backtraces show file and line, but
+a debugger can't inspect variables. For one session with full debug info
+([docs/0027](docs/0027-ci-workflows.md) D15), set the level as below. The first
+such build compiles everything again. The separate target dir lets you delete
+the large artifacts on their own and leaves `target/debug/my-dashboard` as it
+is:
+
+```bash
+CARGO_PROFILE_DEV_DEBUG=full cargo build --target-dir target/full-debug
+```
+
 The debug bridge works on macOS in attach mode without that stack
 (`logs`, `key`/`type`/`mouse`, `doctor`); tree-backed verbs (`tree`,
 `wait-frame`, `click`/`focus <id>`) are gated there with a console
