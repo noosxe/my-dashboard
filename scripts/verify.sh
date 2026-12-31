@@ -66,12 +66,21 @@ if [ "${1:-}" = "--gpu" ]; then
   # The container user must be able to open the node: join its group.
   # Rootless Podman can't add a group by number (the host's id is not mapped
   # into the container); `keep-groups` keeps the caller's groups instead.
+  # Remote Podman (a client talking to a service) refuses that too, so there
+  # only a node that is open to everyone works.
   # The version is asked because `docker` may itself be Podman.
   case "$("$ENGINE" --version)" in
-    *podman*) GROUP=keep-groups ;;
+    *podman*)
+      if [ "$("$ENGINE" info --format '{{.Host.ServiceIsRemote}}')" = true ]; then
+        GROUP=
+        echo "verify.sh: remote Podman can't pass on your groups: $NODE must be open to all users" >&2
+      else
+        GROUP=keep-groups
+      fi
+      ;;
     *) GROUP=$(stat -c %g "$NODE") ;;
   esac
-  GPU_ARGS=(--device "$NODE" --group-add "$GROUP"
+  GPU_ARGS=(--device "$NODE" ${GROUP:+--group-add "$GROUP"}
     -e WLR_RENDERER=gles2 -e WLR_RENDER_DRM_DEVICE="$NODE")
   TARGET=verify-gpu
   IMAGE=my-dashboard-verify-gpu
