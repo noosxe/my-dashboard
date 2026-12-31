@@ -212,7 +212,9 @@ measured there is dominated by software rasterization. To compare builds on hard
   `--device`, adds the node's group with `--group-add` so a non-root
   container user can open it (under Podman, `--group-add keep-groups`, which
   keeps the caller's own groups, because rootless Podman can't add a host
-  group by number; it needs the `crun` runtime), and sets `WLR_RENDERER=gles2` plus
+  group by number; it needs the `crun` runtime. Remote Podman, a client talking
+  to a service, refuses `keep-groups`: there the wrapper passes no group, and
+  only a node open to all users works), and sets `WLR_RENDERER=gles2` plus
   `WLR_RENDER_DRM_DEVICE=<node>`. The compositor must leave pixman: a
   hardware Vulkan client presents through dmabuf, which pixman cannot
   import. The entrypoint honors a preset `WLR_RENDERER` and defaults to

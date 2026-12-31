@@ -17,12 +17,13 @@ for tool in bash dirname env grep head cut cat stat basename sha256sum shasum; d
 done
 bash_bin=$(command -v bash)
 
-# stub <name> <ps exit status> [version text]
+# stub <name> <ps exit status> [version text] [remote: true|false]
 stub() {
   cat >"$tmp/bin/$1" <<STUB
 #!$bash_bin
 case "\$1" in
   ps) exit $2 ;;
+  info) echo ${4:-false} ;;
   --version) echo "${3:-$1 version 1.0}" ;;
   *) echo "$1 \$*" >>"$log" ;;
 esac
@@ -107,6 +108,12 @@ run -- --gpu /dev/null true
 uses podman "gpu on podman"
 printf '%s\n' "$calls" | grep -q -- "--group-add keep-groups " ||
   { echo "FAIL: gpu on podman: no keep-groups: $calls"; fail=1; }
+
+reset && stub podman 0 "podman version 1.0" true
+run -- --gpu /dev/null true
+uses podman "gpu on remote podman"
+printf '%s\n' "$calls" | grep -q -- "--group-add" &&
+  { echo "FAIL: gpu on remote podman: unexpected --group-add: $calls"; fail=1; }
 
 reset && stub docker 0 "podman version 1.0"
 run -- --gpu /dev/null true
