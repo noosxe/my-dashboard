@@ -1,5 +1,5 @@
 #!/bin/sh
-# In-container session bootstrap (docs/0071 D5): every `docker run`
+# In-container session bootstrap (docs/0071 D5): every container run
 # lands inside a dbus session with the headless-sway environment the
 # debug bridge needs — builds, tests and receipt verbs all run without
 # per-run setup. WLR_RENDERER defaults to pixman (`verify.sh --gpu`

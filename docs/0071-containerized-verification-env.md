@@ -4,6 +4,9 @@
 #523 into a committed, reproducible environment: `docker/Dockerfile`,
 `docker/entrypoint.sh` and `scripts/verify.sh`.*
 
+> **Amended 2026-12-31** (D2, D6, D7, D10): `scripts/verify.sh` runs on
+> Docker or Podman. "Container" below means either.
+
 > **Amended 2026-10-23** (D9): UI receipts are captured only here, never
 > on the macOS host; signed-in surfaces use the docs/0081 §12.1 fixtures.
 
@@ -35,15 +38,16 @@ The image carries tooling and system libraries only. `scripts/verify.sh`
 bind-mounts the working tree at `/work`, so every run verifies the tree
 exactly as it stands — no stale baked-in sources, no rebuild of the image
 per change. Consequence: the image changes rarely (D2/D3 only), and
-`docker build` in the wrapper is a near-instant cached no-op.
+the image build in the wrapper is a near-instant cached no-op.
 
 ### D2 — Base pinned by digest, bumped in lockstep
 
-`FROM rust:1.100.1@sha256:d8efef41…` — tag *and* digest, matching
+`FROM docker.io/library/rust:1.100.1@sha256:d8efef41…` — registry written out
+(Podman doesn't assume Docker Hub for a short name), tag *and* digest, matching
 the dev-shell flake's explicit release, `RUST_TOOLCHAIN` in
 `.github/workflows/ci-jobs.yml` and `rust-version` in `Cargo.toml` (docs/0027
 D4's four-way lockstep, enforced by `scripts/check-toolchain-pins.sh`). The
-digest is the Docker analogue of CI's SHA-pinned actions: re-pulling the
+digest is the image analogue of CI's SHA-pinned actions: re-pulling the
 same tag months later must not silently change the verification env.
 
 ### D3 — apt set: CI's list plus the verification stack
@@ -84,14 +88,14 @@ silently breaks. Same fail-safe shape as CI's sudo guard.
 `docker/entrypoint.sh` creates `XDG_RUNTIME_DIR` (0700), sets
 `WLR_BACKENDS=headless`, `WLR_LIBINPUT_NO_DEVICES=1`,
 `WLR_RENDERER=pixman`, and `exec`s `dbus-run-session -- "$@"`. Every
-`docker run` therefore lands receipt-ready — builds, tests and session
+container run therefore lands receipt-ready — builds, tests and session
 verbs need zero per-run setup — and the wrapped command's exit code
 becomes the container's.
 
 Consequence: the debug session record and the a11y bus live in the
 container's `XDG_RUNTIME_DIR`, so **a receipt chain is one wrapper
 invocation**, `session start` through `session stop` (§4). Session
-state deliberately does not survive across `docker run`s — the same
+state deliberately does not survive across container runs — the same
 isolated-and-disposable contract AGENTS prescribes for sessions.
 
 ### D6 — Warm caches ride named volumes; the volume shadows CARGO_HOME
@@ -107,9 +111,12 @@ part of the deal:
   directory *copies* that directory — so the volume shadows
   `CARGO_HOME`, including the `cargo`/rustup shims;
 - therefore a base bump (D2) must recreate both volumes
-  (`docker volume rm gpui-diff-cargo-cache gpui-diff-target`), or the
-  stale shims shadow the new toolchain. §5 bakes this into the bump
-  ritual.
+  (`docker volume rm gpui-diff-cargo-cache gpui-diff-target`, or the same
+  with `podman`), or the stale shims shadow the new toolchain. §5 bakes
+  this into the bump ritual.
+
+Docker and Podman each keep their own images and volumes, so the first run
+after changing engines is a cold one.
 
 **One target volume, many checkouts.** Every checkout (clone or
 worktree) is mounted at `/work` and shares `gpui-diff-target`. Cargo
@@ -143,10 +150,18 @@ find `./target/debug/my-dashboard` on the bind mount, a *macOS* binary.
 
 ### D7 — `scripts/verify.sh` is the only sanctioned invocation
 
-One file owns the image name, build, mounts, volume names and env. No
-bare `docker run` invocations in PR bodies or session transcripts
+One file owns the engine, image name, build, mounts, volume names and env. No
+bare `docker run` or `podman run` invocations in PR bodies or session transcripts
 anymore; the wrapper is small enough to read, and changes to it are
 reviewed like any code.
+
+**The engine** is Docker or Podman (`scripts/lib/verify-engine.sh`, tested by
+`scripts/test-verify-engine.sh` with stub engines; CI runs it). The wrapper
+takes the first of `docker` and `podman` that is installed and answers `ps`
+for the current user, so a machine with a running Docker behaves as it did
+before and one without Docker access uses Podman. `VERIFY_ENGINE=docker` or
+`VERIFY_ENGINE=podman` forces one; if it doesn't work, the wrapper stops with
+an error and does not try the other.
 
 **Release-semantics commands are refused** (docs/0088 D8): before starting
 anything, the wrapper scans its arguments, `bash -c '…'` strings included,
@@ -167,7 +182,9 @@ container; CI runs it).
 
 Root inside the container is fine; the isolation boundary is the
 container itself. Only the repo is mounted — never `$HOME`, never
-credential stores, never the Docker socket.
+credential stores, never the engine's socket. Files the container writes into
+the repo belong to root under rootful Docker on Linux; under rootless Podman
+the container's root is the user who ran the wrapper, so they belong to them.
 
 ### D9 — UI receipts are container-only *(amendment, 2026-10-23)*
 
@@ -193,7 +210,9 @@ measured there is dominated by software rasterization. To compare builds on hard
   node whose `device/vendor` is `0x1002` (a Mesa-driven AMD node, since the
   numbering of render nodes varies per boot). The wrapper passes it with
   `--device`, adds the node's group with `--group-add` so a non-root
-  container user can open it, and sets `WLR_RENDERER=gles2` plus
+  container user can open it (under Podman, `--group-add keep-groups`, which
+  keeps the caller's own groups, because rootless Podman can't add a host
+  group by number; it needs the `crun` runtime), and sets `WLR_RENDERER=gles2` plus
   `WLR_RENDER_DRM_DEVICE=<node>`. The compositor must leave pixman: a
   hardware Vulkan client presents through dmabuf, which pixman cannot
   import. The entrypoint honors a preset `WLR_RENDERER` and defaults to
@@ -261,7 +280,7 @@ default linker, because rustdoc reads `RUSTDOCFLAGS`, not these flags.
 A later wild version bump keeps the same flags and path, so cargo does not
 see it and may leave binaries in the target volume linked by the old one. To
 relink them, remove the target volume with `docker volume rm gpui-diff-target`
-(the next build starts from nothing).
+or `podman volume rm gpui-diff-target` (the next build starts from nothing).
 
 To link without wild: `scripts/verify.sh env -u
 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS cargo build`, or
@@ -290,6 +309,7 @@ measured; only that a small crate links with wild and runs, under emulation.
 | `docker/Dockerfile` | The environment: digest-pinned base, apt set (D3), shim (D4), env (D6); `verify-gpu` stage (D10); wild (D11) |
 | `docker/entrypoint.sh` | Session bootstrap (D5); `WLR_RENDERER` overridable (D10) |
 | `scripts/verify.sh` | Host-side canonical entry (D7): build-if-stale, run with mounts; `--gpu` (D10) |
+| `scripts/lib/verify-engine.sh` | Host-side: picks Docker or Podman (D7) |
 | `scripts/lib/verify-checkout.sh` | In-container, ahead of the command: rebuild trigger after a checkout switch (D6) |
 
 ## 4. Canonical recipes
@@ -688,7 +708,7 @@ tag + digest in `docker/Dockerfile`, the release in `flake.nix`,
 merging, recreate the caches and pay the one cold build:
 
 ```sh
-docker volume rm gpui-diff-cargo-cache gpui-diff-target
+docker volume rm gpui-diff-cargo-cache gpui-diff-target   # or: podman volume rm …
 ```
 
 ## 6. Non-goals

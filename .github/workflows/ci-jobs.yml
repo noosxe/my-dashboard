@@ -147,6 +147,8 @@ jobs:
         run: scripts/check-toolchain-pins.sh
       - name: verify.sh refuses release-semantics commands (docs/0088 D8)
         run: scripts/test-verify-guard.sh
+      - name: verify.sh picks Docker or Podman (docs/0071 D7)
+        run: scripts/test-verify-engine.sh
       - name: Restore apt archive cache (.debs)
         # docs/0027 D10: the downloaded .debs are cached, not the
         # installed files — dpkg still runs every postinst/trigger. The
