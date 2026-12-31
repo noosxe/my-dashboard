@@ -68,16 +68,14 @@ if [ "${1:-}" = "--gpu" ]; then
   # into the container); `keep-groups` keeps the caller's groups instead.
   # Remote Podman (a client talking to a service) refuses that too, so there
   # only a node that is open to everyone works.
-  # The version is asked because `docker` may itself be Podman.
-  case "$("$ENGINE" --version)" in
-    *podman*)
-      if [ "$("$ENGINE" info --format '{{.Host.ServiceIsRemote}}')" = true ]; then
-        GROUP=
-        echo "verify.sh: remote Podman can't pass on your groups: $NODE must be open to all users" >&2
-      else
-        GROUP=keep-groups
-      fi
+  # `docker` may itself be Podman, and a symlink to it even reports itself as
+  # docker, so ask for a field only Podman's `info` has.
+  case "$("$ENGINE" info --format '{{.Host.ServiceIsRemote}}' 2>/dev/null)" in
+    true)
+      GROUP=
+      echo "verify.sh: remote Podman can't pass on your groups: $NODE must be open to all users" >&2
       ;;
+    false) GROUP=keep-groups ;;
     *) GROUP=$(stat -c %g "$NODE") ;;
   esac
   GPU_ARGS=(--device "$NODE" ${GROUP:+--group-add "$GROUP"}

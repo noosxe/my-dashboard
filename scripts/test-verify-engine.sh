@@ -17,14 +17,20 @@ for tool in bash dirname env grep head cut cat stat basename sha256sum shasum; d
 done
 bash_bin=$(command -v bash)
 
-# stub <name> <ps exit status> [version text] [remote: true|false]
+# stub <name> <ps exit status> [remote: true|false|none] [version text]
+# `remote` is what `info` answers for Podman's ServiceIsRemote; `none` fails as
+# Docker, which has no such field. It defaults by name.
 stub() {
+  local remote=${3:-}
+  if [ -z "$remote" ]; then
+    if [ "$1" = podman ]; then remote=false; else remote=none; fi
+  fi
   cat >"$tmp/bin/$1" <<STUB
 #!$bash_bin
 case "\$1" in
   ps) exit $2 ;;
-  info) echo ${4:-false} ;;
-  --version) echo "${3:-$1 version 1.0}" ;;
+  info) if [ $remote = none ]; then echo "template error" >&2; exit 1; fi; echo $remote ;;
+  --version) echo "${4:-$1 version 1.0}" ;;
   *) echo "$1 \$*" >>"$log" ;;
 esac
 STUB
@@ -109,13 +115,14 @@ uses podman "gpu on podman"
 printf '%s\n' "$calls" | grep -q -- "--group-add keep-groups " ||
   { echo "FAIL: gpu on podman: no keep-groups: $calls"; fail=1; }
 
-reset && stub podman 0 "podman version 1.0" true
+reset && stub podman 0 true
 run -- --gpu /dev/null true
 uses podman "gpu on remote podman"
 printf '%s\n' "$calls" | grep -q -- "--group-add" &&
   { echo "FAIL: gpu on remote podman: unexpected --group-add: $calls"; fail=1; }
 
-reset && stub docker 0 "podman version 1.0"
+# A `docker` symlinked to Podman reports itself as docker.
+reset && stub docker 0 false "docker version 1.0"
 run -- --gpu /dev/null true
 printf '%s\n' "$calls" | grep -q -- "--group-add keep-groups " ||
   { echo "FAIL: gpu on a docker that is podman: no keep-groups: $calls"; fail=1; }
