@@ -16,6 +16,18 @@ updates:
         applies-to: version-updates
         patterns:
           - "*"
+    # Majors held back because their types cross into a dependency that is
+    # still on the previous major. `update-types` only limits version updates;
+    # security updates are unaffected.
+    ignore:
+      # A SmallVec is passed into gpui::RenderImage::new, and gpui-fast uses
+      # smallvec 1. Remove once gpui-fast uses smallvec 2.
+      - dependency-name: "smallvec"
+        update-types: ["version-update:semver-major"]
+      # A zbus connection is passed into atspi, and atspi uses zbus 5. Remove
+      # once atspi uses zbus 6.
+      - dependency-name: "zbus"
+        update-types: ["version-update:semver-major"]
   # Weekly updates for the pinned workflow action (docs/0027 D5):
   # actions/checkout is SHA-pinned in .github/workflows/ci-jobs.yml; Dependabot
   # opens PRs that move the pin to the newest release, grouped into a single PR.
