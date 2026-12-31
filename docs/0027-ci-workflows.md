@@ -211,6 +211,11 @@ under the same rule and the same dependabot coverage: `Swatinem/rust-cache`
 `actions/cache/restore` + `actions/cache/save` (v6.1.0, D10). The flake
 update workflow (D11) adds `DeterminateSystems/nix-installer-action`
 (v23), same rule.
+The cargo ecosystem ignores major releases of `smallvec` and `zbus`: their
+types are passed into gpui-fast and atspi, which still use smallvec 1 and
+zbus 5. The ignores use `update-types`, which limits version updates only, so
+security updates still open. Each is removed once its dependency moves.
+
 The workflow pins the `GITHUB_TOKEN` to `permissions: contents: read`
 at the top level, so it never falls back to the repository's default token
 scopes. No CI job writes to the repo, and the cache actions authenticate with
