@@ -356,8 +356,8 @@ jobs (D3):
    keeps apt and dpkg fully in charge and needs only `actions/cache`.
 
 2. **No debug info**: workflow-level `CARGO_PROFILE_DEV_DEBUG: "0"`
-   overrides the workspace's `debug = "limited"`. Nothing in CI runs a
-   debugger. The `test` profile inherits `dev` (Cargo reference,
+   overrides the workspace's dev-profile level (`limited` at the time,
+   `line-tables-only` since D15). Nothing in CI runs a debugger. The `test` profile inherits `dev` (Cargo reference,
    Profiles), so `cargo test` follows; checked with a probe crate: `cargo
    test -v` drops `-C debuginfo=1` under the variable, so no separate
    `CARGO_PROFILE_TEST_DEBUG` is needed. rust-cache hashes `CARGO*` env
@@ -675,6 +675,53 @@ Measured on two `ubuntu-24.04` runners, each building with both linkers
 About 1.3 s of a warm step (3 to 4 %), while the two runners differ by about
 7 s with the same linker, and nothing on a cold build. Not worth a second
 pinned download and a flag that differs from the dev shell's.
+
+### D15 — Dev profile: line tables only
+
+`[profile.dev]` sets `debug = "line-tables-only"` (it was `limited`). The
+`test` profile inherits it. Backtraces and `addr2line` keep function names,
+files and lines; a debugger can no longer inspect variables. CI is not
+affected: it builds with no debug info (D10).
+
+For one debugging session with full debug info:
+
+```bash
+CARGO_PROFILE_DEV_DEBUG=full cargo build --target-dir target/full-debug
+```
+
+The first build at full debug info compiles everything again. The separate
+`--target-dir` lets the large full artifacts be deleted on their own, and
+`target/debug/my-dashboard` is not overwritten.
+
+Measured on x86_64 Linux, 16 threads, rustc 1.100.1, wild 0.11.0, on a
+machine that was not fully idle:
+
+| Case | `limited` | `line-tables-only` |
+|---|---|---|
+| app binary | 839 MB | 561 MB (−33%) |
+| app binary, stripped | 197 MB | 197 MB |
+| target dir after a clean `--all-targets` build | 10.9 GB | 8.4 GB (−23%) |
+
+Times are medians in seconds, with the range in brackets. Clean builds are
+`cargo build --workspace --all-targets` without a compiler cache, 3
+interleaved runs each. Rebuilds are incremental, 5 interleaved runs each
+after a warm-up round; the edit appends one function to a file.
+
+| Case | `limited` | `line-tables-only` |
+|---|---|---|
+| clean build of all targets | 62.4 (59.5–66.8) | 58.2 (58.0–61.1) |
+| edit in the app, build | 0.98 (0.87–1.67) | 0.76 (0.72–0.83) |
+| edit in the GitHub module, build | 2.26 (2.09–2.84) | 2.13 (2.08–2.16) |
+| edit in core, build | 2.74 (2.72–3.00) | 2.84 (2.66–3.35) |
+| edit in core, `cargo test --workspace --no-run` | 4.92 (4.75–5.25) | 4.64 (4.22–4.81) |
+
+The gain is size. Only the edit in the app is clearly faster; the other time
+differences are within the noise, and nothing is clearly slower.
+
+*Not adopted: no debug info for dependencies*
+(`[profile.dev.package."*"] debug = false`). It takes the binary to 340 MB and
+the target dir to 5.4 GB, but non-generic dependency functions lose their file
+and line in backtraces and profiles.
 
 ## 4. Decisions (2026-09-07)
 
