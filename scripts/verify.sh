@@ -15,6 +15,9 @@
 #
 # The default mode stays on software rendering so goldens reproduce.
 #
+# Runs on Docker or Podman: the first of the two that works for this user,
+# or the one VERIFY_ENGINE=docker|podman names (docs/0071 D7).
+#
 # All checkouts share one target volume: after a switch, the workspace
 # sources are touched so cargo rebuilds them (docs/0071 D6). Run one
 # verification container at a time.
@@ -37,6 +40,9 @@ if reason=$(verify_refusal "$@"); then
   exit 2
 fi
 
+. scripts/lib/verify-engine.sh
+ENGINE=$(verify_engine) || exit 1
+
 IMAGE=my-dashboard-verify
 GPU_ARGS=()
 TARGET=verify
@@ -58,7 +64,14 @@ if [ "${1:-}" = "--gpu" ]; then
   fi
   [ -c "$NODE" ] || { echo "verify.sh: $NODE is not a render node" >&2; exit 1; }
   # The container user must be able to open the node: join its group.
-  GPU_ARGS=(--device "$NODE" --group-add "$(stat -c %g "$NODE")"
+  # Rootless Podman can't add a group by number (the host's id is not mapped
+  # into the container); `keep-groups` keeps the caller's groups instead.
+  # The version is asked because `docker` may itself be Podman.
+  case "$("$ENGINE" --version)" in
+    *podman*) GROUP=keep-groups ;;
+    *) GROUP=$(stat -c %g "$NODE") ;;
+  esac
+  GPU_ARGS=(--device "$NODE" --group-add "$GROUP"
     -e WLR_RENDERER=gles2 -e WLR_RENDER_DRM_DEVICE="$NODE")
   TARGET=verify-gpu
   IMAGE=my-dashboard-verify-gpu
@@ -67,7 +80,7 @@ fi
 
 # Rebuild only when the Dockerfile changed (content-hash layers make the
 # no-op case fast); id to stderr so stdout stays clean for pipelines.
-docker build -q --target "$TARGET" -t "$IMAGE" "$(dirname "$0")/../docker" 1>&2
+"$ENGINE" build -q --target "$TARGET" -t "$IMAGE" "$(dirname "$0")/../docker" 1>&2
 
 # Identifies this checkout to the in-container freshness check (D6). A
 # hash, so the host path itself never reaches the container's output.
@@ -77,7 +90,7 @@ CHECKOUT=$(pwd -P | "${SHA256[@]}" | cut -c1-16)
 TTY=
 [ -t 0 ] && TTY=-t
 
-exec docker run --rm -i $TTY ${GPU_ARGS[@]+"${GPU_ARGS[@]}"} \
+exec "$ENGINE" run --rm -i $TTY ${GPU_ARGS[@]+"${GPU_ARGS[@]}"} \
   -v "$PWD":/work -w /work \
   -v gpui-diff-cargo-cache:/usr/local/cargo \
   -v gpui-diff-target:/tmp/target \

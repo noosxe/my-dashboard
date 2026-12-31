@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 flake=$(sed -n 's/.*rust-bin\.stable\."\([0-9.]*\)".*/\1/p' flake.nix)
 ci=$(sed -n 's/^  RUST_TOOLCHAIN: "\([0-9.]*\)"$/\1/p' .github/workflows/ci-jobs.yml)
-docker=$(sed -n 's/^FROM rust:\([0-9.]*\)@.*/\1/p' docker/Dockerfile)
+docker=$(sed -n 's/^FROM docker\.io\/library\/rust:\([0-9.]*\)@.*/\1/p' docker/Dockerfile)
 cargo=$(sed -n 's/^rust-version = "\([0-9.]*\)"$/\1/p' Cargo.toml)
 
 printf '%-34s %s\n' \
